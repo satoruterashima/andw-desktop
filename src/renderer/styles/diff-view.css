@@ -1,0 +1,49 @@
+/* Version compare dialog. Only --andw-* tokens, so every theme works. No animation of its own: the shared dialog handles motion
+   (and respects the motion setting / reduced motion). Added and removed lines carry a + / − mark and a hidden text label, never colour alone. */
+.df-dialog { width: min(980px, calc(100vw - 48px)); }
+.df-body { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; min-height: 160px; }
+.df-versions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font-size: var(--andw-text-sm, 12.5px); }
+.df-ver { overflow-wrap: anywhere; }
+.df-ver-tag { margin-right: 4px; padding: 1px 7px; border: 1px solid var(--andw-border-strong); border-radius: var(--andw-radius-pill, 999px); color: var(--andw-text-muted); font-size: var(--andw-text-xs, 11px); }
+.df-arrow { width: 14px; height: 14px; flex: none; color: var(--andw-text-subtle); }
+.df-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: var(--andw-text-sm, 12.5px); color: var(--andw-text-muted); }
+.df-stat span[aria-hidden] { margin-right: 3px; font-family: var(--andw-font-mono); font-weight: 700; }
+.df-stat.is-add { color: var(--andw-success); }
+.df-stat.is-del { color: var(--andw-danger); }
+.df-scroll { max-height: min(56vh, 620px); overflow: auto; border: 1px solid var(--andw-border); border-radius: var(--andw-radius-md, 10px); background: var(--andw-surface-sunken); }
+.df-scroll:focus-visible { outline: 2px solid var(--andw-accent); outline-offset: 1px; }
+.df-table { width: 100%; border-collapse: collapse; font-family: var(--andw-font-mono); font-size: 12.5px; line-height: 1.55; tab-size: 4; }
+.df-row td { vertical-align: top; }
+.df-no { width: 3.6em; min-width: 3.6em; padding: 0 8px; text-align: right; color: var(--andw-text-subtle); user-select: none; border-right: 1px solid var(--andw-border); }
+.df-mark { width: 1.8em; padding: 0 4px; text-align: center; user-select: none; font-weight: 700; }
+.df-text { padding: 0 10px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.df-row.is-add { background: color-mix(in srgb, var(--andw-success) 14%, transparent); }
+.df-row.is-add .df-mark { color: var(--andw-success); }
+.df-row.is-del { background: color-mix(in srgb, var(--andw-danger) 14%, transparent); }
+.df-row.is-del .df-mark { color: var(--andw-danger); }
+.df-gap td { padding: 4px 10px; background: var(--andw-surface-raised); border-top: 1px solid var(--andw-border); border-bottom: 1px solid var(--andw-border); text-align: center; }
+.df-expand { font-size: var(--andw-text-xs, 11px); }
+
+/* Selecting versions in the history list */
+.gh-compare-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+.gh-compare-bar .btn { gap: 6px; }
+.gh-item-head { display: flex; align-items: flex-start; gap: 10px; }
+.gh-pick { margin-top: 4px; flex: none; accent-color: var(--andw-accent); }
+.gh-item-body { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.gh-item-actions { flex: none; }
+.gh-item-actions .btn { font-size: var(--andw-text-xs, 11px); padding: 2px 8px; }
+
+/* ---- Restore dialog ------------------------------------------------------------------------------------------------------- */
+.rs-dialog { width: min(980px, calc(100vw - 48px)); }
+.rs-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 12px; font-size: var(--andw-text-sm, 12.5px); line-height: 1.6; }
+.rs-facts dt { color: var(--andw-text-muted, inherit); font-weight: 600; }
+.rs-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.rs-h { margin: 14px 0 6px; font-size: var(--andw-text-base, 14px); }
+.rs-warn { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--andw-danger); border-radius: var(--andw-radius-md, 10px); background: var(--andw-danger-soft); font-size: var(--andw-text-sm, 12.5px); line-height: 1.65; }
+.rs-warn p { margin: 0 0 6px; }
+.rs-warn ul { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+.rs-icon { width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-right: 6px; }
+.rs-path { display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-all; user-select: all; }
+.rs-done p { margin: 0 0 6px; }
+.rs-foot { flex-wrap: wrap; gap: 10px; }
+.rs-confirm { flex: 1 1 280px; min-width: 0; }

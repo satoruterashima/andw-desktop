@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/dist/
+
+# Test artifacts
+/test-results/
+/playwright-report/
+/.vite/
+/coverage/
+
+# Env / secrets (should never exist in this repo, kept as a safety net)
+# tests/fixtures/**/.env.md is a fake fixture used to verify the scanner
+# excludes dotfiles; it is intentionally exempted below.
+.env
+.env.*
+!.env.example
+!tests/fixtures/**/.env.md
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

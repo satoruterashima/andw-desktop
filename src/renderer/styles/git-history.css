@@ -1,0 +1,47 @@
+/* Git history dialog. Only --andw-* tokens, so every theme works; no motion of its own (the shared dialog handles it). */
+.gh-dialog { width: min(680px, calc(100vw - 48px)); }
+.gh-body { display: flex; flex-direction: column; gap: 12px; min-height: 140px; padding-top: 14px; }
+.gh-path { margin: 0; color: var(--andw-text-subtle); font-size: var(--andw-text-xs); overflow-wrap: anywhere; }
+.gh-state { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--andw-text-muted); line-height: 1.6; }
+.gh-state svg { width: 16px; height: 16px; flex: none; }
+.gh-unavailable { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; border: 1px solid var(--andw-border); border-radius: var(--andw-radius-md, 8px); background: var(--andw-warning-soft); color: var(--andw-text); }
+.gh-unavailable p { margin: 0; }
+.gh-hint { margin: 0; color: var(--andw-text-subtle); font-size: var(--andw-text-xs); }
+.gh-notice { margin: 0; padding: 8px 12px; border-left: 3px solid var(--andw-warning); background: var(--andw-warning-soft); font-size: var(--andw-text-sm, 13px); }
+.gh-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border: 1px solid var(--andw-border); border-radius: var(--andw-radius-md, 8px); overflow: hidden; }
+.gh-item { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-top: 1px solid var(--andw-border); }
+.gh-item:first-child { border-top: 0; }
+.gh-subject { overflow-wrap: anywhere; line-height: 1.5; }
+.gh-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--andw-text-subtle); font-size: var(--andw-text-xs); }
+.gh-sha { font-family: var(--andw-font-mono, ui-monospace, Consolas, monospace); color: var(--andw-accent); }
+.gh-author { overflow-wrap: anywhere; }
+.gh-more { align-self: center; gap: 8px; }
+.gh-shield { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; color: var(--andw-accent); }
+.gh-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.gh-refresh { gap: 6px; }
+.gh-refresh svg, .gh-unavailable .btn svg { width: 14px; height: 14px; }
+
+/* Tabs and the local history panel */
+.gh-tabs { display: flex; gap: 4px; margin: 0; border-bottom: 1px solid var(--andw-border); }
+.gh-tab { padding: 6px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--andw-text-muted); font: inherit; font-size: var(--andw-text-sm, 12.5px); cursor: pointer; }
+.gh-tab:hover { color: var(--andw-text); }
+.gh-tab.is-on { color: var(--andw-text); border-bottom-color: var(--andw-accent); font-weight: 600; }
+.gh-tab:focus-visible { outline: 2px solid var(--andw-accent); outline-offset: -2px; }
+.snap-panel, .snap-enable, .snap-manage { display: flex; flex-direction: column; gap: 10px; }
+.snap-lead { margin: 0; line-height: 1.6; }
+.snap-facts { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; font-size: var(--andw-text-sm, 12.5px); }
+.snap-facts code, .snap-manage code { overflow-wrap: anywhere; font-family: var(--andw-font-mono); font-size: 11.5px; }
+.snap-check { display: flex; align-items: flex-start; gap: 8px; font-size: var(--andw-text-sm, 12.5px); line-height: 1.5; }
+.snap-check input { margin-top: 3px; accent-color: var(--andw-accent); }
+.snap-usage { margin: 0; font-size: var(--andw-text-sm, 12.5px); color: var(--andw-text-muted); line-height: 1.6; }
+.snap-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.snap-confirm { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid var(--andw-danger); border-radius: var(--andw-radius-md, 10px); background: var(--andw-danger-soft); }
+.snap-confirm p { margin: 0; line-height: 1.6; }
+.snap-error { color: var(--andw-danger); }
+.snap-kind { display: inline-flex; align-items: center; gap: 4px; }
+.snap-kind.is-pinned { color: var(--andw-accent); font-weight: 600; }
+.snap-icon { width: 13px; height: 13px; flex: none; }
+.snap-broken { color: var(--andw-danger); }
+.snap-details { border: 1px solid var(--andw-border); border-radius: var(--andw-radius-md, 10px); padding: 8px 12px; }
+.snap-details > summary { cursor: pointer; font-size: var(--andw-text-sm, 12.5px); color: var(--andw-text-muted); }
+.snap-details[open] > summary { margin-bottom: 10px; }

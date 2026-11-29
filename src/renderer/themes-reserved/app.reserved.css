@@ -1,0 +1,112 @@
+/* RESERVED THEME ASSETS (ADR-044) — extracted unchanged from styles/app.css.
+   Not imported by the app: these 6 themes (developer-dark, editorial-light, codex-ember-dark/light, codex-lichen-dark, sumi-light)
+   are kept for a future optional download. Do not import from the MVP bundle. */
+
+:root[data-theme="editorial-light"] .nav-item.is-selected .nav-item-title {
+  color: var(--andw-accent);
+}
+
+:root[data-theme="editorial-light"] .tone-teal {
+  --tone: #1c7462;
+}
+
+:root[data-theme="editorial-light"] .tone-blue {
+  --tone: #2d5f9f;
+}
+
+:root[data-theme="editorial-light"] .tone-violet {
+  --tone: #6a48b0;
+}
+
+:root[data-theme="editorial-light"] .tone-amber {
+  --tone: #8a5a06;
+}
+
+:root[data-theme="editorial-light"] .tone-rose {
+  --tone: #a33a4a;
+}
+
+:root[data-theme="editorial-light"] .tone-slate {
+  --tone: #56606d;
+}
+
+.preview-developer-dark {
+  background: #0e131a;
+}
+
+.preview-developer-dark .pv-side {
+  background: #19222d;
+}
+
+.preview-developer-dark .pv-page {
+  background: #131a23;
+}
+
+.preview-developer-dark .pv-page span {
+  background: #3a4a5c;
+}
+
+.preview-developer-dark .pv-page span:first-child {
+  background: #72cdb7;
+}
+
+.preview-editorial-light {
+  background: #efece6;
+}
+
+.preview-editorial-light .pv-side {
+  background: #e1dcd1;
+}
+
+.preview-editorial-light .pv-page {
+  background: #fffefb;
+}
+
+.preview-editorial-light .pv-page span {
+  background: #d4cdbf;
+}
+
+.preview-editorial-light .pv-page span:first-child {
+  background: #1c7462;
+}
+
+/* Theme previews: extra themes */
+.preview-codex-ember-dark { background: #0b1017; }
+
+.preview-codex-ember-dark .pv-side { background: #161f2a; }
+
+.preview-codex-ember-dark .pv-page { background: #111821; }
+
+.preview-codex-ember-dark .pv-page span { background: #2c3b4c; }
+
+.preview-codex-ember-dark .pv-page span:first-child { background: #e0925f; }
+
+.preview-codex-ember-light { background: #eceff2; }
+
+.preview-codex-ember-light .pv-side { background: #e3e8ed; }
+
+.preview-codex-ember-light .pv-page { background: #ffffff; }
+
+.preview-codex-ember-light .pv-page span { background: #d3d9df; }
+
+.preview-codex-ember-light .pv-page span:first-child { background: #b4552a; }
+
+.preview-codex-lichen-dark { background: #0b1017; }
+
+.preview-codex-lichen-dark .pv-side { background: #161f2a; }
+
+.preview-codex-lichen-dark .pv-page { background: #111821; }
+
+.preview-codex-lichen-dark .pv-page span { background: #2c3b4c; }
+
+.preview-codex-lichen-dark .pv-page span:first-child { background: #a9c46f; }
+
+.preview-sumi-light { background: #f3ede0; }
+
+.preview-sumi-light .pv-side { background: #ebe3d1; }
+
+.preview-sumi-light .pv-page { background: #f9f4e8; }
+
+.preview-sumi-light .pv-page span { background: #d6ccb6; }
+
+.preview-sumi-light .pv-page span:first-child { background: #b3261e; }

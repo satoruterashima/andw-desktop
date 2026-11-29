@@ -1,0 +1,119 @@
+/*
+ * Shared hover / focus / pressed language for interactive sidebar + toolbar controls.
+ * Level-agnostic: colours come from theme tokens, movement from the motion tokens (Motion OFF zeroes them), so Off keeps the STATIC
+ * hover / focus / active states and Standard / Subtle / Rich add only the soft transitions. Rich's travelling outline light is in fx-rich.css.
+ * Rules: hover = soft glow + background; active/on = tinted background + accent colour (distinct from hover); pressed = small compress.
+ */
+:root {
+  --ui-glow: color-mix(in srgb, var(--andw-accent) 50%, transparent);
+  --ui-glow-soft: color-mix(in srgb, var(--andw-accent) 22%, transparent);
+}
+:is(.tb-btn, .tb-search, .dock-btn, .dock-search, .nav-project-head, .nav-tag-btn, .nav-tag, .root-card, .tree-row.is-dir) {
+  position: relative;
+}
+
+/* ---- Toolbar buttons (整理 … 表示設定), Dock buttons ---- */
+.tb-btn,
+.dock-btn {
+  transition: background-color var(--andw-dur-hover) var(--andw-ease-out), color var(--andw-dur-hover) var(--andw-ease-out), box-shadow var(--andw-dur-hover) var(--andw-ease-out), scale var(--andw-dur-hover) var(--andw-ease-out);
+}
+.tb-btn svg,
+.dock-btn svg {
+  transition: transform var(--andw-dur-hover) var(--andw-ease-out), filter var(--andw-dur-hover) var(--andw-ease-out);
+}
+.tb-btn:hover:not(:disabled),
+.tb-btn:focus-visible,
+.dock-btn:hover:not(:disabled),
+.dock-btn:focus-visible {
+  background: color-mix(in srgb, var(--andw-accent) 10%, var(--andw-surface-hover));
+  color: var(--andw-text);
+  box-shadow: 0 0 0 1px var(--ui-glow-soft), 0 0 16px -5px var(--ui-glow);
+}
+.tb-btn:hover:not(:disabled) svg,
+.tb-btn:focus-visible svg,
+.dock-btn:hover:not(:disabled) svg,
+.dock-btn:focus-visible svg {
+  transform: translateY(var(--andw-hover-lift));
+  color: var(--andw-accent-strong);
+  filter: drop-shadow(0 0 5px var(--ui-glow));
+}
+.tb-btn:active:not(:disabled),
+.dock-btn:active:not(:disabled) {
+  scale: var(--andw-press-scale);
+  box-shadow: 0 0 0 1px var(--andw-accent), 0 0 10px -4px var(--ui-glow);
+}
+/* "On" (panel open) is a different state from hover: tinted ground + accent colour + an inset marker. */
+.tb-btn.is-on,
+.dock-btn[aria-pressed="true"] {
+  background: var(--andw-accent-softer);
+  color: var(--andw-accent-strong);
+  box-shadow: inset 0 -2px 0 var(--andw-accent);
+}
+.tb-btn.is-on:hover:not(:disabled),
+.dock-btn[aria-pressed="true"]:hover:not(:disabled) {
+  box-shadow: inset 0 -2px 0 var(--andw-accent), 0 0 16px -5px var(--ui-glow);
+}
+
+/* ---- Folder / category titles, tag filters, tag chips ---- */
+.nav-project-head,
+.tree-row.is-dir,
+.nav-tag-btn,
+.nav-tag {
+  transition: background-color var(--andw-dur-hover) var(--andw-ease-out), color var(--andw-dur-hover) var(--andw-ease-out), border-color var(--andw-dur-hover) var(--andw-ease-out), box-shadow var(--andw-dur-hover) var(--andw-ease-out);
+}
+.nav-project-head:hover,
+.nav-project-head:focus-visible,
+.tree-row.is-dir:hover,
+.tree-row.is-dir:focus-visible {
+  background: color-mix(in srgb, var(--andw-accent) 9%, var(--andw-surface-hover));
+  color: var(--andw-text);
+  box-shadow: 0 0 14px -6px var(--ui-glow);
+}
+.nav-project-head:hover .chevron,
+.nav-project-head:focus-visible .chevron,
+.tree-row.is-dir:hover .tree-icon {
+  color: var(--andw-accent-strong);
+}
+.nav-tag-btn:hover:not(.is-on),
+.nav-tag-btn:focus-visible:not(.is-on) {
+  background: var(--andw-accent-softer);
+  border-color: var(--andw-accent);
+  color: var(--andw-accent-strong);
+  box-shadow: 0 0 12px -4px var(--ui-glow);
+}
+.nav-tag:hover {
+  border-color: var(--andw-accent);
+  color: var(--andw-accent-strong);
+  box-shadow: 0 0 10px -4px var(--ui-glow);
+}
+
+/* ---- Project card (top-left): clearly responsive, still calm ---- */
+.root-card {
+  transition: border-color var(--andw-dur-hover) var(--andw-ease-out), background-color var(--andw-dur-hover) var(--andw-ease-out), box-shadow var(--andw-dur-hover) var(--andw-ease-out), translate var(--andw-dur-hover) var(--andw-ease-out);
+}
+.root-card:hover,
+.root-card:focus-visible {
+  border-color: color-mix(in srgb, var(--andw-accent) 65%, var(--andw-border));
+  background: color-mix(in srgb, var(--andw-accent) 9%, var(--andw-surface));
+  box-shadow: 0 0 0 1px var(--ui-glow-soft), 0 8px 22px -12px var(--ui-glow);
+  translate: 0 calc(var(--andw-hover-lift) / 2);
+}
+.root-card:hover .root-title,
+.root-card:focus-visible .root-title {
+  color: var(--andw-accent-strong);
+}
+.root-card:active {
+  scale: calc(1 - (1 - var(--andw-press-scale)) / 2);
+}
+.root-card.is-active:hover {
+  border-color: var(--andw-accent);
+}
+
+/* ---- Search field in the toolbar ---- */
+.tb-search {
+  transition: background-color var(--andw-dur-hover) var(--andw-ease-out), border-color var(--andw-dur-hover) var(--andw-ease-out), box-shadow var(--andw-dur-hover) var(--andw-ease-out);
+}
+.tb-search:hover,
+.tb-search:focus-visible {
+  box-shadow: 0 0 0 1px var(--ui-glow-soft), 0 0 16px -6px var(--ui-glow);
+}

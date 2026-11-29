@@ -1,0 +1,55 @@
+ANDW — bundled font notices
+===========================
+
+Font:        JetBrains Mono NL (Regular, Bold)
+Version:     2.304 (name table: "Version 2.304; ttfautohint (v1.8.4.7-5d5b)")
+Source:      https://github.com/JetBrains/JetBrainsMono  release v2.304 (JetBrainsMono-2.304.zip, fonts/ttf/)
+Files:       JetBrainsMonoNL-Regular.ttf, JetBrainsMonoNL-Bold.ttf — bundled UNMODIFIED (no subsetting, no format conversion,
+             no renaming, no glyph editing). The NL build contains no ligature features.
+License:     SIL Open Font License, Version 1.1 — full text: OFL-JetBrainsMono.txt (the upstream OFL.txt, unmodified)
+Reserved Font Name: none declared
+
+Copyright notices that apply to these files (reproduced exactly):
+
+  1. Upstream OFL.txt (OFL-JetBrainsMono.txt, first line):
+       Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+  2. Embedded in each font file (name table, nameID 0):
+       Copyright 2020 The JetBrains Mono NL Project Authors (https://github.com/JetBrains/JetBrainsMonoNL)
+
+  Embedded license description (nameID 13): "This Font Software is licensed under the SIL Open Font License, Version 1.1.
+  This license is available with a FAQ at: https://scripts.sil.org/OFL"
+
+Note: the two copyright lines differ in the project name, and the repository URL in (2) is not available (HTTP 404). Both notices are
+retained as published upstream; neither was edited. The font files are part of the official release named above.
+
+Trademark: "JetBrains Mono" is a trademark of JetBrains s.r.o. (font name table, nameID 7). ANDW does not use it to promote the product.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+Font:        BIZ UDPGothic (Regular, Bold)
+Version:     1.051 (name table: "Version 1.051")
+Files:       BIZUDPGothic-Regular.subset.woff, BIZUDPGothic-Bold.subset.woff — MODIFIED versions of the original font:
+             subset (cp932 plus Latin/Greek/Cyrillic/symbols, 8,744 glyphs) and converted to WOFF. Under the OFL FAQ,
+             subsetting and format conversion count as modification.
+             The family name in both files is "BIZ UDPGothic" (name table, nameID 1). No Reserved Font Name is declared,
+             so the OFL does not require the modified files to be renamed.
+License:     SIL Open Font License, Version 1.1 — full text: OFL-BIZUDPGothic.txt (as obtained from the upstream distribution;
+             not edited). The modified files remain under the SIL Open Font License, Version 1.1, and are not sold separately.
+Reserved Font Name: none declared
+
+Copyright notices that apply to these files (reproduced exactly):
+
+  1. OFL-BIZUDPGothic.txt, first line:
+       Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-mincho)
+
+  2. Embedded in each font file (name table, nameID 0):
+       Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-gothic)
+
+Note: (1) and (2) name the same holder but give different repository URLs ("...-mincho" and "...-gothic"). The OFL.txt
+published upstream (google/fonts, ofl/bizudpgothic/OFL.txt, and googlefonts/morisawa-biz-ud-gothic, OFL.txt; checked
+2026-11-28) has the same first line as (1). Both notices are retained as received; neither was edited. The upstream intent
+behind the difference has not been confirmed.
+
+Trademark: "BIZ UDPGothic is a trademark of Morisawa Inc." (font name table, nameID 7). ANDW does not use it to promote the
+product.

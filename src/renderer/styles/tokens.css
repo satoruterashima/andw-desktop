@@ -1,0 +1,430 @@
+/*
+ * ANDW design tokens (draft of Theme API v1 — names are NOT frozen yet, see docs/14_ADR.md).
+ * Two layers:
+ *   1. App chrome tokens  (--andw-*)      : sidebar, toolbars, dialogs. Never themable by user CSS.
+ *   2. Document tokens    (--andw-doc-*)  : consumed only inside [data-andw-document].
+ * Theme:  <html data-theme="codex-ice-dark | codex-ice-light | blueprint-dark | newsprint-light"> (MVP standard four; the other six live in ../themes-reserved, unimported — ADR-044)
+ * Motion: <html data-motion="on | off" data-motion-intensity="subtle | normal | rich">
+ */
+
+:root {
+  /* Typography — bundled BIZ UDPGothic / JetBrains Mono NL (styles/fonts.css, local files) first where named; Windows fonts are system fallbacks only, never redistributed. */
+  --andw-font-ui: "Segoe UI Variable Text", "Segoe UI", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif;
+  --andw-font-doc: "BIZ UDPGothic", "Yu Gothic Medium", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+  --andw-font-doc-heading: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+  --andw-font-mono: "JetBrains Mono NL", Consolas, "BIZ UDGothic", "BIZ UDPGothic", "MS Gothic", monospace;
+
+  --andw-text-xs: 11px;
+  --andw-text-sm: 12.5px;
+  --andw-text-md: 13.5px;
+  --andw-text-lg: 15px;
+  --andw-text-xl: 18px;
+  --andw-text-2xl: 24px;
+  --andw-text-3xl: 32px;
+
+  /* Spacing (4px grid) */
+  --andw-space-1: 4px;
+  --andw-space-2: 8px;
+  --andw-space-3: 12px;
+  --andw-space-4: 16px;
+  --andw-space-5: 20px;
+  --andw-space-6: 24px;
+  --andw-space-8: 32px;
+  --andw-space-10: 40px;
+  --andw-space-12: 48px;
+  --andw-space-16: 64px;
+
+  /* Radius */
+  --andw-radius-xs: 4px;
+  --andw-radius-sm: 6px;
+  --andw-radius-md: 10px;
+  --andw-radius-lg: 14px;
+  --andw-radius-xl: 20px;
+  --andw-radius-pill: 999px;
+
+  /* Layout */
+  --andw-titlebar-h: 40px;
+  --andw-sidebar-w: 292px;
+  --andw-outline-w: 264px;
+  --andw-content-max: 820px;
+  --andw-window-controls-w: 140px;
+
+  /* Motion (base values; scaled by intensity, zeroed by data-motion="off") */
+  --andw-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --andw-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --andw-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  /* Motion = Standard (the former "Rich" staging). Every value below is replaced per intensity.
+     Rules: transform/opacity only for movement; nothing loops while reading; Motion OFF zeroes all of it. */
+  --andw-dur-hover: 170ms;
+  --andw-dur-tab: 300ms;
+  --andw-dur-panel: 380ms;
+  --andw-dur-page: 520ms;
+  --andw-dur-exit: 220ms;
+  --andw-dur-sheet: 460ms;
+  --andw-enter-distance: 36px;
+  --andw-enter-scale: 0.96;
+  --andw-stagger: 55ms;
+  --andw-ease-enter: cubic-bezier(0.18, 1.18, 0.34, 1);
+  --andw-ease-sheet: cubic-bezier(0.2, 1.1, 0.3, 1);
+  --andw-hover-lift: -2px;
+  --andw-press-scale: 0.94;
+  --andw-pop-scale: 1.18;
+}
+
+/* ---------- Motion intensity ---------- */
+:root[data-motion-intensity="subtle"] {
+  /* Minimal: a short fade, no travel, no exit, no stagger. */
+  --andw-dur-hover: 100ms;
+  --andw-dur-tab: 140ms;
+  --andw-dur-panel: 180ms;
+  --andw-dur-page: 180ms;
+  --andw-dur-exit: 0ms;
+  --andw-dur-sheet: 200ms;
+  --andw-enter-distance: 0px;
+  --andw-enter-scale: 1;
+  --andw-stagger: 0ms;
+  --andw-hover-lift: 0px;
+  --andw-press-scale: 0.985;
+  --andw-pop-scale: 1.02;
+}
+:root[data-motion-intensity="normal"] {
+  /* Standard = the former Rich staging (frozen: tests/unit/rich-motion.test.ts).
+     Long travel + slight scale, a visible exit, staggered arrival of the first blocks, overshooting ease. */
+  --andw-dur-hover: 170ms;
+  --andw-dur-tab: 300ms;
+  --andw-dur-panel: 380ms;
+  --andw-dur-page: 520ms;
+  --andw-dur-exit: 220ms;
+  --andw-dur-sheet: 460ms;
+  --andw-enter-distance: 36px;
+  --andw-enter-scale: 0.96;
+  --andw-stagger: 55ms;
+  --andw-ease-enter: cubic-bezier(0.18, 1.18, 0.34, 1);
+  --andw-ease-sheet: cubic-bezier(0.2, 1.1, 0.3, 1);
+  --andw-hover-lift: -2px;
+  --andw-press-scale: 0.94;
+  --andw-pop-scale: 1.18;
+}
+/* Rich = game-UI direction (only this level runs the FX layer in src/renderer/fx).
+   Timing is designed per element size, not stretched: small controls 160-360ms, screen stages 450-850ms in total. */
+:root[data-motion-intensity="rich"] {
+  --andw-dur-hover: 160ms;
+  --andw-dur-tab: 340ms;
+  --andw-dur-panel: 440ms;
+  --andw-dur-page: 620ms;
+  --andw-dur-exit: 140ms;
+  --andw-dur-sheet: 560ms;
+  --andw-enter-distance: 28px;
+  --andw-enter-scale: 0.985;
+  --andw-stagger: 24ms;
+  /* Spring easings (CSS linear()): overshoot then settle. Principle: "Skateboard Product Grid" reference. */
+  --andw-ease-enter: linear(0, 0.31 8%, 0.74 17%, 1.04 27%, 1.12 35%, 1.08 43%, 1.02 55%, 0.995 70%, 1);
+  --andw-ease-sheet: linear(0, 0.46 8.3%, 0.82 17%, 1.07 26%, 1.16 31%, 1.2 36%, 1.18 44%, 1.08 63%, 1.01 90%, 1);
+  --andw-hover-lift: -2px;
+  --andw-press-scale: 0.92;
+  --andw-pop-scale: 1.22;
+  /* Rich-only FX tokens */
+  --fx-trace: 320ms;
+  --fx-wipe: 240ms; /* document entrance (a calm fade + slight slide; reading starts at once) */
+  --fx-outline: 1500ms; /* one lap of the label-outline light */
+  --fx-ripple: 460ms;
+  --fx-press: 280ms;
+  /* Scenes (fx/scenes.ts): whole-screen transitions that exist only in Rich */
+  --fx-scene-a: 640ms; /* dashboard card -> document panel */
+  --fx-scene-b: 420ms; /* pressed row -> new document frame */
+  --fx-scene-b-deck: 640ms; /* Deck preview (flagged, default off): scene B using the Layered Document Deck treatment */
+  --fx-scene-open: 440ms; /* search unfolds from the search control */
+  --fx-scene-close: 300ms; /* search folds into the chosen row / control */
+  --fx-scene-pick: 500ms; /* chosen result row -> document panel */
+  --fx-glow: color-mix(in srgb, var(--andw-accent) 60%, transparent);
+}
+
+/* ---------- Motion OFF: every decorative movement stops, state changes are immediate ---------- */
+:root[data-motion="off"] {
+  --andw-dur-hover: 0ms;
+  --andw-dur-tab: 0ms;
+  --andw-dur-panel: 0ms;
+  --andw-dur-page: 0ms;
+  --andw-dur-exit: 0ms;
+  --andw-dur-sheet: 0ms;
+  --andw-enter-scale: 1;
+  --andw-stagger: 0ms;
+  --andw-pop-scale: 1;
+  --andw-enter-distance: 0px;
+  --andw-hover-lift: 0px;
+  --andw-press-scale: 1;
+  --fx-trace: 0ms;
+  --fx-wipe: 0ms;
+  --fx-outline: 0ms;
+  --fx-ripple: 0ms;
+  --fx-press: 0ms;
+  --fx-scene-a: 0ms;
+  --fx-scene-b: 0ms;
+  --fx-scene-b-deck: 0ms;
+  --fx-scene-open: 0ms;
+  --fx-scene-close: 0ms;
+  --fx-scene-pick: 0ms;
+}
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Codex Ice Dark (default theme) ---------- */
+:root[data-theme="codex-ice-dark"] {
+  color-scheme: dark;
+  --andw-bg: #0b1017;
+  --andw-chrome: #0b1017;
+  --andw-surface: #111821;
+  --andw-surface-raised: #161f2a;
+  --andw-surface-hover: #1a2531;
+  --andw-surface-active: #1f2e3d;
+  --andw-surface-sunken: #090d13;
+  --andw-border: #1e2a37;
+  --andw-border-strong: #2c3b4c;
+  --andw-text: #e6ebf0;
+  --andw-text-muted: #9aa8b6;
+  --andw-text-subtle: #7a8a9b;
+  --andw-accent: #6cc0dc;
+  --andw-accent-strong: #a3dcee;
+  --andw-accent-soft: rgba(108, 192, 220, 0.12);
+  --andw-accent-softer: rgba(108, 192, 220, 0.07);
+  --andw-on-accent: #06222c;
+  --andw-focus: #a3dcee;
+  --andw-info: #8fa0d6;
+  --andw-info-soft: rgba(143, 160, 214, 0.1);
+  --andw-warning: #e2b867;
+  --andw-warning-soft: rgba(226, 184, 103, 0.1);
+  --andw-danger: #e58b7e;
+  --andw-danger-soft: rgba(229, 139, 126, 0.1);
+  --andw-success: #8fcfa5;
+  --andw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --andw-shadow-2: 0 6px 20px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --andw-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --andw-backdrop: rgba(4, 7, 11, 0.66);
+  --andw-selection: rgba(108, 192, 220, 0.28);
+  --andw-scrollbar: rgba(154, 168, 182, 0.22);
+  --andw-scrollbar-hover: rgba(154, 168, 182, 0.4);
+  --andw-glow: radial-gradient(900px 400px at 20% -10%, rgba(108, 192, 220, 0.07), transparent 60%);
+  --andw-grid: rgba(160, 190, 220, 0.035);
+
+  --andw-doc-bg: #111821;
+  --andw-doc-border: #1e2a37;
+  --andw-doc-text: #d9e1e9;
+  --andw-doc-heading: #f0f4f8;
+  --andw-doc-muted: #9aa8b6;
+  --andw-doc-link: #8fd0e6;
+  --andw-doc-link-hover: #b8e4f2;
+  --andw-doc-rule: #1e2a37;
+  --andw-doc-mark: rgba(226, 184, 103, 0.22);
+  --andw-doc-code-bg: #0a0f15;
+  --andw-doc-code-border: #2c3b4c;
+  --andw-doc-code-text: #dbe3ec;
+  --andw-doc-code-head: #0f1720;
+  --andw-doc-inline-code-bg: rgba(108, 192, 220, 0.1);
+  --andw-doc-inline-code-text: #e2c98f;
+  --andw-doc-table-head: #151f2a;
+  --andw-doc-table-stripe: rgba(255, 255, 255, 0.018);
+  --andw-doc-table-border: #1e2a37;
+  --andw-doc-quote-bar: #4a93ad;
+  --andw-doc-quote-bg: rgba(108, 192, 220, 0.05);
+  --andw-doc-shadow: 0 0 0 1px #1a2531, 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Codex Ice Light ---------- */
+:root[data-theme="codex-ice-light"] {
+  color-scheme: light;
+  --andw-bg: #eceff2;
+  --andw-chrome: #eceff2;
+  --andw-surface: #f7f8fa;
+  --andw-surface-raised: #ffffff;
+  --andw-surface-hover: #e3e8ed;
+  --andw-surface-active: #d9e0e7;
+  --andw-surface-sunken: #e1e6eb;
+  --andw-border: #d3d9df;
+  --andw-border-strong: #b2bcc6;
+  --andw-text: #121b24;
+  --andw-text-muted: #46535f;
+  --andw-text-subtle: #55626e;
+  --andw-accent: #1b6f8a;
+  --andw-accent-strong: #12546a;
+  --andw-accent-soft: rgba(27, 111, 138, 0.1);
+  --andw-accent-softer: rgba(27, 111, 138, 0.06);
+  --andw-on-accent: #ffffff;
+  --andw-focus: #1b6f8a;
+  --andw-info: #3a55b0;
+  --andw-info-soft: rgba(58, 85, 176, 0.08);
+  --andw-warning: #8a5a06;
+  --andw-warning-soft: rgba(196, 140, 30, 0.12);
+  --andw-danger: #ab3529;
+  --andw-danger-soft: rgba(171, 53, 41, 0.08);
+  --andw-success: #2c7a4b;
+  --andw-shadow-1: 0 1px 2px rgba(20, 40, 60, 0.08);
+  --andw-shadow-2: 0 6px 18px rgba(20, 40, 60, 0.08), 0 1px 2px rgba(20, 40, 60, 0.06);
+  --andw-shadow-3: 0 24px 60px rgba(20, 30, 45, 0.2), 0 2px 6px rgba(20, 30, 45, 0.08);
+  --andw-backdrop: rgba(20, 30, 40, 0.32);
+  --andw-selection: rgba(27, 111, 138, 0.2);
+  --andw-scrollbar: rgba(70, 83, 95, 0.22);
+  --andw-scrollbar-hover: rgba(70, 83, 95, 0.4);
+  --andw-glow: radial-gradient(900px 400px at 20% -10%, rgba(27, 111, 138, 0.08), transparent 60%);
+  --andw-grid: rgba(18, 27, 36, 0.035);
+
+  --andw-doc-bg: #ffffff;
+  --andw-doc-border: #d9e0e6;
+  --andw-doc-text: #1f2a34;
+  --andw-doc-heading: #0d151c;
+  --andw-doc-muted: #55626e;
+  --andw-doc-link: #14617b;
+  --andw-doc-link-hover: #0d4559;
+  --andw-doc-rule: #dde3e9;
+  --andw-doc-mark: rgba(240, 196, 80, 0.35);
+  --andw-doc-code-bg: #f0f3f6;
+  --andw-doc-code-border: #b2bcc6;
+  --andw-doc-code-text: #1a232c;
+  --andw-doc-code-head: #e2e8ee;
+  --andw-doc-inline-code-bg: rgba(27, 111, 138, 0.08);
+  --andw-doc-inline-code-text: #7a3e12;
+  --andw-doc-table-head: #eef2f5;
+  --andw-doc-table-stripe: rgba(18, 27, 36, 0.02);
+  --andw-doc-table-border: #d9e0e6;
+  --andw-doc-quote-bar: #6aa6b8;
+  --andw-doc-quote-bg: rgba(27, 111, 138, 0.04);
+  --andw-doc-shadow: 0 0 0 1px #d9e0e6, 0 18px 50px rgba(20, 40, 60, 0.07);
+}
+
+/* Codex typography: OS-bundled fonts only (no bundling/CDN until font licences are verified). */
+:root[data-theme^="codex-"] {
+  --andw-font-ui: "Bahnschrift", "Segoe UI Variable Text", "Segoe UI", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif;
+  --andw-font-doc-heading: "Bahnschrift SemiBold", "Bahnschrift", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", sans-serif;
+  --andw-font-mono: "JetBrains Mono NL", Consolas, "BIZ UDGothic", "BIZ UDPGothic", "MS Gothic", monospace;
+}
+
+/* Blueprint 設計図 — cyanotype blue, white line work, yellow marks. */
+:root[data-theme="blueprint-dark"] {
+  color-scheme: dark;
+  --andw-bg: #0a2342;
+  --andw-chrome: #08203d;
+  --andw-surface: #0d2a4a;
+  --andw-surface-raised: #123456;
+  --andw-surface-hover: #173d63;
+  --andw-surface-active: #1d4a76;
+  --andw-surface-sunken: #07192f;
+  --andw-border: #24507d;
+  --andw-border-strong: #3a6ea5;
+  --andw-text: #dcecff;
+  --andw-text-muted: #9cc0e8;
+  --andw-text-subtle: #86aedd;
+  --andw-accent: #ffd24a;
+  --andw-accent-strong: #ffe38a;
+  --andw-accent-soft: rgba(255, 210, 74, 0.12);
+  --andw-accent-softer: rgba(255, 210, 74, 0.07);
+  --andw-on-accent: #0a2342;
+  --andw-focus: #ffe38a;
+  --andw-info: #7fb2ff;
+  --andw-info-soft: rgba(127, 178, 255, 0.12);
+  --andw-warning: #ffd24a;
+  --andw-warning-soft: rgba(255, 210, 74, 0.1);
+  --andw-danger: #ff8a7a;
+  --andw-danger-soft: rgba(255, 138, 122, 0.12);
+  --andw-success: #8ff0c9;
+  --andw-shadow-1: 0 1px 2px rgba(0, 10, 30, 0.45);
+  --andw-shadow-2: 0 6px 20px rgba(0, 10, 30, 0.45), 0 1px 2px rgba(0, 10, 30, 0.3);
+  --andw-shadow-3: 0 24px 64px rgba(0, 8, 24, 0.6), 0 2px 6px rgba(0, 8, 24, 0.3);
+  --andw-backdrop: rgba(2, 10, 24, 0.66);
+  --andw-selection: rgba(255, 210, 74, 0.28);
+  --andw-scrollbar: rgba(156, 192, 232, 0.28);
+  --andw-scrollbar-hover: rgba(156, 192, 232, 0.5);
+  --andw-glow: none;
+  --andw-grid: rgba(156, 192, 232, 0.07);
+
+  --andw-doc-bg: #0d2a4a;
+  --andw-doc-border: #24507d;
+  --andw-doc-text: #dcecff;
+  --andw-doc-heading: #ffffff;
+  --andw-doc-muted: #9cc0e8;
+  --andw-doc-link: #ffe38a;
+  --andw-doc-link-hover: #fff0b8;
+  --andw-doc-rule: #24507d;
+  --andw-doc-mark: rgba(255, 210, 74, 0.25);
+  --andw-doc-code-bg: #08203d;
+  --andw-doc-code-border: #5f8fc4;
+  --andw-doc-code-text: #dcecff;
+  --andw-doc-code-head: #0b2a4d;
+  --andw-doc-inline-code-bg: rgba(255, 255, 255, 0.08);
+  --andw-doc-inline-code-text: #ffe38a;
+  --andw-doc-table-head: #0f3057;
+  --andw-doc-table-stripe: rgba(255, 255, 255, 0.025);
+  --andw-doc-table-border: #24507d;
+  --andw-doc-quote-bar: #ffd24a;
+  --andw-doc-quote-bg: rgba(255, 210, 74, 0.05);
+  --andw-doc-shadow: 0 0 0 1px #24507d, 0 18px 50px rgba(0, 8, 24, 0.35);
+  --andw-font-ui: "Bahnschrift", "Segoe UI", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif;
+  --andw-font-doc-heading: "Bahnschrift SemiBold", "Bahnschrift", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", sans-serif;
+  --andw-font-mono: "JetBrains Mono NL", Consolas, "BIZ UDGothic", "BIZ UDPGothic", monospace;
+}
+
+/* Newsprint 新聞 — black on white, one red, heavy gothic. */
+:root[data-theme="newsprint-light"] {
+  color-scheme: light;
+  --andw-bg: #f0f0ec;
+  --andw-chrome: #f0f0ec;
+  --andw-surface: #f6f6f3;
+  --andw-surface-raised: #ffffff;
+  --andw-surface-hover: #e6e6e1;
+  --andw-surface-active: #dcdcd5;
+  --andw-surface-sunken: #e8e8e3;
+  --andw-border: #cfcfc8;
+  --andw-border-strong: #111111;
+  --andw-text: #111111;
+  --andw-text-muted: #444444;
+  --andw-text-subtle: #66665f;
+  --andw-accent: #d62718;
+  --andw-accent-strong: #a81d11;
+  --andw-accent-soft: rgba(214, 39, 24, 0.09);
+  --andw-accent-softer: rgba(214, 39, 24, 0.05);
+  --andw-on-accent: #ffffff;
+  --andw-focus: #d62718;
+  --andw-info: #1d4f91;
+  --andw-info-soft: rgba(29, 79, 145, 0.08);
+  --andw-warning: #8a5a06;
+  --andw-warning-soft: rgba(196, 140, 30, 0.12);
+  --andw-danger: #d62718;
+  --andw-danger-soft: rgba(214, 39, 24, 0.08);
+  --andw-success: #1f6b3a;
+  --andw-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --andw-shadow-2: 4px 4px 0 rgba(17, 17, 17, 0.9);
+  --andw-shadow-3: 6px 6px 0 rgba(17, 17, 17, 0.9);
+  --andw-backdrop: rgba(17, 17, 17, 0.4);
+  --andw-selection: rgba(214, 39, 24, 0.18);
+  --andw-scrollbar: rgba(17, 17, 17, 0.28);
+  --andw-scrollbar-hover: rgba(17, 17, 17, 0.5);
+  --andw-glow: none;
+  --andw-grid: rgba(17, 17, 17, 0.03);
+
+  --andw-doc-bg: #ffffff;
+  --andw-doc-border: #111111;
+  --andw-doc-text: #1a1a1a;
+  --andw-doc-heading: #000000;
+  --andw-doc-muted: #4a4a46;
+  --andw-doc-link: #b21d10;
+  --andw-doc-link-hover: #7f140a;
+  --andw-doc-rule: #111111;
+  --andw-doc-mark: rgba(255, 225, 90, 0.55);
+  --andw-doc-code-bg: #ffffff;
+  --andw-doc-code-border: #111111;
+  --andw-doc-code-text: #111111;
+  --andw-doc-code-head: #f0f0ec;
+  --andw-doc-inline-code-bg: rgba(17, 17, 17, 0.07);
+  --andw-doc-inline-code-text: #b21d10;
+  --andw-doc-table-head: #f0f0ec;
+  --andw-doc-table-stripe: rgba(17, 17, 17, 0.025);
+  --andw-doc-table-border: #111111;
+  --andw-doc-quote-bar: #d62718;
+  --andw-doc-quote-bg: rgba(214, 39, 24, 0.04);
+  --andw-doc-shadow: 0 0 0 2px #111111;
+  --andw-font-doc: "BIZ UDPGothic", "Yu Gothic Medium", "Yu Gothic", "Meiryo", sans-serif;
+  --andw-font-doc-heading: "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", sans-serif;
+}

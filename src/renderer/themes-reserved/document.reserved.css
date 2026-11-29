@@ -1,0 +1,46 @@
+/* RESERVED THEME ASSETS (ADR-044) — extracted unchanged from styles/document.css.
+   Not imported by the app: these 6 themes (developer-dark, editorial-light, codex-ember-dark/light, codex-lichen-dark, sumi-light)
+   are kept for a future optional download. Do not import from the MVP bundle. */
+
+/* Sumi: ink rules, vermilion seal numbers, ruled-paper code */
+:root[data-theme="sumi-light"] [data-andw-document] h1 {
+  padding-left: 16px;
+  border-left: 6px solid var(--andw-doc-heading);
+  font-weight: 700;
+}
+
+:root[data-theme="sumi-light"] [data-andw-document] h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--andw-doc-heading);
+}
+
+:root[data-theme="sumi-light"] [data-andw-document] h2::before {
+  content: counter(andw-ch, cjk-ideographic);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: var(--andw-accent);
+  color: var(--andw-on-accent);
+  font: 700 15px/1 var(--andw-font-doc-heading);
+  border-radius: 2px;
+  transform: rotate(-4deg);
+}
+
+:root[data-theme="sumi-light"] [data-andw-document] .md-code {
+  border: 0;
+  border-left: 3px solid var(--andw-doc-heading);
+  background: repeating-linear-gradient(transparent 0 23px, rgba(28, 26, 23, 0.08) 23px 24px), var(--andw-doc-code-bg);
+}
+
+:root[data-theme="sumi-light"] [data-andw-document] .md-code-head { background: transparent; border-bottom: 1px solid var(--andw-doc-code-border); }
+
+:root[data-theme="sumi-light"] [data-andw-document] .md-table-wrap { border-width: 2px 0; border-color: var(--andw-doc-heading); }
+
+:root[data-theme="sumi-light"] [data-andw-document] .md-mermaid-scroll { border: 1px solid var(--andw-doc-heading); }
+
+/* Mixed rule (kept in document.css for the 2 remaining themes): the sumi-light selector was removed from
+   :root:is([data-theme="sumi-light"], [data-theme="blueprint-dark"], [data-theme="newsprint-light"]) [data-andw-document] { counter-reset / counter-increment / numbering ... } — re-add it when sumi-light is installed. */

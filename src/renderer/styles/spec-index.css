@@ -1,0 +1,34 @@
+/* V-04 role-specific index in the right panel. Uses the existing app tokens only; no new animation. */
+.spec-index { display: block; }
+.spec-summary { margin: 0 8px 6px; color: var(--andw-text-muted); font-size: var(--andw-text-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.spec-summary strong { color: var(--andw-text); }
+.spec-conflict { color: var(--andw-text-subtle); }
+.spec-results { color: var(--andw-text-subtle); }
+.spec-sub-title { margin: 10px 8px 4px; font-size: var(--andw-text-xs); font-weight: 600; letter-spacing: 0.04em; color: var(--andw-text-subtle); }
+.spec-count-inline { font-weight: 400; margin-left: 4px; }
+.spec-list { margin: 0; padding: 0; list-style: none; max-height: 46vh; overflow-y: auto; }
+.spec-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 5px 8px; border-radius: var(--andw-radius-sm); }
+.spec-item:hover { background: var(--andw-surface-hover); }
+.spec-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; flex: 1 1 100%; color: var(--andw-text); font-size: var(--andw-text-sm); line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
+.spec-link:hover .spec-id, .spec-link:hover .spec-path { text-decoration: underline; }
+.spec-link:focus-visible { outline: 2px solid var(--andw-accent); outline-offset: 2px; border-radius: 3px; }
+.spec-id { font-family: var(--andw-font-mono); font-size: var(--andw-text-xs); font-weight: 600; color: var(--andw-accent); white-space: nowrap; }
+.spec-title { color: var(--andw-text-muted); min-width: 0; }
+.spec-path { font-family: var(--andw-font-mono); font-size: var(--andw-text-xs); color: var(--andw-text); overflow-wrap: anywhere; }
+.spec-sub { flex: 1 1 100%; color: var(--andw-text-subtle); font-size: var(--andw-text-xs); overflow-wrap: anywhere; }
+.spec-meta { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.spec-chip { display: inline-block; padding: 0 6px; border: 1px solid var(--andw-border-strong); border-radius: var(--andw-radius-pill); font-size: var(--andw-text-xs); line-height: 18px; color: var(--andw-text-muted); white-space: nowrap; }
+.spec-chip.is-conflict { color: var(--andw-warning); border-color: var(--andw-warning); background: var(--andw-warning-soft); }
+.spec-chip.is-result-pass { color: var(--andw-success); border-color: var(--andw-success); }
+.spec-chip.is-result-fail { color: var(--andw-danger); border-color: var(--andw-danger); background: var(--andw-danger-soft); }
+.spec-chip.is-result-skip { color: var(--andw-warning); border-color: var(--andw-warning); }
+.spec-accept { flex: 1 1 100%; color: var(--andw-text-subtle); font-size: var(--andw-text-xs); line-height: 1.5; overflow-wrap: anywhere; }
+.spec-accept-label { font-weight: 600; }
+.spec-accept-link { flex: 1 1 100%; font-size: var(--andw-text-xs); color: var(--andw-accent); }
+.spec-method { display: inline-block; min-width: 48px; padding: 0 6px; border: 1px solid currentColor; border-radius: var(--andw-radius-xs); text-align: center; font-family: var(--andw-font-mono); font-size: var(--andw-text-xs); font-weight: 700; line-height: 18px; }
+.spec-method.m-get { color: var(--andw-success); }
+.spec-method.m-post { color: var(--andw-accent); }
+.spec-method.m-put, .spec-method.m-patch { color: var(--andw-warning); }
+.spec-method.m-delete { color: var(--andw-danger); }
+.spec-method.m-head, .spec-method.m-options { color: var(--andw-text-muted); }
+.spec-empty { margin-bottom: 0; }

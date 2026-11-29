@@ -1,0 +1,92 @@
+/*
+ * Document typography shared by the print preview, the PDF and the static HTML export.
+ * Fixed, light, print-oriented colours: it never follows the screen theme, and it has no animation, hover effect or screen-only chrome.
+ */
+.pd-root {
+  --pd-text: #1b1f24;
+  --pd-muted: #5b6573;
+  --pd-line: #c9d0d8;
+  --pd-soft: #f1f3f6;
+  --pd-accent: #1c6f8f;
+  color: var(--pd-text);
+  background: #fff;
+  font-family: "BIZ UDPGothic", "Yu Gothic Medium", "Yu Gothic", "Meiryo", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-break: strict;
+  orphans: 3;
+  widows: 3;
+}
+.pd-root * { box-sizing: border-box; animation: none !important; transition: none !important; }
+.pd-head { font-family: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif; margin: 0 0 14pt; padding: 1pt 0 6pt; border-bottom: 0.75pt solid var(--pd-line); color: var(--pd-muted); font-size: 8.5pt; line-height: 1.8; }
+.pd-head b { color: var(--pd-text); font-weight: 700; }
+
+.pd-root h1, .pd-root h2, .pd-root h3, .pd-root h4, .pd-root h5, .pd-root h6 {
+  font-family: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+  line-height: 1.4;
+  margin: 1.4em 0 0.5em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.pd-root h1 { font-size: 21pt; margin-top: 0; padding-bottom: 6pt; border-bottom: 1.5pt solid var(--pd-text); }
+.pd-root h2 { font-size: 15.5pt; padding-left: 8pt; border-left: 3.5pt solid var(--pd-accent); }
+.pd-root h3 { font-size: 12.5pt; }
+.pd-root h4 { font-size: 11pt; }
+.pd-root h5, .pd-root h6 { font-size: 10.5pt; color: var(--pd-muted); }
+.pd-root p { margin: 0 0 0.8em; }
+.pd-root ul, .pd-root ol { margin: 0 0 0.8em; padding-left: 1.6em; }
+.pd-root li { margin: 0.15em 0; }
+.pd-root li > .pd-li-body > p:last-child { margin-bottom: 0; }
+.pd-root li.pd-task { list-style: none; margin-left: -1.4em; display: flex; gap: 0.4em; }
+.pd-task-box { flex: none; }
+.pd-root hr { border: 0; border-top: 0.75pt solid var(--pd-line); margin: 1.2em 0; }
+.pd-root blockquote { margin: 0 0 0.9em; padding: 2pt 0 2pt 11pt; border-left: 3pt solid var(--pd-line); color: #38424d; break-inside: avoid; }
+.pd-root a { color: var(--pd-accent); text-decoration: underline; }
+.pd-url { color: var(--pd-muted); font-size: 0.85em; }
+.pd-inline-code { font-family: "JetBrains Mono NL", Consolas, "BIZ UDGothic", "BIZ UDPGothic", "MS Gothic", monospace; font-size: 0.9em; background: var(--pd-soft); padding: 0.05em 0.3em; border-radius: 2pt; }
+.pd-code { margin: 0 0 0.9em; border: 0.75pt solid var(--pd-line); border-radius: 3pt; background: var(--pd-soft); overflow: hidden; }
+.pd-code figcaption { padding: 2pt 8pt; font-size: 8pt; letter-spacing: 0.04em; color: var(--pd-muted); border-bottom: 0.75pt solid var(--pd-line); }
+.pd-code pre, .pd-diagram-error pre { margin: 0; padding: 7pt 9pt; font-family: "JetBrains Mono NL", Consolas, "BIZ UDGothic", "BIZ UDPGothic", "MS Gothic", monospace; font-size: 8.6pt; line-height: 1.55; white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; }
+.pd-code pre code, .pd-diagram-error pre code { font: inherit; background: none; padding: 0; }
+.pd-table { width: 100%; border-collapse: collapse; margin: 0 0 1em; font-size: 9.5pt; line-height: 1.55; }
+.pd-table th, .pd-table td { border: 0.75pt solid var(--pd-line); padding: 3.5pt 6pt; vertical-align: top; text-align: left; }
+.pd-table th { background: var(--pd-soft); font-weight: 700; }
+.pd-table thead { display: table-header-group; }
+.pd-table tr { break-inside: avoid; page-break-inside: avoid; }
+.pd-align-center { text-align: center !important; }
+.pd-align-right { text-align: right !important; }
+.pd-image { display: block; max-width: 100%; max-height: 235mm; width: auto; height: auto; margin: 0.4em auto; break-inside: avoid; }
+.pd-diagram { margin: 0.6em 0 1em; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.pd-diagram img { max-width: 100%; max-height: 235mm; height: auto; }
+.pd-diagram-error, p.pd-missing, span.pd-missing { color: #8a4b00; }
+.pd-diagram-error { margin: 0 0 1em; border: 0.75pt dashed #c58b3a; border-radius: 3pt; padding: 6pt 8pt; background: #fff8ec; }
+p.pd-missing { border: 0.75pt dashed #c58b3a; border-radius: 3pt; padding: 3pt 8pt; background: #fff8ec; font-size: 9pt; }
+.pd-footnotes { margin-top: 1.6em; padding-top: 6pt; border-top: 0.75pt solid var(--pd-line); font-size: 9pt; color: #38424d; }
+.pd-fn-ref { font-size: 0.75em; }
+
+/* Cover, table of contents, landscape. Fixed print colours like the rest of this file. */
+.pd-image, .pd-diagram img { object-fit: contain; } /* a height clamp never distorts the picture */
+.pd-landscape .pd-image, .pd-landscape .pd-diagram img { max-height: 150mm; }
+.pd-cover { display: flex; flex-direction: column; justify-content: space-between; min-height: 245mm; padding: 28mm 6mm 14mm 12mm; border-left: 4pt solid var(--pd-accent); break-after: page; page-break-after: always; }
+.pd-landscape .pd-cover { min-height: 160mm; padding-top: 22mm; padding-bottom: 10mm; }
+.pd-cover-kind { margin: 0 0 10pt; font-size: 10.5pt; letter-spacing: 0.16em; color: var(--pd-accent); font-family: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif; font-weight: 700; }
+.pd-cover-title { margin: 0; font-size: 28pt; line-height: 1.35; font-weight: 700; font-family: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif; overflow-wrap: anywhere; }
+.pd-cover-title-xl { font-size: 28pt; }
+.pd-cover-title-l { font-size: 22pt; }
+.pd-cover-title-m { font-size: 17pt; }
+.pd-cover-title-s { font-size: 13pt; }
+.pd-cover-title-xs { font-size: 10.5pt; }
+.pd-cover-facts { margin: 0; display: grid; gap: 5pt; font-size: 10pt; color: var(--pd-muted); border-top: 0.75pt solid var(--pd-line); padding-top: 10pt; }
+.pd-cover-facts div { display: grid; grid-template-columns: 7em 1fr; gap: 8pt; }
+.pd-cover-facts dt { font-weight: 700; color: var(--pd-text); }
+.pd-cover-facts dd { margin: 0; overflow-wrap: anywhere; }
+.pd-toc { break-after: page; page-break-after: always; }
+.pd-toc-title { margin: 0 0 12pt; padding-bottom: 5pt; border-bottom: 1.5pt solid var(--pd-text); font-size: 17pt; font-weight: 700; font-family: "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif; }
+.pd-toc ol { list-style: none; margin: 0; padding: 0; }
+.pd-toc li { margin: 0; padding: 2.5pt 0; line-height: 1.55; break-inside: avoid; }
+.pd-toc a { color: var(--pd-text); text-decoration: none; }
+.pd-toc-l0 { font-weight: 700; font-size: 11pt; margin-top: 5pt !important; }
+.pd-toc-l1 { padding-left: 1.4em !important; font-size: 10.5pt; }
+.pd-toc-l2 { padding-left: 2.8em !important; font-size: 9.5pt; color: var(--pd-muted); }

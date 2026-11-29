@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege for GITHUB_TOKEN: the job only checks out the repository and
+# runs npm ci, typecheck and the unit tests. Nothing writes to the repository,
+# issues, pull requests or packages, so only read access to contents is granted.
+permissions:
+  contents: read
+
+jobs:
+  typecheck-and-unit:
+    # Uses only GitHub-hosted runner minutes already included free with the
+    # account's plan — no third-party or paid service is added.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  # Electron E2E (Playwright + _electron) needs a virtual display and
+  # Electron sandbox flags that are not yet set up for this CI runner.
+  # It is run locally before every PR (see the PR description for results)
+  # until that is in place; tracked as a follow-up, not silently skipped.

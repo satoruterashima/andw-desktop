@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/andw/schema/v1",
+  "title": "ANDW.md Frontmatter v1 (draft)",
+  "description": "YAML frontmatter parsed as JSON-compatible structure. Secure real-path checks must be implemented in runtime.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/workspace"
+    },
+    {
+      "$ref": "#/$defs/project"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$",
+      "maxLength": 128
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*://)[^\\\\]+$"
+    },
+    "projectEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        }
+      },
+      "additionalProperties": false
+    },
+    "docEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "overview",
+            "requirements",
+            "architecture",
+            "design",
+            "specification",
+            "workflow",
+            "api",
+            "testing",
+            "manual",
+            "plan",
+            "security",
+            "decision",
+            "other"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        }
+      },
+      "additionalProperties": false
+    },
+    "workspace": {
+      "type": "object",
+      "required": [
+        "andw_version",
+        "type",
+        "name",
+        "projects"
+      ],
+      "properties": {
+        "andw_version": {
+          "const": 1
+        },
+        "type": {
+          "const": "workspace"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/projectEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "andw_version",
+        "type",
+        "id",
+        "name",
+        "documents"
+      ],
+      "properties": {
+        "andw_version": {
+          "const": 1
+        },
+        "type": {
+          "const": "project"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/docEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

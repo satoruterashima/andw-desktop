@@ -1,0 +1,73 @@
+/* Print preview overlay + @media print rules (app only; the document typography is print-doc.css). */
+.print-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--andw-bg);
+  color: var(--andw-text);
+  font-family: var(--andw-font-ui);
+}
+.pp-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 16px;
+  padding-top: 48px; /* clears the window title bar overlay */
+  border-bottom: 1px solid var(--andw-border, rgba(127, 127, 127, 0.3));
+}
+.pp-title { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.pp-title svg { width: 18px; height: 18px; }
+.pp-meta { color: var(--andw-text-muted, inherit); opacity: 0.75; font-size: 0.85em; }
+.pp-spacer { flex: 1 1 auto; }
+.pp-status {
+  margin: 0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--andw-border, rgba(127, 127, 127, 0.3));
+}
+.pp-status svg, .pp-loading svg { width: 16px; height: 16px; flex: none; }
+.pp-status.is-ok { background: color-mix(in srgb, #2e9e6a 18%, transparent); }
+.pp-status.is-warn { background: color-mix(in srgb, #d9962b 20%, transparent); }
+.pp-status.is-error { background: color-mix(in srgb, #d6455a 22%, transparent); }
+.pp-warn { padding: 8px 16px; background: color-mix(in srgb, #d9962b 14%, transparent); font-size: 0.88em; }
+.pp-warn p { margin: 0 0 4px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.pp-warn svg { width: 16px; height: 16px; }
+.pp-warn ul { margin: 0; padding-left: 22px; overflow-wrap: anywhere; }
+.pp-scroll { flex: 1 1 auto; overflow: auto; padding: 24px 16px 48px; background: color-mix(in srgb, var(--andw-bg) 82%, #808890); }
+.pp-loading { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 48px 0; }
+/* A4 portrait sheet: 210mm wide, with the standard margins the PDF uses (16.5mm sides). */
+.pd-paper {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 18mm 16.5mm 20mm;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* A4 landscape sheet: 297mm wide. */
+.pd-paper.is-landscape { width: 297mm; min-height: 210mm; }
+.pp-options { display: inline-flex; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; font-size: 0.88em; }
+.pp-seg { display: inline-flex; gap: 10px; padding-right: 12px; border-right: 1px solid var(--andw-border, rgba(127, 127, 127, 0.3)); }
+.pp-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.pp-hint { opacity: 0.7; }
+
+@media print {
+  /* a dark screen theme must not paint the page margins (Chromium follows color-scheme for the canvas) */
+  :root { color-scheme: light !important; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body > #root, #andw-fx, #andw-fx-back { display: none !important; }
+  .print-preview { position: static !important; display: block !important; background: #fff !important; }
+  .pp-bar, .pp-status, .pp-warn, .pp-loading { display: none !important; }
+  .pp-scroll { overflow: visible !important; padding: 0 !important; background: #fff !important; }
+  .pd-paper { width: auto !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  * { animation: none !important; transition: none !important; }
+}

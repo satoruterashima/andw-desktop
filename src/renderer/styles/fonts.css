@@ -1,0 +1,39 @@
+/*
+ * Bundled fonts. All local files, loaded by the app itself — never from the network (CSP: font-src 'self').
+ * Provenance, versions and licences: THIRD_PARTY_LICENSES.md (SIL OFL 1.1 texts: src/renderer/public/licenses/ -> dist/renderer/licenses/).
+ *
+ *  - BIZ UDPGothic 1.051 (Regular / Bold) — google/fonts ofl/bizudpgothic. Subset to the characters Japanese documents use
+ *    (outlines untouched; no Reserved Font Name). UI, Japanese body text.
+ *  - JetBrains Mono NL 2.304 (Regular / Bold) — JetBrains/JetBrainsMono release v2.304, unmodified static TTFs (no subsetting, no format
+ *    conversion, no renaming, no glyph edits). Code. The NL build has no ligatures. SIL OFL 1.1, no Reserved Font Name.
+ *    Licence + notices: src/renderer/public/licenses/OFL-JetBrainsMono.txt, FONT-NOTICES.txt.
+ * The family names are the stack names the themes already used, so the stacks keep their order and the system fonts remain fallbacks.
+ */
+@font-face {
+  font-family: "BIZ UDPGothic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/BIZUDPGothic-Regular.subset.woff") format("woff");
+}
+@font-face {
+  font-family: "BIZ UDPGothic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/BIZUDPGothic-Bold.subset.woff") format("woff");
+}
+@font-face {
+  font-family: "JetBrains Mono NL";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMonoNL-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "JetBrains Mono NL";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMonoNL-Bold.ttf") format("truetype");
+}

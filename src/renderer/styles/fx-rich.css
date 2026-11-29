@@ -1,0 +1,536 @@
+/*
+ * Rich-only motion. Standard / Subtle / Off never match these rules:
+ * every rule below is scoped to  :root[data-motion-intensity="rich"]:not([data-motion="off"])  (Motion OFF and the OS
+ * "reduce motion" setting both set data-motion="off"). The matching JS lives in src/renderer/fx and has the same gate.
+ * The design rules are summarised at the top of src/renderer/fx/rich.ts.
+ */
+
+/* ------------------------------------------------------------------ overlay layer (nodes exist only while Rich plays) */
+#andw-fx {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout style;
+}
+#andw-fx > * {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+#andw-fx .fx-ring {
+  border-radius: 50%;
+  border: 2px solid var(--fx-c, var(--andw-accent));
+  box-shadow: 0 0 14px var(--fx-c, var(--andw-accent)), inset 0 0 10px color-mix(in srgb, var(--fx-c, var(--andw-accent)) 40%, transparent);
+}
+#andw-fx .fx-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fx-c, var(--andw-accent));
+  box-shadow: 0 0 6px var(--fx-c, var(--andw-accent));
+}
+#andw-fx .fx-frame {
+  transform-origin: 0 0;
+  border-radius: 14px;
+  border: 1.5px solid var(--andw-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--andw-accent) 55%, transparent), inset 0 0 16px color-mix(in srgb, var(--andw-accent) 16%, transparent);
+}
+#andw-fx .fx-ghost {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--andw-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--andw-accent) 38%, transparent);
+}
+#andw-fx .fx-line {
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--andw-accent);
+}
+#andw-fx .fx-line-v {
+  background: linear-gradient(to bottom, transparent, var(--andw-accent) 18%, color-mix(in srgb, var(--andw-accent) 40%, white) 50%, var(--andw-accent) 82%, transparent);
+}
+#andw-fx .fx-line-h {
+  background: linear-gradient(to right, transparent, var(--andw-accent) 30%, color-mix(in srgb, var(--andw-accent) 40%, white) 55%, transparent);
+}
+
+/* Scenes (fx/scenes.ts): the hero frame and copies of cards / rows. All inert overlay nodes. */
+#andw-fx .fx-hero {
+  /* The pressed card / row turning into the document panel: a plain panel (the element's own colours, then the document's), no accent glow. */
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--andw-border);
+  box-shadow: 0 24px 48px -22px rgb(0 0 0 / 0.6);
+  will-change: left, top, width, height, opacity;
+}
+/* Reveal bar (fx/reveal.ts "bar wipe"): a plain accent bar over a heading's box — a separate overlay, it carries no text. */
+#andw-fx .fx-reveal-bar {
+  background: var(--andw-accent);
+  border-radius: 3px;
+  opacity: 0.88;
+}
+/* The spine drawn out of the chosen sidebar row (fx/scenes.ts sidebarSpine). Text-free, thin, no glow:
+   the edge of a document (face + hairline), a darker back plate for thickness and a short accent stripe. transform / opacity only. */
+#andw-fx .fx-spine {
+  transform-origin: 0 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+#andw-fx .fx-spine-strip {
+  transform-origin: 0 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+  border-radius: 3px 0 0 3px;
+  background: color-mix(in srgb, var(--andw-doc-bg) 88%, var(--andw-accent));
+  box-shadow: inset 0 1px 0 0 var(--andw-border), inset 0 -1px 0 0 var(--andw-border), 0 8px 16px -10px rgb(0 0 0 / 0.5);
+}
+#andw-fx .fx-spine-face,
+#andw-fx .fx-spine-back,
+#andw-fx .fx-spine-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+#andw-fx .fx-spine-face {
+  left: 0;
+  right: 0;
+  border-radius: 4px 6px 6px 4px;
+  background: var(--andw-doc-bg);
+  box-shadow: inset 0 0 0 1px var(--andw-border), 0 6px 14px -6px rgb(0 0 0 / 0.5);
+}
+#andw-fx .fx-spine-back {
+  left: 5px;
+  right: -4px;
+  top: 3px;
+  bottom: -3px;
+  border-radius: 4px 7px 7px 4px;
+  background: color-mix(in srgb, var(--andw-doc-bg) 58%, black);
+}
+#andw-fx .fx-spine-mark {
+  left: 0;
+  width: 3px;
+  border-radius: 4px 0 0 4px;
+  background: var(--andw-accent);
+  opacity: 0.85;
+}
+#andw-fx .fx-clone {
+  overflow: hidden;
+  border-radius: 14px;
+}
+/* Deck depth (Scene B only, flagged, default OFF): the document SURFACE shells (fx/scenes.ts deckShells).
+   A layer UNDER the real document (first child of .canvas, clipped to it) with its own perspective holds two text-free
+   shells: the old surface receding, the new one coming forward and landing. They are the sheet's own surface (same
+   background / radius / shadow), never a tinted or dark plate, and never above the content. */
+#andw-fx-back {
+  position: fixed;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+  contain: layout style;
+}
+#andw-fx-back .fx-shell {
+  position: absolute;
+  will-change: transform, opacity;
+}
+#andw-fx-back .fx-shell-face,
+#andw-fx-back .fx-shell-back,
+#andw-fx-back .fx-shell-dim,
+#andw-fx-back .fx-shell-edge,
+#andw-fx-back .fx-deck-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+#andw-fx-back .fx-shell-face {
+  background: var(--andw-doc-bg);
+  box-shadow: var(--andw-doc-shadow);
+}
+/* The thickness: a second, darker plate under the face that shows when the surface is off its resting plane. */
+#andw-fx-back .fx-shell-back {
+  background: color-mix(in srgb, var(--andw-doc-bg) 62%, black);
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.55);
+  opacity: 0;
+}
+/* A plate's edge: hairline + top highlight (no glow, no accent). */
+#andw-fx-back .fx-shell-edge {
+  box-shadow: inset 0 0 0 1px var(--andw-border), inset 0 1px 0 0 color-mix(in srgb, white 18%, transparent);
+  opacity: 0;
+}
+/* While the new surface is still the thin plate drawn out of the sidebar row it is tinted like the
+   selected row (it must read against the dark canvas); the tint fades out as the plate grows into the sheet. Text-free. */
+#andw-fx-back .fx-shell-tint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--andw-accent) 42%, var(--andw-doc-bg));
+  opacity: 0;
+}
+#andw-fx-back .fx-shell-dim {
+  background: black;
+  opacity: 0;
+}
+#andw-fx-back .fx-deck-rim {
+  opacity: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--andw-accent) 55%, transparent), 0 0 22px -4px var(--fx-glow);
+}
+
+/* --------------------------------------------------------- A. document switch: calm continuity (never dark, never blank) */
+/* The old document only dims to 40% while it leaves and the new one starts from the same 40%, so the page never goes
+   dark or empty. Reading starts at once; the light is a faint edge highlight, not a diagonal beam.
+   Fixed title position: the article itself no longer carries a
+   transform on enter OR exit — only opacity (the budget below is unchanged). A transform on the article would drag
+   every descendant along for the ride, title included, which is exactly what is now forbidden. The leading heading
+   (the document's title) additionally gets its own "title-in" rule below instead of the per-block "near" one: it is
+   the only one of the first few blocks that must never travel, so it fades in place while its siblings still get
+   the small depth-cue slide. */
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  & .doc-sheet.page-enter:not(.is-leaving) {
+    animation: andw-rich-enter var(--fx-wipe) var(--fx-scene-delay, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  /* Depth: header "far", first blocks "near" with a very short stagger (all inside the same ~240ms stage). */
+  & .doc-sheet.page-enter:not(.is-leaving) .doc-meta {
+    animation: andw-rich-far var(--fx-wipe) var(--fx-scene-delay, 0ms) var(--andw-ease-enter) backwards;
+  }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(-n + 6):not(:is(h1, h2)) {
+    animation-name: andw-rich-near;
+    animation-duration: var(--fx-wipe);
+    animation-timing-function: var(--andw-ease-enter);
+    animation-fill-mode: backwards;
+  }
+  /* The title: opacity only, at its real final position — never translated, scaled or cloned. */
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(-n + 6):is(h1, h2) {
+    animation-name: andw-rich-title-in;
+    animation-duration: var(--fx-wipe);
+    animation-timing-function: var(--andw-ease-enter);
+    animation-fill-mode: backwards;
+  }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(1) { animation-delay: calc(var(--fx-scene-delay, 0ms) + var(--andw-stagger) * 1); }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(2) { animation-delay: calc(var(--fx-scene-delay, 0ms) + var(--andw-stagger) * 2); }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(3) { animation-delay: calc(var(--fx-scene-delay, 0ms) + var(--andw-stagger) * 3); }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(4) { animation-delay: calc(var(--fx-scene-delay, 0ms) + var(--andw-stagger) * 4); }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(5) { animation-delay: calc(var(--fx-scene-delay, 0ms) + var(--andw-stagger) * 5); }
+  & .doc-sheet.page-enter:not(.is-leaving) [data-andw-document] > :nth-child(6) { animation-delay: calc(var(--fx-scene-delay, 0ms) + var(--andw-stagger) * 6); }
+  /* Exit: short, simple fade only (no translate/scale): dims to 40%. An old document's title lives inside this same
+     article, so any ancestor transform here would drag it too — it fades in place instead (still allowed). */
+  & .doc-sheet.is-leaving {
+    animation: andw-rich-exit var(--andw-dur-exit) cubic-bezier(0.5, 0, 0.9, 0.5) both;
+  }
+}
+/* Opacity budget: the article (x) and its first blocks (y) multiply, so enter starts at 0.5 x 0.8 = 0.4: exactly where the exit ended. */
+@keyframes andw-rich-enter {
+  from {
+    opacity: 0.5;
+  }
+}
+@keyframes andw-rich-far {
+  from {
+    opacity: 0.8;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+@keyframes andw-rich-near {
+  from {
+    opacity: 0.8;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+@keyframes andw-rich-title-in {
+  from {
+    opacity: 0.8;
+  }
+}
+@keyframes andw-rich-exit {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* --------------------------------------------- B. click / selection: press compress + rebound, keyboard focus pulse */
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  & .fx-press {
+    animation: andw-fx-press var(--fx-press) cubic-bezier(0.2, 0.9, 0.3, 1.5) 1;
+  }
+  & button:focus-visible:not(.fx-press),
+  & [role="option"]:focus-visible {
+    animation: andw-fx-focus 460ms ease-out 1;
+  }
+  & .project-card {
+    transition: translate var(--andw-dur-hover) var(--andw-ease-sheet), box-shadow var(--andw-dur-hover) linear, border-color var(--andw-dur-hover) linear;
+  }
+  & .project-card:hover {
+    translate: 0 -3px;
+    box-shadow: 0 10px 26px -14px var(--fx-glow), 0 0 0 1px color-mix(in srgb, var(--andw-accent) 45%, transparent);
+  }
+  & .nav-indicator {
+    box-shadow: 0 0 12px var(--andw-accent), 0 0 3px var(--andw-accent);
+  }
+}
+@keyframes andw-fx-press {
+  0% { scale: 1; }
+  30% { scale: var(--andw-press-scale); }
+  100% { scale: 1; }
+}
+@keyframes andw-fx-focus {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--andw-accent) 70%, transparent); }
+  to { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* ------------------------- C. category / tag / nav: masked expansion with a cascade of items, tag chip pop, failure ring */
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  & .collapse[data-open="true"] .collapse-inner {
+    animation: andw-rich-reveal var(--andw-dur-panel) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(-n + 10) {
+    animation: andw-rich-item calc(var(--andw-dur-panel) * 0.9) var(--andw-ease-sheet) backwards;
+  }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(1) { animation-delay: calc(var(--andw-stagger) * 1); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(2) { animation-delay: calc(var(--andw-stagger) * 2); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(3) { animation-delay: calc(var(--andw-stagger) * 3); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(4) { animation-delay: calc(var(--andw-stagger) * 4); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(5) { animation-delay: calc(var(--andw-stagger) * 5); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(6) { animation-delay: calc(var(--andw-stagger) * 6); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(7) { animation-delay: calc(var(--andw-stagger) * 7); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(8) { animation-delay: calc(var(--andw-stagger) * 8); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(9) { animation-delay: calc(var(--andw-stagger) * 9); }
+  & .collapse[data-open="true"] .collapse-inner .nav-list > li:nth-child(10) { animation-delay: calc(var(--andw-stagger) * 10); }
+  & .doc-tag.is-new {
+    animation: andw-pop calc(var(--andw-dur-tab) * 1.2) var(--andw-ease-sheet) both;
+  }
+  & .doc-tags-error {
+    box-shadow: 0 0 0 1px var(--andw-danger), 0 0 14px color-mix(in srgb, var(--andw-danger) 45%, transparent);
+  }
+}
+@keyframes andw-rich-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes andw-rich-item {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+}
+
+/* --------------------------- D. search / settings / source pane: grow from the pressed point, boundary + mask for source */
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  /* The native dialog's own fade/slide is replaced by fx/rich.ts (circle mask from the pressed control). */
+  & .dialog[open] { animation: none; }
+  & .dialog[open]::backdrop { animation-duration: calc(var(--andw-dur-panel) * 1.1); }
+  & .source-pane {
+    animation: andw-rich-source-in var(--andw-dur-sheet) cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+  & .source-pane.is-closing {
+    animation: andw-rich-source-out var(--andw-dur-exit) cubic-bezier(0.5, 0, 0.9, 0.5) both;
+  }
+  & .palette-item.is-active {
+    box-shadow: inset 2px 0 0 var(--andw-accent), 0 0 18px -8px var(--fx-glow);
+  }
+}
+@keyframes andw-rich-source-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes andw-rich-source-out {
+  to {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+}
+
+/* ------------------------------------- E. dashboard (project overview): game-hub feel for the existing cards, motion only */
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  & .overview .project-card {
+    animation: andw-rich-card calc(var(--fx-wipe) * 1.1) var(--andw-ease-sheet) backwards;
+  }
+  & .overview .project-card:nth-child(1) { animation-delay: calc(var(--andw-stagger) * 2); }
+  & .overview .project-card:nth-child(2) { animation-delay: calc(var(--andw-stagger) * 3); }
+  & .overview .project-card:nth-child(3) { animation-delay: calc(var(--andw-stagger) * 4); }
+  & .overview .project-card:nth-child(4) { animation-delay: calc(var(--andw-stagger) * 5); }
+  & .overview .project-card:nth-child(5) { animation-delay: calc(var(--andw-stagger) * 6); }
+  & .overview .project-card:nth-child(n + 6) { animation-delay: calc(var(--andw-stagger) * 7); }
+}
+@keyframes andw-rich-card {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.94);
+  }
+}
+
+/* ------------------- F. label-outline light: a soft light travels once around the outline of interactive sidebar / toolbar labels */
+/* One CSS pseudo-element per element (no extra DOM, no listeners). It runs only while hovered / keyboard-focused and ends by itself;
+   leaving the element removes it at once (nothing lingers). The shared primitive is also used by the toolbar, Project and tags. */
+@property --fx-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  & :is(.nav-project-head, .nav-tag-btn, .nav-tag, .tb-btn, .tb-search, .dock-btn, .dock-search, .root-card, .tree-row.is-dir)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    opacity: 0;
+    background: conic-gradient(from var(--fx-a), transparent 0 58%, color-mix(in srgb, var(--andw-accent) 70%, transparent) 76%, color-mix(in srgb, var(--andw-accent) 55%, white) 88%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  & :is(.nav-project-head, .nav-tag-btn, .nav-tag, .tb-btn, .tb-search, .dock-btn, .dock-search, .root-card, .tree-row.is-dir):is(:hover, :focus-visible)::after {
+    animation: andw-fx-outline var(--fx-outline) cubic-bezier(0.45, 0.05, 0.25, 1) 1 both;
+  }
+  /* Disabled controls stay quiet. */
+  & :is(.tb-btn, .dock-btn):disabled::after {
+    animation: none;
+  }
+}
+@keyframes andw-fx-outline {
+  0% { --fx-a: 0turn; opacity: 0; }
+  14% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { --fx-a: 1turn; opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ G. scenes: supporting moves around the hero (fx/scenes.ts) */
+/* --fx-scene-delay is read by the document entrance rules above: scene A holds the new document back until the card has grown. */
+:root[data-motion-intensity="rich"]:not([data-motion="off"]) {
+  /* The new document's content appears when the panel has landed (hero first, content after). */
+  &.fx-scene-a {
+    --fx-scene-delay: 200ms;
+  }
+  &.fx-scene-b {
+    --fx-scene-delay: 60ms;
+  }
+  &.fx-scene-c {
+    --fx-scene-delay: 100ms;
+  }
+  /* Deck preview (flagged, default OFF) with a fixed title position: while the Deck face is landing,
+     the old document fades a little further than the Standard budget (0.4 -> 0.7, i.e. it stays MORE readable, never
+     darker) — "receding" is read entirely through the incoming Deck face's own depth (perspective + rotateY + thin
+     shadow), never by moving the old article itself: a transform here would drag the old document's title along for
+     the ride, which the fixed-title-position requirement forbids. Overridden only for the two extra classes (higher
+     specificity), so the default .fx-scene-b exit used by the always-on plain hero above is untouched. */
+  /* While the shells play, the real sheet lends them its surface (text stays exactly where it is, on top of them). */
+  &.fx-deck-shell .doc-sheet:not(.doc-sheet-state) {
+    background: transparent;
+    box-shadow: none;
+  }
+  &.fx-scene-b-deck .doc-sheet.is-leaving {
+    animation: andw-deck-exit var(--andw-dur-exit) cubic-bezier(0.5, 0, 0.9, 0.5) both;
+  }
+  /* A: the side panels settle in after the card has chosen its place (choreography: hero first, supporting panels later). */
+  &.fx-scene-a .sidebar {
+    animation: andw-rich-side-l 480ms 140ms var(--andw-ease-sheet) backwards;
+  }
+  &.fx-scene-a .outline {
+    animation: andw-rich-side-r 480ms 240ms var(--andw-ease-sheet) backwards;
+  }
+  /* B / C: the right-hand contents panel slides into place once the new panel has landed. */
+  &:is(.fx-scene-b, .fx-scene-c) .outline {
+    animation: andw-rich-side-r2 360ms var(--fx-scene-delay) var(--andw-ease-sheet) backwards;
+  }
+  /* C: the other results step aside while the chosen row lifts out of the palette. The chosen row itself (.is-active)
+     stays exactly where it is and fully visible (the growing overlay toward the
+     document carries no cloned text, so nothing stands in for the real row — it simply never needs to hide). */
+  & dialog.fx-picking .palette-item:not(.is-active),
+  & dialog.fx-picking .palette-input,
+  & dialog.fx-picking .palette-foot {
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+  }
+  /* A + B: the table of contents builds up item by item (a new list per document: see the Outline key). */
+  & .outline .toc-item:nth-child(-n + 12) {
+    animation: andw-rich-toc 300ms var(--andw-ease-sheet) backwards;
+  }
+  & .outline .toc-item:nth-child(1) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 90ms); }
+  & .outline .toc-item:nth-child(2) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 116ms); }
+  & .outline .toc-item:nth-child(3) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 142ms); }
+  & .outline .toc-item:nth-child(4) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 168ms); }
+  & .outline .toc-item:nth-child(5) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 194ms); }
+  & .outline .toc-item:nth-child(6) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 220ms); }
+  & .outline .toc-item:nth-child(7) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 246ms); }
+  & .outline .toc-item:nth-child(8) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 272ms); }
+  & .outline .toc-item:nth-child(n + 9) { animation-delay: calc(var(--fx-scene-delay, 0ms) + 298ms); }
+  /* C: while the palette is in front the app steps back (depth); it comes forward again when the palette closes. */
+  & .workbench {
+    /* keep the source-pane grid track transition (codex-ui.css) and add the depth scale */
+    transition: grid-template-columns var(--andw-dur-sheet) var(--andw-ease-sheet), scale 320ms var(--andw-ease-out);
+  }
+  &.fx-palette-open .workbench {
+    scale: 0.985;
+  }
+  & .palette.fx-opening .palette-input {
+    animation: andw-rich-pin 280ms 90ms ease-out backwards;
+  }
+  & .palette.fx-opening .palette-item:nth-child(-n + 8) {
+    animation: andw-rich-pitem 320ms var(--andw-ease-sheet) backwards;
+  }
+  & .palette.fx-opening .palette-item:nth-child(1) { animation-delay: 150ms; }
+  & .palette.fx-opening .palette-item:nth-child(2) { animation-delay: 176ms; }
+  & .palette.fx-opening .palette-item:nth-child(3) { animation-delay: 202ms; }
+  & .palette.fx-opening .palette-item:nth-child(4) { animation-delay: 228ms; }
+  & .palette.fx-opening .palette-item:nth-child(5) { animation-delay: 254ms; }
+  & .palette.fx-opening .palette-item:nth-child(6) { animation-delay: 280ms; }
+  & .palette.fx-opening .palette-item:nth-child(7) { animation-delay: 306ms; }
+  & .palette.fx-opening .palette-item:nth-child(8) { animation-delay: 332ms; }
+}
+@keyframes andw-rich-side-l {
+  from {
+    opacity: 0.55;
+    translate: -22px 0;
+  }
+}
+@keyframes andw-rich-side-r {
+  from {
+    opacity: 0.55;
+    translate: 22px 0;
+  }
+}
+@keyframes andw-rich-side-r2 {
+  from {
+    translate: 20px 0;
+  }
+}
+@keyframes andw-rich-toc {
+  from {
+    opacity: 0;
+    translate: 14px 0;
+  }
+}
+@keyframes andw-rich-pin {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes andw-rich-pitem {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes andw-deck-exit {
+  to {
+    opacity: 0.7;
+  }
+}
