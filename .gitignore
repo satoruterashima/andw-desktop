@@ -3,6 +3,8 @@
 
 # Build output
 /dist/
+# Installer / packaged app output of electron-builder (electron-builder.yml: directories.output)
+/release/
 
 # Test artifacts
 /test-results/

@@ -153,6 +153,8 @@ test('turning it off stops saving but keeps the history readable; "delete" shows
     await openFolder(app, page, work);
     await openDoc(page);
     await openHistory(page);
+    // the local list arrives over IPC after the tab is selected: wait for it (a bare count() does not retry and read 0 under load)
+    await expect(items(page).first()).toBeVisible({ timeout: 15_000 });
     const kept = await items(page).count();
     expect(kept).toBeGreaterThanOrEqual(2);
     await dialog(page).locator('details.snap-details > summary').click();

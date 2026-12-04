@@ -1,0 +1,112 @@
+ANDW Windows installer — third-party notices
+ANDW Windows インストーラー — 第三者ソフトウェアの通知
+===========================================================================
+
+This file covers the components that are compiled into the ANDW installer and
+uninstaller (ANDW-Setup-<version>-x64.exe), which is built with electron-builder
+26.18.0 and NSIS. The application itself (Electron, Chromium, npm packages,
+bundled fonts) is covered by THIRD_PARTY_LICENSES.md, LICENSE.electron.txt and
+LICENSES.chromium.html in the installation folder.
+
+このファイルは、ANDW のインストーラーとアンインストーラーに組み込まれる部品の通知
+です。アプリ本体（Electron・Chromium・npm の依存・同梱フォント）の通知は、
+インストール先の THIRD_PARTY_LICENSES.md・LICENSE.electron.txt・
+LICENSES.chromium.html にあります。
+
+All third-party components below are used UNMODIFIED. Each DLL listed was
+checked to be byte-identical to the DLL in the upstream archive named below.
+以下の部品はすべて改変せずに使っています（上流の配布物の DLL とバイト単位で同一）。
+
+---------------------------------------------------------------------------
+1. NSIS (Nullsoft Scriptable Install System) 3.0.4.1
+---------------------------------------------------------------------------
+Installer runtime, zlib compression, and the plug-ins System.dll,
+nsDialogs.dll and nsExec.dll.
+Copyright (C) 1999-2018 Contributors.
+License: zlib/libpng license — see NSIS-COPYING.txt in this folder.
+https://nsis.sourceforge.io/
+
+---------------------------------------------------------------------------
+2. StdUtils plug-in for NSIS 1.14 (StdUtils.dll, file version 1.1.4.0)
+---------------------------------------------------------------------------
+Copyright (C) 2004-2018 LoRd_MuldeR <MuldeR2@GMX.de>
+
+This library is free software; you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License as published by the Free
+Software Foundation; either version 2.1 of the License, or (at your option) any
+later version. It is distributed WITHOUT ANY WARRANTY.
+Full license text: LGPL-2.1.txt in this folder.
+The author's clarification of the LGPL for NSIS installers:
+StdUtils-LGPL_CLARIFICATION.txt in this folder.
+
+StdUtils contains code under these licenses (texts in this folder):
+  - BLAKE2 — CC0 1.0 Universal: StdUtils-blake2-COPYING.txt
+  - RHash — RHash License (Copyright (c) 2005-2014 Aleksey Kravchenko):
+    StdUtils-rhash-COPYING.txt
+
+Used DLL: Plugins/Unicode/StdUtils.dll of the upstream archive (unmodified).
+Source code (complete, as published by the author, unmodified):
+  StdUtils.2018-10-27.zip — contains Contrib/StdUtils/StdUtils.2018-10-27.Sources.tar
+  SHA-256 3ffe893dc7477fdb1cac551a86ae017509e1f2d0ebdc7185fd0fbaf20870688c
+  Upstream: https://github.com/lordmulder/stdutils/releases/download/1.14/StdUtils.2018-10-27.zip
+  This archive is also provided, unmodified, next to the installer on the
+  distribution page (folder third-party-sources/).
+
+---------------------------------------------------------------------------
+3. Nsis7z plug-in for NSIS 19.00 (nsis7z.dll), using 7-Zip 19.00 source code
+---------------------------------------------------------------------------
+NSIS 7z Extract Plugin.
+(c) brainsucker (Nik Medved), 2009. Updated by Marek Mizanin, 2011.
+Updated by Stuart Welch 2015-2016. Updated by Marek Mizanin, 2019.
+Uses 7-Zip source code, (C) 1999-2015 Igor Pavlov.
+  (as stated in the plug-in's documentation, Contrib/nsis7z/DOC/nsis7z.txt)
+7-Zip 19.00: 7-Zip Copyright (C) 1999-2019 Igor Pavlov.
+  (as stated in 7-Zip 19.00 DOC/License.txt)
+
+This plug-in uses parts of 7-Zip. 7-Zip is licensed under the GNU LGPL
+(GNU Lesser General Public License, version 2.1 or later); some of its files
+are public domain. See 7-Zip-19.00-License.txt (7-Zip 19.00 DOC/License.txt)
+and LGPL-2.1.txt in this folder. 7-Zip: https://www.7-zip.org/
+The plug-in's project compiles no RAR, LZFSE, ZSTD or XXH64 code of 7-Zip.
+
+Used DLL: Plugins/x86-unicode/nsis7z.dll of the upstream archive (unmodified).
+Source code (as published, unmodified):
+  Nsis7z_19.00.7z — the plug-in's own source files (Contrib/nsis7z)
+  SHA-256 6f2f3730049926f40442ee0c8b7d3e3dee7ace544d82467ff8059ea3f4201c58
+  Upstream: https://nsis.sourceforge.io/mediawiki/images/6/69/Nsis7z_19.00.7z
+  7z1900-src.7z — the official 7-Zip 19.00 source code
+  SHA-256 9ba70a5e8485cf9061b30a2a84fe741de5aeb8dd271aab8889da0e9b3bf1868e
+  Upstream: https://www.7-zip.org/a/7z1900-src.7z
+  Both archives are also provided, unmodified, next to the installer on the
+  distribution page (folder third-party-sources/). Every source listed in the
+  plug-in's project file is found in one of these two archives; that the
+  published DLL was built from exactly these files has not been verified by
+  rebuilding it.
+
+---------------------------------------------------------------------------
+4. WinShell plug-in for NSIS, version 20121005 (WinShell.dll)
+---------------------------------------------------------------------------
+Author: Anders. Distribution: https://nsis.sourceforge.io/WinShell_plug-in
+(WinShell.zip, https://nsis.sourceforge.io/mediawiki/images/5/54/WinShell.zip).
+License as stated by the author on that page: "Freeware".
+The download contains only the DLLs, with no license text, readme or source.
+No further redistribution terms from the author have been found; the
+redistribution permission is therefore NOT confirmed. It is included because
+the standard electron-builder NSIS templates use it, by a decision of the ANDW
+rights holder (risk accepted, not resolved).
+Used DLL: Plugins/x86-unicode/WinShell.dll of the upstream archive (unmodified).
+
+WinShell の作者は Anders 氏、配布元は上記の NSIS Wiki、作者の表記は「Freeware」です。
+同梱物はDLLのみで、ライセンス文・ソースはありません。作者による再配布の許諾は
+確認できていません（ANDW の権利者の判断で、未解決のリスクとして受け入れています）。
+
+---------------------------------------------------------------------------
+Files in this folder / このフォルダのファイル
+---------------------------------------------------------------------------
+  INSTALLER-THIRD-PARTY-NOTICES.txt  this file
+  NSIS-COPYING.txt                   NSIS license (zlib/libpng), unmodified
+  LGPL-2.1.txt                       GNU LGPL 2.1, unmodified copy of StdUtils' LGPL.txt
+  StdUtils-LGPL_CLARIFICATION.txt    StdUtils author's clarification, unmodified
+  StdUtils-blake2-COPYING.txt        CC0 1.0 (BLAKE2 in StdUtils), unmodified
+  StdUtils-rhash-COPYING.txt         RHash License (RHash in StdUtils), unmodified
+  7-Zip-19.00-License.txt            7-Zip 19.00 DOC/License.txt, unmodified

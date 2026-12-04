@@ -104,4 +104,21 @@ describe('SearchPalette IME handling', () => {
       vi.useRealTimers();
     }
   });
+
+  it('reopening starts empty BEFORE the dialog is shown: the previous query is never visible / focused when the user types', async () => {
+    const seenAtShow: string[] = [];
+    HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+      seenAtShow.push(this.querySelector('input')?.value ?? '?');
+      this.setAttribute('open', '');
+    };
+    const render = (open: boolean) => act(async () => root.render(createElement(SearchPalette, { open, items, onClose: () => undefined, onPick: () => undefined })));
+    await render(true);
+    const input = container.querySelector('input')!;
+    await act(async () => { setValue(input, '要件'); });
+    expect(input.value).toBe('要件');
+    await render(false); // closed (the query stays in state while closed)
+    await render(true); // reopened
+    expect(seenAtShow).toEqual(['', '']); // the reopened dialog was shown with an empty input, not the stale '要件'
+    expect(container.querySelector('input')!.value).toBe('');
+  });
 });
