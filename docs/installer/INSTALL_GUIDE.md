@@ -1,12 +1,10 @@
 # ANDW のインストールとアンインストール（Windows 11 x64）
 
-> **公開準備中：** v0.1.1 のインストーラーは、Releases で公開する準備中です。**公開されるまでは、Releases にインストーラーはありません。** この手順は、公開後のものです。それまでは、ソースコードから利用してください（[README](../../README.md)）。
-
 - **対象：** Windows 11 x64 だけです（Windows 10・ARM64・macOS・Linux は対象外）。
 - **必要なもの：** インストーラー `ANDW-Setup-0.1.1-x64.exe` だけです。Node.js や npm は要りません。
 - **管理者権限：** 要りません。いま使っているユーザーのためだけにインストールします（per-user）。
 - **インストール中の通信：** ありません。追加のソフトウェアも入れません。
-- **入手先：** [GitHub の Releases](https://github.com/satoruterashima/andw-desktop/releases) だけです。ほかの場所から入手したファイルは使わないでください。
+- **入手先：** 公式の [GitHub Release v0.1.1](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1) だけです。ほかの場所から入手したファイルは使わないでください。
 - **画面の文言：** 下の画面の名前やボタンの表記は、Windows の言語や設定によって異なることがあります。
 
 ## 1. ダウンロードした後に確かめること
