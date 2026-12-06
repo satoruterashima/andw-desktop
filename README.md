@@ -6,7 +6,7 @@
 
 ANDW（アンドゥ）は、プロジェクトのドキュメント（Markdown）を開いて、読みやすく表示することに特化したデスクトップアプリです。汎用のエディタや IDE、タスク管理ツールではありません。通常の閲覧・表示・出力では、元の Markdown ファイルを読み取るだけで変更しません。ファイルへの書き込みが起きるのは、利用者が確認画面で明示的に操作したときだけです（`ANDW.md` の新規作成、既存の `ANDW.md` への文書の追記、過去の版からの**文書の復元**）。復元は、選んだ Markdown ファイルそのものを置き換えます。
 
-> **状態: v0.1.1。** 対象は Windows 11 x64 のみです。**v0.1.1 の Windows 11 x64 向けインストーラー（コード署名なし）は公開準備中です。正式公開後は [GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases) から入手できます。現在はソースコードから利用できます**（[ソースから使う場合](#ソースから起動する) を参照）。
+> **状態: v0.1.1（公開済み）。** 対象は Windows 11 x64 のみです。**Windows 11 x64 向けのインストーラー（`ANDW-Setup-0.1.1-x64.exe`、コード署名なし）は、[GitHub Releases の v0.1.1](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1) で公開しています。** ソースコードからビルドして使うこともできます（[ソースから起動する](#ソースから起動する)）。
 
 ## 特徴
 
@@ -31,9 +31,7 @@ ANDW（アンドゥ）は、プロジェクトのドキュメント（Markdown�
 
 ## インストール（Windows 11 x64）
 
-> **公開準備中：** 次の手順は、インストーラーを Releases で公開した後のものです。**公開されるまでは、Releases にインストーラーはありません。** それまでは、ソースコードから利用してください。
-
-1. [Releases](https://github.com/satoruterashima/andw-desktop/releases) から、`ANDW-Setup-<版>-x64.exe` と `ANDW-Setup-<版>-x64.exe.sha256` をダウンロードします。
+1. 公式の [Release v0.1.1](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1) から、`ANDW-Setup-0.1.1-x64.exe` と `ANDW-Setup-0.1.1-x64.exe.sha256` をダウンロードします。
 2. PowerShell で次を実行し、表示された値が `.sha256` の値と一致することを確かめます。
 
    ```powershell

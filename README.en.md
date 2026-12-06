@@ -6,7 +6,7 @@
 
 ANDW is a desktop app specialised in opening a project's documents (Markdown) and presenting them in a readable way. It is not a general-purpose editor, an IDE, or a task-management tool. Ordinary viewing, display and export only read your original Markdown files and do not change them. Files are written only when you explicitly confirm an action on a confirmation screen: creating a new `ANDW.md`, appending documents to an existing `ANDW.md`, or **restoring a document** from an earlier version. A restore replaces the selected Markdown file itself.
 
-> **Status: v0.1.1.** Windows 11 x64 only. **The Windows 11 x64 installer for v0.1.1 (not code-signed) is being prepared for release. Once published, it will be available from [GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases). For now, you can build and run ANDW from source** (see [Run from source](#run-from-source)).
+> **Status: v0.1.1 (released).** Windows 11 x64 only. **The Windows 11 x64 installer (`ANDW-Setup-0.1.1-x64.exe`, not code-signed) is available from [v0.1.1 on GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1).** You can also build and run ANDW from source (see [Run from source](#run-from-source)).
 
 ## Features
 
@@ -31,9 +31,7 @@ ANDW is a desktop app specialised in opening a project's documents (Markdown) an
 
 ## Install (Windows 11 x64)
 
-> **Being prepared for release:** the steps below apply once the installer has been published on Releases. **Until then there is no installer on Releases.** Please use the source code in the meantime.
-
-1. From [Releases](https://github.com/satoruterashima/andw-desktop/releases), download `ANDW-Setup-<version>-x64.exe` and `ANDW-Setup-<version>-x64.exe.sha256`.
+1. From the official [Release v0.1.1](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1), download `ANDW-Setup-0.1.1-x64.exe` and `ANDW-Setup-0.1.1-x64.exe.sha256`.
 2. In PowerShell, run the following and check that the value matches the one in the `.sha256` file:
 
    ```powershell
