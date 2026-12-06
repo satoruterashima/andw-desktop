@@ -6,7 +6,7 @@
 
 ANDW（アンドゥ）は、プロジェクトのドキュメント（Markdown）を開いて、読みやすく表示することに特化したデスクトップアプリです。汎用のエディタや IDE、タスク管理ツールではありません。通常の閲覧・表示・出力では、元の Markdown ファイルを読み取るだけで変更しません。ファイルへの書き込みが起きるのは、利用者が確認画面で明示的に操作したときだけです（`ANDW.md` の新規作成、既存の `ANDW.md` への文書の追記、過去の版からの**文書の復元**）。復元は、選んだ Markdown ファイルそのものを置き換えます。
 
-> **状態: v0.1.0（初期バージョン）。** 対象は Windows 11 x64 のみです。ビルド済みの配布物（ZIP・インストーラー）は**提供していません**。ソースコードからビルドして利用します。
+> **状態: v0.1.1。** 対象は Windows 11 x64 のみです。**v0.1.1 の Windows 11 x64 向けインストーラー（コード署名なし）は公開準備中です。正式公開後は [GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases) から入手できます。現在はソースコードから利用できます**（[ソースから使う場合](#ソースから起動する) を参照）。
 
 ## 特徴
 
@@ -24,9 +24,30 @@ ANDW（アンドゥ）は、プロジェクトのドキュメント（Markdown�
 | 項目 | 内容 |
 | --- | --- |
 | OS | Windows 11 **x64**（Windows 10・ARM64 は公式サポート対象外） |
-| Node.js | 22（CI で使用しているバージョン） |
+| インストーラーで使う場合 | 追加のソフトウェアは不要です（Node.js も不要） |
+| Node.js（ソースから使う場合） | 22（CI で使用しているバージョン） |
 | パッケージ管理 | npm（Electron などの依存は `npm ci` で取得します） |
 | E2E テスト（任意） | Python と PyMuPDF（`fonts` と `pdf-boundary` の両テストで必要） |
+
+## インストール（Windows 11 x64）
+
+> **公開準備中：** 次の手順は、インストーラーを Releases で公開した後のものです。**公開されるまでは、Releases にインストーラーはありません。** それまでは、ソースコードから利用してください。
+
+1. [Releases](https://github.com/satoruterashima/andw-desktop/releases) から、`ANDW-Setup-<版>-x64.exe` と `ANDW-Setup-<版>-x64.exe.sha256` をダウンロードします。
+2. PowerShell で次を実行し、表示された値が `.sha256` の値と一致することを確かめます。
+
+   ```powershell
+   Get-FileHash .\ANDW-Setup-0.1.1-x64.exe -Algorithm SHA256
+   ```
+
+3. インストーラーを実行します。**コード署名がないため、Microsoft Defender SmartScreen が警告（例：「Windows によって PC が保護されました」）を出すことがあります。** 入手元が上の Releases であることと SHA-256 を確かめたうえで、「詳細情報」→「実行」を選びます。
+4. 管理者権限は要りません（このユーザーだけにインストールします）。インストール先は変更できます。デスクトップのショートカットは作りません。スタートメニューの「ANDW」から起動します。
+
+**更新：** 自動アップデートはありません。新しい版のインストーラーを実行して更新します。版の違うインストーラーによる上書き更新は、v0.1.1 の時点では実機で確かめていません。更新の前に、データの保存場所（下記）のフォルダをバックアップしてください。
+
+**アンインストール：** Windows の「設定」→「アプリ」→「インストールされているアプリ」から行います。設定と履歴（`%APPDATA%\ANDW`）と、開いた文書のフォルダは残ります。完全に消す場合は、`%APPDATA%\ANDW` も削除してください。
+
+詳しくは [docs/installer/INSTALL_GUIDE.md](docs/installer/INSTALL_GUIDE.md) を参照してください。
 
 ## ソースから起動する
 
@@ -47,6 +68,7 @@ npm start
 | `npm test` | 単体テスト（Vitest） |
 | `npm run build` | ビルド |
 | `npm run test:e2e` | E2E テスト（Playwright + Electron。実際にウィンドウを開きます）。`fonts` と `pdf-boundary` のテストは Python と PyMuPDF が必要です |
+| `npm run dist:win` | Windows 用インストーラーを `release/` に作成（コード署名なし、アップロードなし）。手順は [docs/installer/BUILD_AND_PACKAGE.md](docs/installer/BUILD_AND_PACKAGE.md) |
 
 CI（GitHub Actions）で実行しているのは、型チェックと単体テストです。E2E テストは Windows 上でローカルに実行します。
 
@@ -59,12 +81,14 @@ CI（GitHub Actions）で実行しているのは、型チェックと単体テ�
 
 ## データの保存場所
 
-設定・メタデータ（カテゴリやタグ）・ローカルの履歴・復元前の退避は、Windows のアプリデータ領域（Electron の `userData`）に保存されます。ソースを置いたフォルダには保存されません。**これらは暗号化されません**。完全に削除する場合は、そのデータフォルダも削除してください。
+設定・メタデータ（カテゴリやタグ）・ローカルの履歴・復元前の退避は、Windows のアプリデータ領域（Electron の `userData`、通常は `%APPDATA%\ANDW`）に保存されます。ソースを置いたフォルダや、インストール先のフォルダには保存されません。**これらは暗号化されません**。完全に削除する場合は、そのデータフォルダも削除してください。インストールした ANDW と、ソースから起動した ANDW は、同じデータフォルダを使います。
 
 ## 既知の制限
 
 - 対応は Windows 11 x64 のみです。macOS・Linux・Windows 10・ARM64 は対応していません。
-- ビルド済み配布物・インストーラー・コード署名・自動アップデートは提供していません（今後の提供も約束していません）。更新は手動です。
+- インストーラーには**コード署名がありません**（SmartScreen の警告が出ることがあります）。自動アップデート、Microsoft Store での配布はしていません。更新は手動です。
+- インストーラーは、このユーザーだけへのインストールに対応しています（全ユーザー向けのインストールはしません）。
+- 版の違うインストーラーによる上書き更新は、v0.1.1 の時点では実機で確かめていません。
 - 初期バージョンのため、機能や画面は予告なく変わることがあります。
 - 利用者独自の CSS によるテーマ、Google Drive 連携などは**未実装**です（構想は [docs/09_GOOGLE_DRIVE_FUTURE.md](docs/09_GOOGLE_DRIVE_FUTURE.md) にあります）。
 - 日本語の表示用に BIZ UDPGothic（サブセット）、コード表示用に JetBrains Mono NL を同梱しています。
@@ -88,6 +112,9 @@ CI（GitHub Actions）で実行しているのは、型チェックと単体テ�
 | [11_QA_ACCEPTANCE](docs/11_QA_ACCEPTANCE.md) | 受入試験計画 |
 | [12_WORKFLOWS](docs/12_WORKFLOWS.md) | ワークフロー図 |
 | [14_ADR](docs/14_ADR.md) | 設計判断の記録 |
+| [installer/INSTALL_GUIDE](docs/installer/INSTALL_GUIDE.md) | Windows インストーラーの使い方 |
+| [installer/BUILD_AND_PACKAGE](docs/installer/BUILD_AND_PACKAGE.md) | インストーラーの作り方 |
+| [installer/INSTALLER_LICENSES](docs/installer/INSTALLER_LICENSES.md) | インストーラーの第三者ライセンス |
 | [15_AGENT_VISUAL_DOC_STANDARD](docs/15_AGENT_VISUAL_DOC_STANDARD.md) | AI エージェント向けの視覚文書の規格 |
 
 ## ライセンス
@@ -95,6 +122,8 @@ CI（GitHub Actions）で実行しているのは、型チェックと単体テ�
 ANDW 本体は **MIT License** です（[LICENSE](LICENSE)、`Copyright (c) 2026 SATO Works`）。MIT が及ぶのは、ANDW の権利者がこのライセンスで許諾できる部分です。
 
 同梱しているフォント（SIL Open Font License 1.1）、npm の依存パッケージ、Electron／Chromium は、**それぞれのライセンスが適用されます**。一覧は [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) を参照してください。
+
+Windows インストーラーは、NSIS と第三者のプラグイン（StdUtils・nsis7z〔7-Zip〕は GNU LGPL、WinShell は「Freeware」の表記のみ）を含みます。通知とライセンス本文はインストール先の `licenses\installer\` に、LGPL の部分のソースは Release のページに置いています。詳しくは [docs/installer/INSTALLER_LICENSES.md](docs/installer/INSTALLER_LICENSES.md) を参照してください。
 
 ## 問い合わせ・貢献
 

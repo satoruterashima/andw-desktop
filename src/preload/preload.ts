@@ -5,6 +5,9 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { IPC, type AndwApi, type RootChangeNotice } from '../shared/ipc';
 
+/** package.json "version", substituted at build time by scripts/build-electron.mjs (esbuild `define`). */
+declare const __ANDW_VERSION__: string;
+
 const api: AndwApi = {
   openFolder: () => ipcRenderer.invoke(IPC.openFolder),
   reloadRoot: (rootId) => ipcRenderer.invoke(IPC.reloadRoot, rootId),
@@ -41,7 +44,7 @@ const api: AndwApi = {
     ipcRenderer.on(IPC.rootChanged, handler);
     return () => ipcRenderer.removeListener(IPC.rootChanged, handler);
   },
-  info: { version: '0.1.0', platform: process.platform },
+  info: { version: __ANDW_VERSION__, platform: process.platform },
 };
 
 contextBridge.exposeInMainWorld('andw', Object.freeze(api));

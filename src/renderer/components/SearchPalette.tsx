@@ -20,6 +20,16 @@ export function SearchPalette({ open, items, onClose, onPick }: Props) {
   const [active, setActive] = useState(0);
   // IME: Enter/arrows during composition belong to the IME (candidate confirm/select), never to the palette.
   const composing = useRef(false);
+  // Each time the palette opens it starts empty. Adjusted during render (React's pattern for state that follows a prop),
+  // so the reset is committed together with the open state, before the effect below shows and focuses the dialog.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQuery('');
+      setActive(0);
+    }
+  }
   const results = useMemo(() => searchItems(items, query), [items, query]);
 
   useEffect(() => {
@@ -28,8 +38,9 @@ export function SearchPalette({ open, items, onClose, onPick }: Props) {
     wantOpen.current = open;
     if (open) {
       if (!dialog.open) {
-        setQuery('');
-        setActive(0);
+        // The query was already reset during the render that opened the palette (see `wasOpen` above), so the dialog is
+        // shown — and focused — with an empty input. Resetting here instead (setQuery('') in this effect) was applied by a
+        // later render: for a moment the reopened palette showed the previous query, and typing in that moment was wiped.
         dialog.showModal();
         requestAnimationFrame(() => input.current?.focus());
       }

@@ -1,0 +1,91 @@
+# electron-builder configuration — Windows 11 x64 installer (NSIS), local build only.
+# Design and the reasons for these settings: docs/14_ADR.md (ADR-050) and docs/installer/BUILD_AND_PACKAGE.md.
+# Option names / defaults were checked against the JSON schema shipped in app-builder-lib 26.18.0 (scheme.json).
+
+# Used as the Windows Application User Model ID and to derive the NSIS installer GUID.
+# NEVER change it after the first installer is distributed: a new appId gives a new GUID, so upgrades and
+# uninstall of existing installations stop working (scheme.json: NsisOptions.guid).
+appId: io.github.satoruterashima.andw
+productName: ANDW
+copyright: Copyright (c) 2026 SATO Works
+
+directories:
+  buildResources: build
+  # Git-ignored (.gitignore: /release/). Never commit installers.
+  output: release
+
+# Only the bundles produced by `npm run build` and package.json are packaged. main.cjs / preload.cjs are
+# esbuild bundles that require only Node built-ins and `electron`, and the renderer is a Vite bundle, so no
+# node_modules are needed at run time: they are excluded on purpose (smaller package, nothing unexpected).
+files:
+  - package.json
+  - dist/main/main.cjs
+  - dist/preload/preload.cjs
+  - dist/renderer/**/*
+  - "!**/*.map"
+  - "!**/node_modules/**/*"
+
+# Shipped next to ANDW.exe (outside app.asar), so the licenses are readable without the app.
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.ANDW.txt
+  - from: THIRD_PARTY_LICENSES.md
+    to: THIRD_PARTY_LICENSES.md
+  # Notices and license texts for the parts compiled into the installer itself (NSIS, StdUtils, nsis7z / 7-Zip,
+  # WinShell); see docs/installer/INSTALLER_LICENSES.md. The third-party texts are byte-identical to upstream.
+  - from: build/installer-licenses
+    to: licenses/installer
+
+asar: true
+# No native modules: nothing to rebuild for Electron.
+npmRebuild: false
+nodeGypRebuild: false
+
+# Hardening of the packaged executable (https://github.com/electron/fuses). The app needs none of these.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  # Described in scheme.json as an experimental macOS feature; left off on Windows.
+  enableEmbeddedAsarIntegrityValidation: false
+
+# No auto-update, no upload. The npm scripts also pass `--publish never`.
+publish: null
+
+# Unsigned: no certificate or signing service is configured (none was purchased or contracted).
+forceCodeSigning: false
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  # Runs as the invoking user; never asks for administrator rights.
+  requestedExecutionLevel: asInvoker
+  # Writes version info and the icon into ANDW.exe (resedit). No signature is added without a certificate.
+  signAndEditExecutable: true
+
+nsis:
+  # Assisted (wizard) installer, per-user by default, no elevation.
+  oneClick: false
+  perMachine: false
+  selectPerMachineByDefault: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createStartMenuShortcut: true
+  # Not created by the installer (there is no built-in opt-in checkbox); see docs/14_ADR.md (ADR-050).
+  createDesktopShortcut: false
+  shortcutName: ANDW
+  menuCategory: false
+  # User data (settings, metadata, history) is never deleted by the uninstaller.
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  # No auto-update: no elevate helper and no differential-update package.
+  packElevateHelper: false
+  differentialPackage: false
+  unicode: true
+  warningsAsErrors: true
+  artifactName: ANDW-Setup-${version}-${arch}.${ext}
+  uninstallDisplayName: ANDW ${version}

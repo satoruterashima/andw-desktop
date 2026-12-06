@@ -1,7 +1,7 @@
 {
   "name": "andw",
   "productName": "ANDW",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "author": "SATO Works",
@@ -24,7 +24,12 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
-    "test:e2e:strictmode": "node scripts/e2e-strictmode.mjs"
+    "test:e2e:strictmode": "node scripts/e2e-strictmode.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:win:dir": "npm run build && electron-builder --win dir --x64 --publish never",
+    "dist:win:check": "node scripts/check-installer.mjs",
+    "dist:win:sources": "node scripts/prepare-installer-sources.mjs"
   },
   "dependencies": {
     "lucide-react": "1.70.0",
@@ -44,6 +49,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.2.1",
     "electron": "45.2.3",
+    "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
     "jsdom": "^31.0.0",
     "typescript": "7.0.2",

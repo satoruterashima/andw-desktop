@@ -187,12 +187,21 @@
 - 却下: 既存ANDW.mdの全文再生成・整形（コメント・書式を失う）／rendererからの本文・パスの受理／確認なしの自動登録／Workspace本体への文書の追記／所属が曖昧な文書の推定追加／新規作成のサービスへの「上書き許可」の追加（新規作成の安全契約を弱めるため）。
 - 詳細: [06_ANDW_SPEC.md](06_ANDW_SPEC.md) §10、[10_SECURITY_PRIVACY.md](10_SECURITY_PRIVACY.md)。
 
+## ADR-050 Windows 11 x64 向けインストーラー（electron-builder + NSIS、v0.1.1）
+- 背景: v0.1.0 はソース配布のみで、利用には Node.js・npm とビルドが必要だった。Windows 11 x64 の利用者が Node.js なしで導入・更新・削除できる配布形式が必要になった。
+- 決定: ①electron-builder **26.18.0**（MIT、devDependency・版を固定）で NSIS のウィザード型インストーラーを作る。設定は `electron-builder.yml`。②**per-user・昇格なし**（`oneClick: false`・`perMachine: false`・`allowElevation: false`・`requestedExecutionLevel: asInvoker`）。インストール先は選択可、スタートメニューに登録、デスクトップショートカットは作らない。③アンインストールでユーザーデータ（`%APPDATA%\ANDW`）を消さない（`deleteAppDataOnUninstall: false`。`--delete-app-data` を明示した場合だけ削除される）。④`app.asar` には `package.json` と `dist/` のバンドルだけを入れ、`node_modules` を入れない。ライセンスのファイルは ASAR の外にも置く。⑤fuses で `runAsNode`・`NODE_OPTIONS`・`--inspect` を無効化、`onlyLoadAppFromAsar` を有効化。CSP・sandbox・IPC は変更しない。⑥ビルドは publish しない（`publish: null` と `--publish never`）。自動アップデートなし。⑦コード署名なし。SmartScreen の警告と SHA-256 の確認を利用者に案内する。⑧`appId`＝`io.github.satoruterashima.andw`（NSIS の GUID の元。配布後は変更しない）。⑨設定画面の版の表示を、`package.json` の version のビルド時埋め込みに変更。⑩アイコンはアプリ内ロゴから生成した**暫定**の `build/icon.ico`。
+- 第三者の部品: インストーラーに組み込まれる NSIS のプラグインは `StdUtils`・`System`・`WinShell`・`nsDialogs`・`nsExec`・`nsis7z`。`StdUtils`・`nsis7z`（LGPL）は、通知とライセンス本文をインストール先の `licenses\installer\` に置き、ソースのアーカイブをインストーラーと同じ Release に置く。`WinShell` は再配布の条件が「Freeware」の表記だけで未確認のまま、リスクを受け入れて配布する（[installer/INSTALLER_LICENSES.md](installer/INSTALLER_LICENSES.md)）。
+- 却下: Squirrel.Windows（インストール先を選べず自動更新前提）／MSI・WiX（per-user が複雑で過剰）／ZIPのみ（スタートメニュー登録・アンインストールが無い）／perMachine（UAC が必要）／`node_modules` を含む既定の同梱／CSP や fuses を緩めて試験を通すこと。
+- 検証: パッケージ版の試験は、`--inspect` の fuse だけを戻した試験用コピー（`app.asar` は配布物と同一）で行う（`tests/e2e/packaged-smoke.spec.ts`）。配布する `ANDW.exe` そのものは `scripts/verify-packaged-exe.mjs` で検査する。手順は [installer/BUILD_AND_PACKAGE.md](installer/BUILD_AND_PACKAGE.md)。
+- 未決: 公式アイコン／コード署名の要否／版の違うインストーラーによる上書き更新の実機確認。
+
 ---
 
 ## 未決事項
 - Theme API v1の変数名（`--andw-*`／`--andw-doc-*`は暫定）。
 - SVG画像の安全な表示（サニタイザ実装後に検討）。
 - 公式アイコン・最終配色。
+- Windows インストーラーのコード署名の要否。
 - テーマCSSに許可するセレクタ／APIの最小集合とセキュリティの実証。
 - HTML一体型出力のサイズ上限とアセット埋め込み方針。
 - P3のチーム同時編集の同期エンジンと競合解決設計。
