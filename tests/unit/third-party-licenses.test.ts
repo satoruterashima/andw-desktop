@@ -280,7 +280,7 @@ describe('third-party license materials of this repository', () => {
   });
 
   it.each([
-    ['a changed version', (c: any) => { c.manifest.packages.find((p: any) => p.name === 'dompurify').version = '3.5.1'; }, 'version mismatch'],
+    ['a changed version', (c: any) => { c.manifest.packages.find((p: any) => p.name === 'dompurify').version = '0.0.0-changed'; }, 'version mismatch'],
     ['a changed hash', (c: any) => { c.manifest.packages.find((p: any) => p.name === 'elkjs').texts[0].sha256 = '0'.repeat(64); }, 'elkjs@0.12.1: SHA-256'],
     ['a missing entry', (c: any) => { c.manifest.packages = c.manifest.packages.filter((p: any) => p.name !== 'cytoscape'); }, 'differs from what the manifest produces'],
     ['a lost copyright line', (c: any) => { c.manifest.packages[0].copyright.push('Copyright (c) 1999 Not In The Text'); }, 'copyright line is not in the shipped text'],
