@@ -5,7 +5,7 @@
 // Limits (do not describe this as complete detection): inlined code is found only through source maps; code copied
 // into a package without a source map or a copyright line is not detected and is covered by manual manifest entries.
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 export const RECORDS = ['dist/third-party/renderer.json', 'dist/third-party/electron.json'];
@@ -78,13 +78,22 @@ export function packageOf(modulePath) {
 }
 const versionIn = (root, dir) => JSON.parse(readFileSync(path.join(root, dir, 'package.json'), 'utf8')).version;
 
+// package-lock.json is large and asked about for every package: parse it again only when the file changed.
+let lockCache = { id: '', keys: [] };
+function lockKeys(root) {
+  const file = path.join(root, 'package-lock.json');
+  if (!existsSync(file)) return [];
+  const { mtimeMs, size } = statSync(file);
+  const id = `${file} ${mtimeMs} ${size}`;
+  if (lockCache.id !== id) lockCache = { id, keys: Object.keys(JSON.parse(readFileSync(file, 'utf8')).packages ?? {}) };
+  return lockCache.keys;
+}
+
 // Every installed copy of name@version, nested ones included (package-lock.json lists where they are).
 function installedDirs(root, name, version) {
   const dirs = new Set([`node_modules/${name}`]);
-  if (existsSync(path.join(root, 'package-lock.json'))) {
-    for (const key of Object.keys(JSON.parse(readFileSync(path.join(root, 'package-lock.json'), 'utf8')).packages ?? {})) {
-      if (key.endsWith(`node_modules/${name}`) && !key.split('/').includes('..')) dirs.add(key);
-    }
+  for (const key of lockKeys(root)) {
+    if (key.endsWith(`node_modules/${name}`) && !key.split('/').includes('..')) dirs.add(key);
   }
   return [...dirs].filter((d) => existsSync(path.join(root, d, 'package.json')) && versionIn(root, d) === version);
 }
@@ -94,11 +103,13 @@ export function readBundle(root) {
   const problems = [];
   const modules = new Set();
   const outputs = {};
+  const code = new Set();
   for (const file of RECORDS) {
     if (!existsSync(path.join(root, file))) { problems.push(`build record missing (run "npm run build"): ${file}`); continue; }
     const record = readJson(root, file);
     for (const m of record.modules) modules.add(m);
     Object.assign(outputs, record.outputs);
+    for (const f of record.code ?? []) code.add(f);
   }
   const packages = new Map();
   const virtual = [];
@@ -118,7 +129,7 @@ export function readBundle(root) {
     entry.files.push(m);
     packages.set(key, entry);
   }
-  return { problems, modules: [...modules], outputs, packages, virtual, local, unknown };
+  return { problems, modules: [...modules], outputs, code, packages, virtual, local, unknown };
 }
 
 function sourceMapOf(root, file) {
@@ -362,6 +373,8 @@ export function verifyBundle(root, config, bundle) {
     if (!(f in bundle.outputs)) { problems.push(`file in dist/ is not in the build record: ${f}`); continue; }
     const content = readFileSync(path.join(root, f));
     if (sha256(content) !== bundle.outputs[f]) problems.push(`dist/ changed after it was recorded: ${f}`);
+    // Renderer scripts must be chunks of the recorded build: what is inside a worker bundle is not recorded.
+    if (f.startsWith('dist/renderer/') && /\.[cm]?js$/.test(f) && !bundle.code.has(f)) problems.push(`script without a module record (worker or copied file?): ${f}`);
     if (!/\.(c?js|html|css)$/.test(f) && !assetHashes.has(sha256(content)) && !assetHashes.has(textHash(content))) problems.push(`unregistered asset in the build: ${f}`);
   }
   for (const f of Object.keys(bundle.outputs)) if (!onDisk.includes(f)) problems.push(`recorded build file is missing: ${f}`);

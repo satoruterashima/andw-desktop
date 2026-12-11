@@ -36,6 +36,8 @@ function walk(dir, base = dir) {
 // Vite plugin for the renderer (both HTML entry points).
 export function recordRendererModules() {
   const modules = new Set();
+  // Script files whose modules were seen. A script outside this list (a worker, for one) was bundled separately.
+  const code = new Set();
   let outDir = '';
   return {
     name: 'andw-record-modules',
@@ -46,6 +48,7 @@ export function recordRendererModules() {
     generateBundle(_options, bundle) {
       for (const output of Object.values(bundle)) {
         if (output.type === 'chunk') {
+          code.add(`dist/renderer/${output.fileName}`);
           for (const [id, m] of Object.entries(output.modules)) if (m.renderedLength > 0) modules.add(normalizeId(id));
         } else {
           for (const from of output.originalFileNames ?? []) modules.add(normalizeId(path.resolve(ROOT, 'src/renderer', from)));
@@ -57,7 +60,7 @@ export function recordRendererModules() {
     closeBundle() {
       // Everything on disk, so that files copied from public/ are covered as well.
       const outputs = Object.fromEntries(walk(outDir).sort().map((f) => [`dist/renderer/${f}`, sha256(readFileSync(path.join(outDir, f)))]));
-      writeRecord('renderer.json', { modules: [...modules].sort(), outputs });
+      writeRecord('renderer.json', { modules: [...modules].sort(), code: [...code].sort(), outputs });
     },
   };
 }

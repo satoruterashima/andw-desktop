@@ -28,7 +28,7 @@ const pin = (rel: string) => ({ path: rel, sha256: sha256(readFileSync(at(rel)))
 
 function buildRecords() {
   const out = (files: string[]) => Object.fromEntries(files.map((f) => [f, sha256(readFileSync(at(f)))]));
-  json('dist/third-party/renderer.json', { modules: ['node_modules/alpha/index.js', 'node_modules/elkjs/lib/elk.bundled.js', 'src/main.ts'], outputs: out(['dist/renderer/index.html']) });
+  json('dist/third-party/renderer.json', { modules: ['node_modules/alpha/index.js', 'node_modules/elkjs/lib/elk.bundled.js', 'src/main.ts'], code: [], outputs: out(['dist/renderer/index.html']) });
   json('dist/third-party/electron.json', { modules: ['src/main.ts'], outputs: out(['dist/main/main.cjs', 'dist/preload/preload.cjs']) });
 }
 
@@ -196,6 +196,14 @@ describe('third-party license gate (made-up project)', () => {
     const found = problems();
     expect(found).toContain('dist/ changed after it was recorded: dist/main/main.cjs');
     expect(found).toContain('file in dist/ is not in the build record: dist/renderer/stray.js');
+  });
+
+  it('fails for a script that is not a recorded chunk (a worker bundle hides its modules)', () => {
+    put('dist/renderer/assets/worker-1.js', 'self.onmessage = null;\n');
+    edit('dist/third-party/renderer.json', (r) => { r.outputs['dist/renderer/assets/worker-1.js'] = sha256(readFileSync(at('dist/renderer/assets/worker-1.js'))); });
+    expect(problems()).toContain('script without a module record (worker or copied file?): dist/renderer/assets/worker-1.js');
+    edit('dist/third-party/renderer.json', (r) => { r.code = ['dist/renderer/assets/worker-1.js']; });
+    expect(verify(root).problems).toEqual([]);
   });
 
   it('fails without the build records', () => {
