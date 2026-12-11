@@ -1,0 +1,2881 @@
+{
+ "schema": 1,
+ "header": [
+  "ANDW - Third-party notices for code compiled into the application",
+  "",
+  "This file covers third-party JavaScript compiled into resources/app.asar.",
+  "Electron and Chromium: LICENSE.electron.txt and LICENSES.chromium.html. Installer components: licenses/installer/.",
+  "Fonts: dist/renderer/licenses/ inside the app (SIL OFL 1.1).",
+  "",
+  "These components are third-party works distributed under their own licenses, not under the license of ANDW.",
+  "For the Eclipse-licensed parts: no warranty is given and no liability is accepted on behalf of their",
+  "contributors; source code is available as described in THIRD-PARTY-SOURCES-elkjs.txt."
+ ],
+ "virtualModules": [
+  {
+   "id": "virtual:rolldown/runtime.js",
+   "package": "rolldown@1.2.16"
+  },
+  {
+   "id": "virtual:vite/modulepreload-polyfill.js",
+   "package": "vite@8.3.6"
+  },
+  {
+   "id": "virtual:vite/preload-helper.js",
+   "package": "vite@8.3.6"
+  }
+ ],
+ "sourceAliases": [
+  {
+   "host": "lucide-react@1.70.0",
+   "name": "shared",
+   "reason": "The source map of lucide-react points to the shared folder of its own repository, not to another package."
+  }
+ ],
+ "inlines": [
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "@chevrotain/gast",
+   "version": "13.2.0",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "@chevrotain/regexp-to-ast",
+   "version": "13.2.0",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "@chevrotain/utils",
+   "version": "13.2.0",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "chevrotain",
+   "version": "13.2.0",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "chevrotain-allstar",
+   "version": "0.5.0",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "langium",
+   "version": "4.4.0",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "lodash-es",
+   "version": "4.18.1",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "path-browserify",
+   "version": "1.0.1",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "vscode-jsonrpc",
+   "version": "9.0.3",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "vscode-languageserver-protocol",
+   "version": "3.18.4",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "vscode-languageserver-textdocument",
+   "version": "1.0.15",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "@mermaid-js/parser@2.0.1",
+   "name": "vscode-languageserver-types",
+   "version": "3.18.4",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "mermaid@12.3.0",
+   "name": "fastdom",
+   "version": "1.0.12",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "mermaid@12.3.0",
+   "name": "js-yaml",
+   "version": "4.3.2",
+   "detect": "sourcemap"
+  },
+  {
+   "host": "roughjs@4.6.6",
+   "name": "hachure-fill",
+   "version": "0.5.2",
+   "detect": "manual",
+   "evidence": "roughjs ships a bundled file without a source map; the version is the only published one in the range roughjs declares."
+  },
+  {
+   "host": "roughjs@4.6.6",
+   "name": "path-data-parser",
+   "version": "0.1.0",
+   "detect": "manual",
+   "evidence": "roughjs ships a bundled file without a source map; the version is the only published one in the range roughjs declares."
+  },
+  {
+   "host": "roughjs@4.6.6",
+   "name": "points-on-curve",
+   "version": "0.2.0",
+   "detect": "manual",
+   "evidence": "roughjs ships a bundled file without a source map; the version is the only published one in the range roughjs declares."
+  },
+  {
+   "host": "roughjs@4.6.6",
+   "name": "points-on-path",
+   "version": "0.2.1",
+   "detect": "manual",
+   "evidence": "roughjs ships a bundled file without a source map; the version is the only published one in the range roughjs declares."
+  }
+ ],
+ "pinnedFiles": [
+  {
+   "package": "elkjs@0.12.1",
+   "path": "lib/elk.bundled.js",
+   "sha256": "b1032b7cfd2a57c54c6f0e8369d7665e19a579954f7cd20a6dae28f1912ea0d7"
+  }
+ ],
+ "assets": [
+  {
+   "path": "src/renderer/public/licenses/FONT-NOTICES.txt",
+   "sha256": "96741c5b54504bcc3ebb77e7a127bd2c29dd8b36c13824ed9d40e7ce90093872",
+   "text": true
+  },
+  {
+   "path": "src/renderer/public/licenses/OFL-BIZUDPGothic.txt",
+   "sha256": "fdb83ad156cbfa20726c8544a920e61ebde4cf31cb24b78fa5b24960f690abd3",
+   "text": true
+  },
+  {
+   "path": "src/renderer/public/licenses/OFL-JetBrainsMono.txt",
+   "sha256": "5d7bb2ea9601ac4fe4dce29f662494fbf25ba32a23332a33a0d5b4c37e102e7b",
+   "text": true
+  },
+  {
+   "path": "src/renderer/fonts/BIZUDPGothic-Bold.subset.woff",
+   "sha256": "63a247024acddeba0b1a51d419c2062ed7cdae394f025e50050ac0995b203fb7"
+  },
+  {
+   "path": "src/renderer/fonts/BIZUDPGothic-Regular.subset.woff",
+   "sha256": "3cdb32b0eea9ba8b3d121aa9cc97592f78ed60cabb6199cec46603483ec14be6"
+  },
+  {
+   "path": "src/renderer/fonts/JetBrainsMonoNL-Bold.ttf",
+   "sha256": "0198e841824025f8876e5c297f0b9b497ee8d6eb9969710a3328e1303f996ec3"
+  },
+  {
+   "path": "src/renderer/fonts/JetBrainsMonoNL-Regular.ttf",
+   "sha256": "fb3b2575d7b0657359707993288f12a7360344d39387bb26050e276d61f6bd2a"
+  }
+ ],
+ "installerLicenses": [
+  {
+   "path": "build/installer-licenses/7-Zip-19.00-License.txt",
+   "sha256": "8b726d14f08a7fe230ee17d26862712c1bf9a34fbca8d97609ec951148e9e27d"
+  },
+  {
+   "path": "build/installer-licenses/INSTALLER-THIRD-PARTY-NOTICES.txt",
+   "sha256": "a2dcd63686037a31c14b1e5774a2c3408c70329224bcb6701e2ceb422e82674d"
+  },
+  {
+   "path": "build/installer-licenses/LGPL-2.1.txt",
+   "sha256": "1e7e6bae5a5bde32f1ae5a7c37a082d1ab03cf89354f7f936ac40be9e39a6531"
+  },
+  {
+   "path": "build/installer-licenses/NSIS-COPYING.txt",
+   "sha256": "3c8de989f6504d52f5f8dfafedb6668cd47201f5d01f1319570727c091425dd6"
+  },
+  {
+   "path": "build/installer-licenses/StdUtils-LGPL_CLARIFICATION.txt",
+   "sha256": "ae0ab3f49b4473152181c1fe5670435faaca079eda0b261ee31a51a6180bc9e7"
+  },
+  {
+   "path": "build/installer-licenses/StdUtils-blake2-COPYING.txt",
+   "sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328"
+  },
+  {
+   "path": "build/installer-licenses/StdUtils-rhash-COPYING.txt",
+   "sha256": "842fef4921191943e531c6cc939b0334f1c2658c9204e30dd35d13f51fdf70dd"
+  }
+ ],
+ "extraFiles": [
+  {
+   "path": "third-party/licenses/EPL-1.0.html",
+   "sha256": "9a96d0daf98aa6fb4aa530d399c742c66121b0bdae4a1f7ffa22d2135e1df7fd",
+   "ship": "EPL-1.0.html"
+  }
+ ],
+ "components": [
+  {
+   "id": "elkjs-0.12.1---components-compiled-into-lib-elk.bundled.js",
+   "requires": "elkjs@0.12.1",
+   "from": "vendored",
+   "path": "third-party/licenses/components/elkjs-0.12.1---components-compiled-into-lib-elk.bundled.js.txt",
+   "sha256": "248bbe877c424d3066da78733ecac4bb709a074471a57843a432b2d654f4c21f"
+  },
+  {
+   "id": "eclipse-layout-kernel-elk-0.12.1",
+   "requires": "elkjs@0.12.1",
+   "from": "vendored",
+   "path": "third-party/licenses/components/eclipse-layout-kernel-elk-0.12.1.txt",
+   "sha256": "14d5689d0cfacf21bb8a597f631cdd68f61f3f0d29539555dedfd141f66cb0ad"
+  },
+  {
+   "id": "emf-for-gwt-2.12.4-com.genmymodel.emf.gwt-emf-common-emf-eco",
+   "requires": "elkjs@0.12.1",
+   "from": "vendored",
+   "path": "third-party/licenses/components/emf-for-gwt-2.12.4-com.genmymodel.emf.gwt-emf-common-emf-eco.txt",
+   "sha256": "1b03cd3cb77ef64e771b094ecf9af75a661a91dfbe06b493af601296e99d496d"
+  },
+  {
+   "id": "xtext-xtend-runtime-libraries-2.36.0-xbase.lib-xtend.lib",
+   "requires": "elkjs@0.12.1",
+   "from": "vendored",
+   "path": "third-party/licenses/components/xtext-xtend-runtime-libraries-2.36.0-xbase.lib-xtend.lib.txt",
+   "sha256": "beb4e31c4b15552519b52d9ac6d0a6217772e4e39d93c1dedf2cfb70f14d7be8"
+  },
+  {
+   "id": "guava-31.1-jre-guava-gwt",
+   "requires": "elkjs@0.12.1",
+   "from": "vendored",
+   "path": "third-party/licenses/components/guava-31.1-jre-guava-gwt.txt",
+   "sha256": "7e39414d40af7925689ab02756ee86b85e10ac9a151c1f00696840fe48b4ec9e"
+  },
+  {
+   "id": "gwt-2.13.0-runtime-and-jre-emulation",
+   "requires": "elkjs@0.12.1",
+   "from": "vendored",
+   "path": "third-party/licenses/components/gwt-2.13.0-runtime-and-jre-emulation.txt",
+   "sha256": "a1b5d5be8778889f16295281dae9602c4ff121cf0c593be35cfff176b3825f16"
+  }
+ ],
+ "packages": [
+  {
+   "name": "@braintree/sanitize-url",
+   "version": "7.1.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/braintree/sanitize-url.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "0bc46fcdad091a1d914ff9f7981f467faa976fa7a998796afc512f5b6e13287f"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2017 Braintree"
+   ]
+  },
+  {
+   "name": "@chevrotain/gast",
+   "version": "13.2.0",
+   "license": "Apache-2.0",
+   "origin": "direct",
+   "lines": [
+    "Source: git://github.com/Chevrotain/chevrotain.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.txt",
+     "from": "package",
+     "path": "LICENSE.txt",
+     "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    }
+   ],
+   "copyright": [],
+   "noCopyrightReason": "The upstream package carries no copyright line; the author named by the package is listed."
+  },
+  {
+   "name": "@chevrotain/regexp-to-ast",
+   "version": "13.2.0",
+   "license": "Apache-2.0",
+   "origin": "direct",
+   "lines": [
+    "Source: git://github.com/Chevrotain/chevrotain.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.txt",
+     "from": "package",
+     "path": "LICENSE.txt",
+     "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    }
+   ],
+   "copyright": [],
+   "noCopyrightReason": "The upstream package carries no copyright line; the author named by the package is listed."
+  },
+  {
+   "name": "@chevrotain/utils",
+   "version": "13.2.0",
+   "license": "Apache-2.0",
+   "origin": "direct",
+   "lines": [
+    "Source: git://github.com/Chevrotain/chevrotain.git",
+    "Author: Shahar Soel"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.txt",
+     "from": "package",
+     "path": "LICENSE.txt",
+     "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    }
+   ],
+   "copyright": [],
+   "noCopyrightReason": "The upstream package carries no copyright line; the author named by the package is listed."
+  },
+  {
+   "name": "@iconify/utils",
+   "version": "3.1.7",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/iconify/iconify.git",
+    "Author: Vjacheslav Trushkin"
+   ],
+   "texts": [
+    {
+     "label": "license.txt",
+     "from": "package",
+     "path": "license.txt",
+     "sha256": "a86793ac023162ce98b91899601c15f6712f44943163c4f92a0a4bf89152b3bf"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2021-PRESENT Vjacheslav Trushkin"
+   ]
+  },
+  {
+   "name": "@mermaid-js/parser",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/mermaid-js/mermaid.git",
+    "Author: Yokozuna59"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "d872b89e34b794519bb00f82dbad5710435fe5eb37a0a80ed0b72a92db47ced5"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2023 Yokozuna59"
+   ]
+  },
+  {
+   "name": "@upsetjs/venn.js",
+   "version": "2.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/upsetjs/venn.js.git",
+    "Author: Ben Frederickson"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "7bdac5ba137b8460596d8a7148ddf6e453c662bd22733a333ce4da500b3c889d"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2013 Ben Frederickson",
+    "Copyright (c) 2021 Samuel Gratzl"
+   ]
+  },
+  {
+   "name": "bail",
+   "version": "2.0.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/bail",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "ccount",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/ccount",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "chevrotain",
+   "version": "13.2.0",
+   "license": "Apache-2.0",
+   "origin": "direct",
+   "lines": [
+    "Source: git://github.com/Chevrotain/chevrotain.git",
+    "Author: Shahar Soel"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.txt",
+     "from": "package",
+     "path": "LICENSE.txt",
+     "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    }
+   ],
+   "copyright": [],
+   "noCopyrightReason": "The upstream package carries no copyright line; the author named by the package is listed."
+  },
+  {
+   "name": "cose-base",
+   "version": "1.0.3",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/iVis-at-Bilkent/cose-base.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "90ee3cca58dabf88333de774d3d05509516d5e80cec40e0109ae2717d52b0f94"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019 - present, iVis@Bilkent."
+   ]
+  },
+  {
+   "name": "cose-base",
+   "version": "2.2.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/iVis-at-Bilkent/cose-base.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "90ee3cca58dabf88333de774d3d05509516d5e80cec40e0109ae2717d52b0f94"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019 - present, iVis@Bilkent."
+   ]
+  },
+  {
+   "name": "cytoscape",
+   "version": "3.34.4",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/cytoscape/cytoscape.js.git",
+    "Embedded notice: Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203"
+    },
+    {
+     "label": "license-update.mjs",
+     "from": "package",
+     "path": "license-update.mjs",
+     "sha256": "d4317f690ad0f0ff2b616d608d0514f4f97241a07933151ae63947d0dff19c1b"
+    },
+    {
+     "label": "notice carried inside the bundled file cytoscape/dist/cytoscape.esm.mjs",
+     "from": "vendored",
+     "path": "third-party/licenses/cytoscape_3.34.4/3-notice-carried-inside-the-bundled-file-cytoscape-dist-cytosc.txt",
+     "sha256": "1a0a6cc440fbe77461a056de1cb4725213dcf64aa4f2c0e5f6300f959e88fd44"
+    },
+    {
+     "label": "notice carried inside the bundled file cytoscape/dist/cytoscape.esm.mjs",
+     "from": "vendored",
+     "path": "third-party/licenses/cytoscape_3.34.4/4-notice-carried-inside-the-bundled-file-cytoscape-dist-cytosc.txt",
+     "sha256": "d5c4047f614ffbcbb60b77d9d5f29cb0c81632029fb0992a36279d23fae27c5d"
+    }
+   ],
+   "copyright": [
+    "Embedded notice: Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)",
+    "Copyright (c) 2016-2026, The Cytoscape Consortium.",
+    "const license = `Copyright (c) 2016-${year}, The Cytoscape Consortium."
+   ]
+  },
+  {
+   "name": "cytoscape-cose-bilkent",
+   "version": "4.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/cytoscape/cytoscape.js-cose-bilkent.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "39b03b27e43a4f2d28a291b5c729509d2f1baf3d1720516888f49454c16a868d"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2016-2018, The Cytoscape Consortium."
+   ]
+  },
+  {
+   "name": "cytoscape-fcose",
+   "version": "2.2.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/iVis-at-Bilkent/cytoscape.js-fcose.git",
+    "Author: iVis-at-Bilkent"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9f5ea8f5a2689d9e0fd255197282d4526fc2219637d7e76c4ef02f1ea289f544"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2018 - present, iVis-at-Bilkent."
+   ]
+  },
+  {
+   "name": "d3-array",
+   "version": "2.12.1",
+   "license": "BSD-3-Clause",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-array.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "586409690da31408c8348e6acb0bdbabdf4611308778edfc6210eb09492f23a1"
+    },
+    {
+     "label": "notice carried inside the bundled file d3-array/dist/d3-array.mjs",
+     "from": "vendored",
+     "path": "third-party/licenses/d3-array_2.12.1/2-notice-carried-inside-the-bundled-file-d3-array-dist-d3-arra.txt",
+     "sha256": "8b1cb4b56d69be7f3b3f5d1f9ce3d1c08300838aa6d4b9cc6c0c414d5d04b226"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2020 Mike Bostock",
+    "// ISC license, Copyright 2018 Vladimir Agafonkin."
+   ]
+  },
+  {
+   "name": "d3-array",
+   "version": "3.2.5",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-array.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-axis",
+   "version": "3.0.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-axis.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-color",
+   "version": "3.1.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-color.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-format",
+   "version": "3.1.3",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-format.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-hierarchy",
+   "version": "3.1.3",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-hierarchy.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-interpolate",
+   "version": "3.0.2",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-interpolate.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-path",
+   "version": "1.0.9",
+   "license": "BSD-3-Clause",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-path.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "4b2513f280f34835efbeaa334f82b04a9a4c7498786828f75c6d1bbcdc88c56d"
+    }
+   ],
+   "copyright": [
+    "Copyright 2015-2016 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-path",
+   "version": "3.1.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-path.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "2ddaa14e7b1beb245e97239218d2d1ea989a8e5a85a0d5fe73d490eac1b85806"
+    }
+   ],
+   "copyright": [
+    "Copyright 2015-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-sankey",
+   "version": "0.12.3",
+   "license": "BSD-3-Clause",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-sankey.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "38fdb5e42d4842bde17baea7f4bf690c25706ce06c6a90c981c57379f01751b1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2015, Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-scale",
+   "version": "4.0.3",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-scale.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-scale-chromatic",
+   "version": "3.1.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-scale-chromatic.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "e84e731e94f1ce9949fa01c354b02ad7f3d61baeaab8b35f34d18da06918f67a"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock",
+    "Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University"
+   ]
+  },
+  {
+   "name": "d3-selection",
+   "version": "3.0.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-selection.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-shape",
+   "version": "1.3.7",
+   "license": "BSD-3-Clause",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-shape.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "50366760ca8535f84b7aee30309f9ec70f78677843b1fc73491e6d1803edea69"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2015 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-shape",
+   "version": "3.2.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-shape.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-time",
+   "version": "3.1.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-time.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "d3-time-format",
+   "version": "4.1.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/d3/d3-time-format.git",
+    "Author: Mike Bostock"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+    }
+   ],
+   "copyright": [
+    "Copyright 2010-2026 Mike Bostock"
+   ]
+  },
+  {
+   "name": "dagre-d3-es",
+   "version": "7.0.14",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/tbo47/dagre-es.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.md",
+     "from": "package",
+     "path": "LICENSE.md",
+     "sha256": "1521adecf617469732f46e52c8da847796e27763eeec6e45b14522c53032c2f5"
+    }
+   ],
+   "copyright": [
+    "Original dagre-d3 copyright: Copyright (c) 2013 Chris Pettitt",
+    "Original dagre copyright: Copyright (c) 2012-2014 Chris Pettitt",
+    "Original graphlib copyright: Copyright (c) 2012-2014 Chris Pettitt",
+    "Copyright (c) 2022-2024 Thibaut Lassalle, David Newell, Alois Klink, Sidharth Vinod and dagre-es contributors"
+   ]
+  },
+  {
+   "name": "dayjs",
+   "version": "1.11.23",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/iamkun/dayjs.git",
+    "Author: iamkun"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "16e34a46fa584c2cc09682bd36edae63e88c4696371b5d95476f676a65763535"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2018-present, iamkun"
+   ]
+  },
+  {
+   "name": "decode-named-character-reference",
+   "version": "1.3.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/decode-named-character-reference",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "devlop",
+   "version": "1.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/devlop",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "189cbd7c4b2289a2fae63d7038486b9a79a908d0230d28be2ac949f758e4c602"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "dompurify",
+   "version": "3.4.17",
+   "license": "(MPL-2.0 OR Apache-2.0)",
+   "origin": "direct",
+   "lines": [
+    "Source: git://github.com/cure53/DOMPurify.git",
+    "Author: Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)",
+    "License chosen by ANDW: Apache-2.0"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    },
+    {
+     "label": "notice carried inside the bundled file dompurify/dist/purify.es.mjs",
+     "from": "vendored",
+     "path": "third-party/licenses/dompurify_3.4.17/2-notice-carried-inside-the-bundled-file-dompurify-dist-purify.txt",
+     "sha256": "b3bcb4b0714f9b3a2af2785f200af7d7936b4e81805594dc999cc2fb4f8bb1b1"
+    }
+   ],
+   "excludedFiles": [
+    {
+     "path": "LICENSE-MPL",
+     "reason": "ANDW uses DOMPurify under Apache-2.0 (dual license), not MPL-2.0"
+    }
+   ],
+   "copyright": [
+    "/*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE */"
+   ]
+  },
+  {
+   "name": "elkjs",
+   "version": "0.12.1",
+   "license": "EPL-2.0 OR GPL-3.0-or-later",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/kieler/elkjs.git",
+    "Author: Ulf Rüegg",
+    "License chosen by ANDW: EPL-2.0"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.md",
+     "from": "package",
+     "path": "LICENSE.md",
+     "sha256": "0c6ad647e32f97588866d90290059bd358f6635b38e841a74438e2b714fe9f17"
+    },
+    {
+     "label": "notice carried inside the bundled file elkjs/lib/elk.bundled.js",
+     "from": "vendored",
+     "path": "third-party/licenses/elkjs_0.12.1/2-notice-carried-inside-the-bundled-file-elkjs-lib-elk.bundled.txt",
+     "sha256": "aa6ffc108f058cf757de6411505795b65ecf150ef23c0c57bc037e173e943280"
+    },
+    {
+     "label": "notice carried inside the bundled file elkjs/lib/elk.bundled.js",
+     "from": "vendored",
+     "path": "third-party/licenses/elkjs_0.12.1/3-notice-carried-inside-the-bundled-file-elkjs-lib-elk.bundled.txt",
+     "sha256": "50fd263d047fb56da4aa1dded3546ebd7dd0c797f61d6d8e17e9b579b6833158"
+    }
+   ],
+   "copyright": [
+    "* Copyright (c) 2017 Kiel University and others.",
+    "* Copyright (c) 2021 Kiel University and others."
+   ]
+  },
+  {
+   "name": "es-toolkit",
+   "version": "1.53.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/toss/es-toolkit.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "02f3b7dba54e1b4236395ae6d31d9abe56c264a30a9be5c82c8bf36f95cb1ccd"
+    },
+    {
+     "label": "NOTICE",
+     "from": "package",
+     "path": "NOTICE",
+     "sha256": "fbc4178c74242989f8d40f9a4e9c10ce969604c33699a94b1bfffd30cb2634d1"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2024 Viva Republica, Inc.",
+    "Copyright OpenJS Foundation and other contributors <https://openjsf.org/>"
+   ]
+  },
+  {
+   "name": "escape-string-regexp",
+   "version": "5.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: sindresorhus/escape-string-regexp",
+    "Author: Sindre Sorhus"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "1529f88b3675095087120854c6fa2cc1113ab2da2f88c4f6aa4ffe52e98ef81b"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)"
+   ]
+  },
+  {
+   "name": "extend",
+   "version": "3.0.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/justmoon/node-extend.git",
+    "Author: Stefan Thomas <justmoon@members.fsf.org> (http://www.justmoon.net)"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "b079b743d39aa52411eafb06b1519ae4a9992a890b8dbad1dc756a3cc6a37408"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2014 Stefan Thomas"
+   ]
+  },
+  {
+   "name": "hachure-fill",
+   "version": "0.5.2",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git+https://github.com/pshihn/hachure-fill.git",
+    "Author: Preet Shihn"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "d3de97fbfe541d80b7e8d0c9c5ddc55d3d6b65acd2208b46235e5b0b10bbe920"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2023 Preet Shihn"
+   ]
+  },
+  {
+   "name": "is-plain-obj",
+   "version": "4.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: sindresorhus/is-plain-obj",
+    "Author: Sindre Sorhus"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "1529f88b3675095087120854c6fa2cc1113ab2da2f88c4f6aa4ffe52e98ef81b"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)"
+   ]
+  },
+  {
+   "name": "js-yaml",
+   "version": "4.3.2",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: nodeca/js-yaml",
+    "Author: Vladimir Zapparov <dervus.grim@gmail.com>"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "bd470a9114ffb0c125553667203e65dce3ed50a339a3f5c43de24e225c040b7a"
+    }
+   ],
+   "copyright": [
+    "Copyright (C) 2011-2015 by Vitaly Puzrin"
+   ]
+  },
+  {
+   "name": "katex",
+   "version": "0.18.10",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/KaTeX/KaTeX.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "d3c8c167dfa0a8a7f2ace9fc23ddfb89e609adc13b113e958bede249592b852d"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2013-2020 Khan Academy and other contributors"
+   ]
+  },
+  {
+   "name": "khroma",
+   "version": "2.1.0",
+   "license": "see license file",
+   "origin": "direct",
+   "lines": [
+    "Source: github:fabiospampinato/khroma"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "5135f3f7607134fae453693e070d5afb8704957fa2f4388dd4abdc14b99aebfb"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019-present Fabio Spampinato, Andrew Maney"
+   ]
+  },
+  {
+   "name": "layout-base",
+   "version": "1.0.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/iVis-at-Bilkent/layout-base.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "6dfc8a41d27c6bfd01a963b61461f22060aa32909f1c0eda6863755cc3aea9a0"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019 iVis@Bilkent"
+   ]
+  },
+  {
+   "name": "layout-base",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/iVis-at-Bilkent/layout-base.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "6dfc8a41d27c6bfd01a963b61461f22060aa32909f1c0eda6863755cc3aea9a0"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019 iVis@Bilkent"
+   ]
+  },
+  {
+   "name": "lodash-es",
+   "version": "4.18.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: lodash/lodash",
+    "Author: John-David Dalton <john.david.dalton@gmail.com>"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "2314aa0e2bae2fcbc099b29c8815e26688cef6c2cf76226927a3f24f091f7114"
+    }
+   ],
+   "copyright": [
+    "Copyright OpenJS Foundation and other contributors <https://openjsf.org/>"
+   ]
+  },
+  {
+   "name": "longest-streak",
+   "version": "3.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/longest-streak",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "4be46afa7981dcef58b82523ff2d5f203fd93fd32cc596d5983fdb107b882cd7"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2015 Titus Wormer <mailto:tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "lucide-react",
+   "version": "1.70.0",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/lucide-icons/lucide.git",
+    "Author: Eric Fennis"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "ee35498e6684b30c9efaae009415884772f4450b3f6a3ae49103cd550a2c8ceb"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2026 Lucide Icons and Contributors",
+    "Copyright (c) 2013-present Cole Bemis"
+   ]
+  },
+  {
+   "name": "markdown-table",
+   "version": "3.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/markdown-table",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "marked",
+   "version": "16.4.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git://github.com/markedjs/marked.git",
+    "Author: Christopher Jeffrey"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.md",
+     "from": "package",
+     "path": "LICENSE.md",
+     "sha256": "dd923de9769808b2820f68a2ea9d90b62d9348709e13ee95c234e4acc6d3ee09"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)",
+    "Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)",
+    "Copyright © 2004, John Gruber"
+   ]
+  },
+  {
+   "name": "mdast-util-find-and-replace",
+   "version": "3.0.4",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-find-and-replace",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-from-markdown",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-from-markdown",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-gfm",
+   "version": "3.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-gfm",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-gfm-autolink-literal",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-gfm-autolink-literal",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-gfm-footnote",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-gfm-footnote",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-gfm-strikethrough",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-gfm-strikethrough",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-gfm-table",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-gfm-table",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-gfm-task-list-item",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-gfm-task-list-item",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-phrasing",
+   "version": "4.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-phrasing",
+    "Author: Victor Felder <victor@draft.li> (https://draft.li)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "e11634cfe7bf46d5b0f86a9aba3791badad32990b1e35cfc6f29e042b01a58df"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2017 Titus Wormer <tituswormer@gmail.com>",
+    "Copyright (c) 2017 Victor Felder <victor@draft.li>"
+   ]
+  },
+  {
+   "name": "mdast-util-to-markdown",
+   "version": "2.2.3",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-to-markdown",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mdast-util-to-string",
+   "version": "4.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/mdast-util-to-string",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "mermaid",
+   "version": "12.3.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/mermaid-js/mermaid",
+    "Author: Knut Sveidqvist"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "94228ab8fc0bb327fa6c903ce56642885e72f7d2d274e9e33f8eea57e4c887cb"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2014 - 2022 Knut Sveidqvist"
+   ]
+  },
+  {
+   "name": "micromark",
+   "version": "4.0.3",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-core-commonmark",
+   "version": "2.0.4",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-extension-gfm",
+   "version": "3.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: micromark/micromark-extension-gfm",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-extension-gfm-autolink-literal",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: micromark/micromark-extension-gfm-autolink-literal",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-extension-gfm-footnote",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: micromark/micromark-extension-gfm-footnote",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "59e8b888f1d3003cac8583b94deb25d940d4d429dbd7336b1203dc1b0af0ea27"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2021 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-extension-gfm-strikethrough",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: micromark/micromark-extension-gfm-strikethrough",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-extension-gfm-table",
+   "version": "2.1.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: micromark/micromark-extension-gfm-table",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-extension-gfm-task-list-item",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: micromark/micromark-extension-gfm-task-list-item",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "0e99f2710dd25758c759e0578c135dfebc0cf8abb3f5f2b9ae7bec06912b44aa"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-factory-destination",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-destination",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-factory-label",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-label",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-factory-space",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-space",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-factory-title",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-title",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-factory-whitespace",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-whitespace",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-character",
+   "version": "2.1.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-character",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-chunked",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-chunked",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-classify-character",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-classify-character",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-combine-extensions",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-combine-extensions",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-decode-numeric-character-reference",
+   "version": "2.0.2",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-numeric-character-reference",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-decode-string",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-string",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-edit-map",
+   "version": "1.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-edit-map",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-html-tag-name",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-html-tag-name",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-normalize-identifier",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-normalize-identifier",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-resolve-all",
+   "version": "2.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-resolve-all",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "micromark-util-subtokenize",
+   "version": "2.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/micromark/micromark/tree/main/packages/micromark-util-subtokenize",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "path-data-parser",
+   "version": "0.1.0",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git+https://github.com/pshihn/path-data-parser.git",
+    "Author: Preet Shihn"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "a734fd0e3f64745e4d78dd34b37a3546f4488a3e516879d62e952f2b9e0f69a4"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Preet Shihn"
+   ]
+  },
+  {
+   "name": "points-on-curve",
+   "version": "0.2.0",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git+https://github.com/pshihn/bezier-points.git",
+    "Author: Preet Shihn"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "a734fd0e3f64745e4d78dd34b37a3546f4488a3e516879d62e952f2b9e0f69a4"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Preet Shihn"
+   ]
+  },
+  {
+   "name": "points-on-path",
+   "version": "0.2.1",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git+https://github.com/pshihn/points-on-path.git",
+    "Author: Preet Shihn"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "05a601c405df8b356c034413e7d3db9f57300cffad0eea2df809414151914864"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Preet"
+   ]
+  },
+  {
+   "name": "react",
+   "version": "19.3.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/react/react.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ]
+  },
+  {
+   "name": "react-dom",
+   "version": "19.3.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/react/react.git",
+    "Embedded notice: Copyright (c) 2011 Gary Court"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    }
+   ],
+   "copyright": [
+    "Embedded notice: Copyright (c) 2011 Gary Court",
+    "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ]
+  },
+  {
+   "name": "remark-gfm",
+   "version": "4.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: remarkjs/remark-gfm",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "remark-parse",
+   "version": "11.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/remarkjs/remark/tree/main/packages/remark-parse",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "f78777570e325f82b885c1f8ec8ee15009beb786b97ef054fa4007781c9d4e1c"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2014 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "roughjs",
+   "version": "4.6.6",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: git+https://github.com/pshihn/rough.git",
+    "Author: Preet Shihn <preetshihn@gmail.com>"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "bb62e07404e8d5022ffaa6a7ac60c42b658df09605da52bbb9486825f941b2cc"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019 Preet Shihn"
+   ]
+  },
+  {
+   "name": "scheduler",
+   "version": "0.28.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/react/react.git"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ]
+  },
+  {
+   "name": "stylis",
+   "version": "4.4.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/thysultan/stylis.js",
+    "Author: Sultan Tarimo <sultantarimo@me.com>"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "6821b85df4724cddb1de03c371af9a7cc055839d0331dcd7c2f1b1d025098c49"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2016-present Sultan Tarimo"
+   ]
+  },
+  {
+   "name": "trough",
+   "version": "2.2.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: wooorm/trough",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "e1da326aaf68bf80fcd24c35117d2dcce33ff0c8bd49704a52d255774f9654f6"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "ts-dedent",
+   "version": "2.3.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: https://github.com/tamino-martinius/node-ts-dedent.git",
+    "Author: Tamino Martinius <dev@zaku.eu>"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "1078bbb5b87d77871937a28405a87b556e07ba12f5dbc87e01025925ad68bac9"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2018 Tamino Martinius"
+   ]
+  },
+  {
+   "name": "unified",
+   "version": "11.0.5",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: unifiedjs/unified",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "e453dafb35c9b3cb911a8d2f1a0b37526ee15d1bc21cfc689756bed25e9483b8"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "unist-util-is",
+   "version": "6.0.1",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/unist-util-is",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "a1563f431b1fa6bd1430c424d3e79247887f16bb66855dbf8b99c01047ed9f28"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "unist-util-stringify-position",
+   "version": "4.0.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/unist-util-stringify-position",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "d9c32f07344cb9c8160725e998daa6a4bf5760ff6508ee645e0f192a06e929cb"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "unist-util-visit",
+   "version": "5.2.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/unist-util-visit",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "unist-util-visit-parents",
+   "version": "6.1.0",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: syntax-tree/unist-util-visit-parents",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "vfile",
+   "version": "6.0.3",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: vfile/vfile",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+    "Embedded notice: Copyright (c) 2013 James Halliday"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "e453dafb35c9b3cb911a8d2f1a0b37526ee15d1bc21cfc689756bed25e9483b8"
+    },
+    {
+     "label": "notice carried inside the bundled file vfile/lib/minpath.browser.js",
+     "from": "vendored",
+     "path": "third-party/licenses/vfile_6.0.3/2-notice-carried-inside-the-bundled-file-vfile-lib-minpath.bro.txt",
+     "sha256": "2cbb7cb9e3e38859d045baffd4464d8b479729a9f1c755399e1d3e9d9e8b98e5"
+    }
+   ],
+   "copyright": [
+    "Embedded notice: Copyright (c) 2013 James Halliday",
+    "Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>",
+    "// Copyright (c) 2013 James Halliday",
+    "// Copyright Joyent, Inc. and other Node contributors."
+   ]
+  },
+  {
+   "name": "vfile-message",
+   "version": "4.0.4",
+   "license": "MIT",
+   "origin": "direct",
+   "lines": [
+    "Source: vfile/vfile-message",
+    "Author: Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+   ],
+   "texts": [
+    {
+     "label": "license",
+     "from": "package",
+     "path": "license",
+     "sha256": "ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  {
+   "name": "yaml",
+   "version": "2.9.1",
+   "license": "ISC",
+   "origin": "direct",
+   "lines": [
+    "Source: github:eemeli/yaml",
+    "Author: Eemeli Aro <eemeli@gmail.com>"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "package",
+     "path": "LICENSE",
+     "sha256": "cf12d35c36bad4b21582e8549d43283d304574764c28fe0b93f25f475c5e832c"
+    }
+   ],
+   "copyright": [
+    "Copyright Eemeli Aro <eemeli@gmail.com>"
+   ]
+  },
+  {
+   "name": "vite",
+   "version": "8.3.6",
+   "license": "MIT",
+   "headerSuffix": " (runtime helper code inserted by the build)",
+   "origin": "helper",
+   "lines": [],
+   "texts": [
+    {
+     "label": null,
+     "from": "vendored",
+     "path": "third-party/licenses/vite_8.3.6/1-LICENSE.txt",
+     "sha256": "2adaba77251a1b1f9def19c3a79e91bda053f61678c32f847123e8fcf11e1ac8"
+    }
+   ],
+   "excludedFiles": [
+    {
+     "path": "LICENSE.md",
+     "reason": "Only the Vite core license applies to the inserted helper code (included above). The rest of the file covers packages inside the Vite tool, which are not shipped."
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors"
+   ]
+  },
+  {
+   "name": "rolldown",
+   "version": "1.2.16",
+   "license": "MIT",
+   "headerSuffix": " (runtime helper code inserted by the build)",
+   "origin": "helper",
+   "lines": [],
+   "texts": [
+    {
+     "label": null,
+     "from": "vendored",
+     "path": "third-party/licenses/rolldown_1.2.16/1-LICENSE.txt",
+     "sha256": "93a675c915fd5846a0d9956bfc10cea9b2deeacf59074abf398f0fdcce10a19b"
+    },
+    {
+     "label": "THIRD-PARTY-LICENSE",
+     "from": "package",
+     "path": "THIRD-PARTY-LICENSE",
+     "sha256": "a877291d800ed43692f3f9ae09d8e01cc6f7293ad39d43896059c188ffbb8b7c"
+    }
+   ],
+   "excludedFiles": [
+    {
+     "path": "LICENSE",
+     "reason": "The same MIT text and the pointer to THIRD-PARTY-LICENSE are included in the reviewed text above."
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2024-present VoidZero Inc. & Contributors",
+    "Copyright (c) 2017 [these people](https://github.com/rollup/rollup/graphs/contributors)",
+    "Copyright (c) 2020 Evan Wallace"
+   ]
+  },
+  {
+   "name": "chevrotain-allstar",
+   "version": "0.5.0",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: https://github.com/langium/chevrotain-allstar",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "vendored",
+     "path": "third-party/licenses/chevrotain-allstar_0.5.0/1-LICENSE.txt",
+     "sha256": "5e47d3a0ceed34758e9b20f1b86105546c9160026ad1769a72693f784bafdb43"
+    }
+   ],
+   "copyright": [
+    "Copyright 2022 TypeFox GmbH"
+   ]
+  },
+  {
+   "name": "langium",
+   "version": "4.4.0",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git+https://github.com/eclipse-langium/langium.git",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "vendored",
+     "path": "third-party/licenses/langium_4.4.0/1-LICENSE.txt",
+     "sha256": "167b69205f44e8cd57b79383047a678feefd8ad1048752fce6177a12f8839a8f"
+    }
+   ],
+   "copyright": [
+    "Copyright 2021 TypeFox GmbH"
+   ]
+  },
+  {
+   "name": "path-browserify",
+   "version": "1.0.1",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git://github.com/browserify/path-browserify.git",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE",
+     "from": "vendored",
+     "path": "third-party/licenses/path-browserify_1.0.1/1-LICENSE.txt",
+     "sha256": "869fa90d87e49610b8b61e343ee31339383c85317ad9bfd95c88a213919da116"
+    },
+    {
+     "label": "notice carried inside the bundled file path-browserify/index.js",
+     "from": "vendored",
+     "path": "third-party/licenses/path-browserify_1.0.1/2-notice-carried-inside-the-bundled-file-path-browserify-index.txt",
+     "sha256": "9ed580a09fdd2e561c0ffc1fb5504c66b9cd72b039ac979d96264436deeca325"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2013 James Halliday",
+    "// Copyright Joyent, Inc. and other Node contributors."
+   ]
+  },
+  {
+   "name": "vscode-jsonrpc",
+   "version": "9.0.3",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: https://github.com/Microsoft/vscode-languageserver-node.git",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "License.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-jsonrpc_9.0.3/1-License.txt.txt",
+     "sha256": "ae00cb6006eaaa72d9b56c1d66cc8033398ec51f06add68be4e69742f9e63ea7"
+    },
+    {
+     "label": "thirdpartynotices.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-jsonrpc_9.0.3/2-thirdpartynotices.txt.txt",
+     "sha256": "a89123562fe364dc8e969e85614eb6c1f8452afe131d6e42bd1314bb2d092b04"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Microsoft Corporation"
+   ]
+  },
+  {
+   "name": "vscode-languageserver-protocol",
+   "version": "3.18.4",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: https://github.com/Microsoft/vscode-languageserver-node.git",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "License.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-languageserver-protocol_3.18.4/1-License.txt.txt",
+     "sha256": "ae00cb6006eaaa72d9b56c1d66cc8033398ec51f06add68be4e69742f9e63ea7"
+    },
+    {
+     "label": "thirdpartynotices.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-languageserver-protocol_3.18.4/2-thirdpartynotices.txt.txt",
+     "sha256": "9265d27cf75775aa5ae19c5ba01846fb70ecd5121f8c39c81bef7e03f007072c"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Microsoft Corporation"
+   ]
+  },
+  {
+   "name": "vscode-languageserver-textdocument",
+   "version": "1.0.15",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: https://github.com/Microsoft/vscode-languageserver-node.git",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "License.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-languageserver-textdocument_1.0.15/1-License.txt.txt",
+     "sha256": "ae00cb6006eaaa72d9b56c1d66cc8033398ec51f06add68be4e69742f9e63ea7"
+    },
+    {
+     "label": "thirdpartynotices.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-languageserver-textdocument_1.0.15/2-thirdpartynotices.txt.txt",
+     "sha256": "a89123562fe364dc8e969e85614eb6c1f8452afe131d6e42bd1314bb2d092b04"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Microsoft Corporation"
+   ]
+  },
+  {
+   "name": "vscode-languageserver-types",
+   "version": "3.18.4",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: https://github.com/Microsoft/vscode-languageserver-node.git",
+    "Included through: @mermaid-js/parser"
+   ],
+   "texts": [
+    {
+     "label": "License.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-languageserver-types_3.18.4/1-License.txt.txt",
+     "sha256": "ae00cb6006eaaa72d9b56c1d66cc8033398ec51f06add68be4e69742f9e63ea7"
+    },
+    {
+     "label": "thirdpartynotices.txt",
+     "from": "vendored",
+     "path": "third-party/licenses/vscode-languageserver-types_3.18.4/2-thirdpartynotices.txt.txt",
+     "sha256": "a89123562fe364dc8e969e85614eb6c1f8452afe131d6e42bd1314bb2d092b04"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) Microsoft Corporation"
+   ]
+  },
+  {
+   "name": "fastdom",
+   "version": "1.0.12",
+   "license": "MIT",
+   "origin": "inlined",
+   "lines": [
+    "Source: git://github.com/wilsonpage/fastdom.git",
+    "Included through: mermaid (modified by the Mermaid project: patches/fastdom.patch)"
+   ],
+   "texts": [
+    {
+     "label": "README.md, section \"License\"",
+     "from": "vendored",
+     "path": "third-party/licenses/fastdom_1.0.12/1-README.md-section-License.txt",
+     "sha256": "3eecae9be56edf91a938b2d371001553eca360b055cae55243c0202555e09b07"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2016 Wilson Page <wilsonpage@me.com>"
+   ]
+  }
+ ]
+}

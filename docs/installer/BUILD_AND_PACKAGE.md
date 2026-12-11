@@ -12,6 +12,7 @@
 - **署名：** しません。
 - **Electron の fuses：** `runAsNode`・`nodeOptions`・`nodeCliInspect` を無効、`onlyLoadAppFromAsar` を有効にしています。
 - **ライセンスの通知：** `build/installer-licenses/` の7ファイルを、インストール先の `licenses\installer\` に置きます（[INSTALLER_LICENSES.md](INSTALLER_LICENSES.md)）。
+- **組み込むコードのライセンス：** `licenses\npm\` に、ビルドから生成・検査した通知を置きます。検査に失敗すると、パッケージは作られません（[THIRD_PARTY_MATERIALS.md](THIRD_PARTY_MATERIALS.md)）。
 
 ## 2. 手順
 1. 依存を入れます（lockfile のとおり）。
@@ -36,14 +37,15 @@
    npm test
    ```
 
-3. インストーラーを作ります（`npm run build` の後で electron-builder を実行します）。
+3. インストーラーを作ります（`npm run build`、ライセンスの検査、ソースの用意の後で electron-builder を実行します）。
 
    ```powershell
    npm run dist:win
    ```
 
    - **成功したとき：** `release\ANDW-Setup-0.1.1-x64.exe` と `release\win-unpacked\`（インストールされる中身）ができます。
-   - **失敗したとき：** ログの `•` の行（electron-builder）と、`error` の行を確かめます。
+   - **失敗したとき：** ログの `•` の行（electron-builder）と、`error` の行を確かめます。`third-party license check failed` の場合は、続く行が原因です（[THIRD_PARTY_MATERIALS.md](THIRD_PARTY_MATERIALS.md) §5）。
+   - インストーラーを作らずに中身だけ確かめる場合は `npm run dist:win:dir` です（ソースのアーカイブは要りません）。
 
 4. 中身を検査し、SHA-256 を作ります。
 
@@ -56,19 +58,20 @@
      - `app.asar` に、決めたファイルだけが入っていること。ローカルのビルドとバイト単位で同じであること。
      - ライセンスのファイル、フォント、Mermaid のサンドボックスがあること。`licenses\installer\` の7ファイルが `build/installer-licenses/` とバイト単位で同じであること。
      - 同梱された `package.json` の version と main。
+     - ライセンスの検査（`npm run licenses` と同じ内容）。`licenses\npm\` が確認済みのものと一致すること。ソースのアーカイブがそろっていること。
      - fuses の状態。
    - **結果：** `release\check-report.json` に書きます。問題があれば、終了コード 1 になります。
 
-5. インストーラーの第三者ソース（LGPL）を用意します。
+5. 第三者ソース（インストーラー部品の LGPL、アプリに組み込む Eclipse Public License の部品）を用意します。`npm run dist:win` の中でも実行されます。
 
    ```powershell
    npm run dist:win:sources
    ```
 
-   - StdUtils 1.14・Nsis7z 19.00・7-Zip 19.00 のソースの配布物を、決めた URL から取得します。
+   - `third-party/sources.json` の 9 件（StdUtils 1.14・Nsis7z 19.00・7-Zip 19.00、elkjs・ELK・EMF・Xtext／Xtend）を、決めた URL から取得します。用意済みで一致するものは取得しません。
    - 記録した SHA-256 と一致したものだけを、`release\third-party-sources\` に置きます（`SHA256SUMS.txt`・`README.txt` も作ります）。
-   - 手元にある場合は、`-- --from <フォルダ>` を付けると、そこから使います。
-   - インストーラーを配布するときは、これらを**同じ場所**に置きます（LGPL 2.1 の第4条）。
+   - 手元にある場合は、`-- --from <フォルダ>` を付けると、そこから使います（複数指定できます）。
+   - インストーラーを配布するときは、これらを**同じ場所**に置きます（LGPL 2.1 の第4条、EPL の部品のソースの案内）。
 
 6. Windows Defender で検査します（任意）。
 
@@ -110,7 +113,7 @@ node scripts/verify-packaged-exe.mjs
    `ANDW_PACKAGED_EXE` を指定しない場合、この試験は SKIP になります。そのため、通常の `npm run test:e2e` には影響しません。
 
 ## 5. 配布物の扱い
-- **配布するもの：** `ANDW-Setup-<version>-x64.exe`、その `.sha256`、`release\third-party-sources\` の3つのアーカイブと `SHA256SUMS.txt`・`README.txt`。
+- **配布するもの：** `ANDW-Setup-<version>-x64.exe`、その `.sha256`、`release\third-party-sources\` の9つのアーカイブと `SHA256SUMS.txt`・`README.txt`・`THIRD-PARTY-SOURCES-elkjs.txt`。
 - **配布しないもの：** `win-unpacked\`、`builder-debug.yml`（ローカルのパスを含む）、`check-report.json`。
 - **Git：** `release/` は `.gitignore` の対象です。コミットしません。
 
