@@ -206,6 +206,15 @@ describe('third-party license gate (made-up project)', () => {
     expect(verify(root).problems).toEqual([]);
   });
 
+  it('fails when a reviewed notice of bundled code is not shipped and no reason is given', () => {
+    const line = 'Copyright (c) 2015 Someone Else';
+    put('node_modules/alpha/index.js', `/* ${line} */\nexport default 1;\n`);
+    put('third-party/reviewed-notice-lines.json', JSON.stringify({ 'alpha@1.0.0': [line] }));
+    expect(problems()).toContain(`notice found in alpha@1.0.0 is not shipped with it: ${line}`);
+    edit('third-party/manifest.json', (m) => { m.packages.find((p: { name: string }) => p.name === 'alpha').noticesCovered = [{ line, reason: 'covered elsewhere' }]; });
+    expect(problems()).not.toContain('is not shipped with it');
+  });
+
   it('fails without the build records', () => {
     unlinkSync(at('dist/third-party/renderer.json'));
     expect(problems()).toContain('build record missing');

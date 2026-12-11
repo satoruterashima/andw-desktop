@@ -356,6 +356,14 @@ export function verifyBundle(root, config, bundle) {
   }
 
   const lines = noticeLines(root, bundle);
+  // Reviewing a notice is not enough: it must be in the package's section, or say why it does not have to be.
+  for (const entry of manifest.packages) {
+    const key = `${entry.name}@${entry.version}`;
+    const section = renderPackage(root, entry, [], bundle.packages.get(key) ? [...bundle.packages.get(key).dirs] : null).replace(/[\t ]+/g, ' ');
+    for (const line of lines[key] ?? []) {
+      if (!section.includes(line) && !entry.noticesCovered?.some((c) => c.line === line && c.reason)) problems.push(`notice found in ${key} is not shipped with it: ${line}`);
+    }
+  }
   for (const [key, found] of Object.entries(lines)) {
     for (const line of found) if (!reviewed[key]?.includes(line)) problems.push(`unreviewed copyright/license notice in ${key}: ${line}`);
   }

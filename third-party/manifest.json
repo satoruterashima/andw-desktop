@@ -386,6 +386,28 @@
    ],
    "copyright": [
     "Copyright (c) 2023 Yokozuna59"
+   ],
+   "noticesCovered": [
+    {
+     "line": "Copyright 2021 TypeFox GmbH",
+     "reason": "generated code; the holder (TypeFox GmbH) and its MIT text are in the langium section"
+    },
+    {
+     "line": "Copyright 2021-2022 TypeFox GmbH",
+     "reason": "generated code; the holder (TypeFox GmbH) and its MIT text are in the langium section"
+    },
+    {
+     "line": "Copyright 2022 TypeFox GmbH",
+     "reason": "generated code; the holder (TypeFox GmbH) and its MIT text are in the langium section"
+    },
+    {
+     "line": "Copyright 2023 TypeFox GmbH",
+     "reason": "generated code; the holder (TypeFox GmbH) and its MIT text are in the langium section"
+    },
+    {
+     "line": "Copyright 2024 TypeFox GmbH",
+     "reason": "generated code; the holder (TypeFox GmbH) and its MIT text are in the langium section"
+    }
    ]
   },
   {
@@ -641,6 +663,12 @@
    ],
    "copyright": [
     "Copyright 2010-2026 Mike Bostock"
+   ],
+   "noticesCovered": [
+    {
+     "line": "Copyright 2018 Vladimir Agafonkin.",
+     "reason": "the file is covered by the quickselect section, which names the holder"
+    }
    ]
   },
   {
@@ -852,6 +880,12 @@
    "copyright": [
     "Copyright 2010-2026 Mike Bostock",
     "Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University"
+   ],
+   "noticesCovered": [
+    {
+     "line": "Copyright 2010-2026 Mike Bostock; 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania Sta",
+     "reason": "the holders are named by the license texts of this package"
+    }
    ]
   },
   {
@@ -1053,7 +1087,8 @@
    "lines": [
     "Source: git://github.com/cure53/DOMPurify.git",
     "Author: Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)",
-    "License chosen by ANDW: Apache-2.0"
+    "License chosen by ANDW: Apache-2.0",
+    "Embedded notice: Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE"
    ],
    "texts": [
     {
@@ -1292,7 +1327,8 @@
    "license": "MIT",
    "origin": "direct",
    "lines": [
-    "Source: git+https://github.com/iVis-at-Bilkent/layout-base.git"
+    "Source: git+https://github.com/iVis-at-Bilkent/layout-base.git",
+    "Embedded notice: Copyright: i-Vis Research Group, Bilkent University, 2007 - present"
    ],
    "texts": [
     {
@@ -1312,7 +1348,8 @@
    "license": "MIT",
    "origin": "direct",
    "lines": [
-    "Source: git+https://github.com/iVis-at-Bilkent/layout-base.git"
+    "Source: git+https://github.com/iVis-at-Bilkent/layout-base.git",
+    "Embedded notice: Copyright: i-Vis Research Group, Bilkent University, 2007 - present"
    ],
    "texts": [
     {
@@ -1388,6 +1425,12 @@
    "copyright": [
     "Copyright (c) 2026 Lucide Icons and Contributors",
     "Copyright (c) 2013-present Cole Bemis"
+   ],
+   "noticesCovered": [
+    {
+     "line": "@license lucide-react v1.70.0 - ISC",
+     "reason": "package banner without a copyright holder; the license text of the package is shipped"
+    }
    ]
   },
   {
@@ -1432,6 +1475,16 @@
     "Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)",
     "Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)",
     "Copyright © 2004, John Gruber"
+   ],
+   "noticesCovered": [
+    {
+     "line": "Copyright (c) 2011-2018, Christopher Jeffrey. (MIT License",
+     "reason": "the holders are named by the license text of this package"
+    },
+    {
+     "line": "Copyright (c) 2018-2025, MarkedJS. (MIT License",
+     "reason": "the holders are named by the license text of this package"
+    }
    ]
   },
   {
@@ -2272,6 +2325,12 @@
    ],
    "copyright": [
     "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ],
+   "noticesCovered": [
+    {
+     "line": "@license React",
+     "reason": "file banner without a copyright holder; the license text of the package is shipped"
+    }
    ]
   },
   {
@@ -2294,6 +2353,12 @@
    "copyright": [
     "Embedded notice: Copyright (c) 2011 Gary Court",
     "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ],
+   "noticesCovered": [
+    {
+     "line": "@license React",
+     "reason": "file banner without a copyright holder; the license text of the package is shipped"
+    }
    ]
   },
   {
@@ -2377,6 +2442,12 @@
    ],
    "copyright": [
     "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ],
+   "noticesCovered": [
+    {
+     "line": "@license React",
+     "reason": "file banner without a copyright holder; the license text of the package is shipped"
+    }
    ]
   },
   {

@@ -1699,6 +1699,7 @@ dompurify 3.4.17   [(MPL-2.0 OR Apache-2.0)]
 Source: git://github.com/cure53/DOMPurify.git
 Author: Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)
 License chosen by ANDW: Apache-2.0
+Embedded notice: Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE
 
 --- LICENSE ---
 Apache License
@@ -2480,6 +2481,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 ==============================================================================
 layout-base 1.0.2   [MIT]
 Source: git+https://github.com/iVis-at-Bilkent/layout-base.git
+Embedded notice: Copyright: i-Vis Research Group, Bilkent University, 2007 - present
 
 --- LICENSE ---
 MIT License
@@ -2506,6 +2508,7 @@ SOFTWARE.
 ==============================================================================
 layout-base 2.0.1   [MIT]
 Source: git+https://github.com/iVis-at-Bilkent/layout-base.git
+Embedded notice: Copyright: i-Vis Research Group, Bilkent University, 2007 - present
 
 --- LICENSE ---
 MIT License
