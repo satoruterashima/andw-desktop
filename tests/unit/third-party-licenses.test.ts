@@ -1,6 +1,7 @@
 // The third-party license gate (scripts/licenses/lib.mjs): it must pass for correct materials and fail for every kind
 // of damage. Faults are injected into a small made-up project in a temporary folder, or into an in-memory copy of the
 // real configuration; the repository files are never modified.
+import { createHash } from 'node:crypto';
 import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -55,6 +56,7 @@ beforeEach(() => {
   put('dist/preload/preload.cjs', 'preload\n');
   put('dist/renderer/index.html', '<html></html>\n');
   json('third-party/reviewed-notice-lines.json', {});
+  json('third-party/reviewed-license-refs.json', {});
   json('third-party/sources.json', {
     host: 'elkjs@0.12.1',
     document: { header: ['Sources'], footer: [] },
@@ -215,6 +217,74 @@ describe('third-party license gate (made-up project)', () => {
     expect(problems()).not.toContain('is not shipped with it');
   });
 
+  describe('a reference to license terms inside bundled code', () => {
+    // Shaped like the Babel notice inside DOMPurify: the code points at a license text kept somewhere else.
+    const line = 'helper -- Copyright (c) 2014 Helper Authors -- license (MIT): https://example.invalid/helpers/LICENSE';
+    const file = 'third-party/licenses/helper/LICENSE';
+    const full = 'MIT License\n\nCopyright (c) 2014 Helper Authors\n\nPermission is hereby granted, free of charge.\n';
+    const blob = (text: string) => createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0`).update(text).digest('hex');
+    const alpha = (m: any) => m.packages.find((p: any) => p.name === 'alpha');
+
+    beforeEach(() => {
+      put('node_modules/alpha/index.js', `/*! ${line} */\nexport const a = 1;\n//# sourceMappingURL=index.js.map\n`);
+      put(file, full);
+      edit('third-party/manifest.json', (m) => {
+        alpha(m).lines.push(`Embedded notice: ${line}`);
+        alpha(m).texts.push({ label: 'helper LICENSE', from: 'vendored', path: file, sha256: hash(file), source: { url: 'https://example.invalid/x', sha256: sha256(full), blob: blob(full) } });
+      });
+      json('third-party/reviewed-notice-lines.json', { 'alpha@1.0.0': [line.slice(line.indexOf('Copyright'))] });
+      json('third-party/reviewed-license-refs.json', { 'alpha@1.0.0': [{ line, license: 'MIT', text: hash(file) }] });
+      put(`third-party/${NOTICES}`, renderOutputs(root, loadConfig(root), []).get(NOTICES)!.toString('utf8'));
+      buildRecords();
+    });
+
+    it('passes when the referred text is shipped', () => {
+      expect(verify(root).problems).toEqual([]);
+      expect(verify(root).outputs.get(NOTICES)!.toString()).toContain('Copyright (c) 2014 Helper Authors\n\nPermission is hereby granted');
+    });
+
+    it('fails when the text file is deleted', () => {
+      unlinkSync(at(file));
+      expect(problems()).toContain(`missing file: ${file}`);
+    });
+
+    it('fails when the text is removed from the manifest but the reference stays', () => {
+      edit('third-party/manifest.json', (m) => { alpha(m).texts.pop(); });
+      expect(problems()).toContain('alpha@1.0.0: the MIT text referred to is not in its section');
+    });
+
+    it('fails when the reference was never reviewed', () => {
+      json('third-party/reviewed-license-refs.json', {});
+      expect(problems()).toContain(`unreviewed license reference in alpha@1.0.0: ${line}`);
+    });
+
+    it('fails when a notice that only names the license stands in for the text', () => {
+      put(file, `${line}\n`);
+      edit('third-party/manifest.json', (m) => { Object.assign(alpha(m).texts.at(-1), { sha256: hash(file), source: undefined }); });
+      edit('third-party/reviewed-license-refs.json', (r) => { r['alpha@1.0.0'][0].text = hash(file); });
+      expect(problems()).toContain('alpha@1.0.0: the text referred to is not a MIT license text');
+    });
+
+    it('fails when the fetched text no longer matches its recorded hash, even if the manifest hash is updated', () => {
+      put(file, `${full}changed\n`);
+      expect(problems()).toContain(`SHA-256 of ${file} does not match the reviewed value`);
+      edit('third-party/manifest.json', (m) => { alpha(m).texts.at(-1).sha256 = hash(file); });
+      expect(problems()).toContain(`${file} is not the file recorded as fetched from`);
+    });
+
+    it('fails when the version changes and the reviewed reference no longer matches', () => {
+      json('node_modules/alpha/package.json', { name: 'alpha', version: '1.0.1' });
+      edit('third-party/manifest.json', (m) => { alpha(m).version = '1.0.1'; });
+      expect(problems()).toContain('license references were reviewed for alpha@1.0.0, which is not in the manifest');
+      expect(problems()).toContain(`unreviewed license reference in alpha@1.0.1: ${line}`);
+    });
+
+    it('fails for a reviewed reference that is no longer in the build', () => {
+      put('node_modules/alpha/index.js', 'export const a = 1;\n//# sourceMappingURL=index.js.map\n');
+      expect(problems()).toContain(`reviewed license reference is not in the build: alpha@1.0.0: ${line}`);
+    });
+  });
+
   it('fails without the build records', () => {
     unlinkSync(at('dist/third-party/renderer.json'));
     expect(problems()).toContain('build record missing');
@@ -277,6 +347,34 @@ describe('third-party license materials of this repository', () => {
     expect(sources.components.find((c: any) => c.component.startsWith('EMF')).license).toBe('EPL-1.0');
     expect(manifest.extraFiles[0].ship).toBe('EPL-1.0.html');
     expect(manifest.installerLicenses).toHaveLength(7);
+  });
+
+  it('ships the Babel license text referred to by the notice inside DOMPurify, unchanged', () => {
+    const { manifest } = config();
+    const entry = manifest.packages.find((p: any) => p.name === 'dompurify');
+    const babel = entry.texts.find((t: any) => t.source?.repository === 'babel/babel');
+    expect(babel.source.url).toContain(`/blob/${babel.source.commit}/packages/babel-helpers/LICENSE`);
+    expect(sha256(readFileSync(path.join(repo, babel.path)))).toBe('4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30');
+    const notices = renderOutputs(repo, config(), []).get(NOTICES)!.toString();
+    const section = notices.split(/^={20,}$/m).find((s) => s.trimStart().startsWith(`dompurify ${entry.version} `))!;
+    expect(section).toContain(readFileSync(path.join(repo, babel.path), 'utf8').trim());
+    expect(entry.license).toBe('(MPL-2.0 OR Apache-2.0)');
+    expect(section).toContain('License chosen by ANDW: Apache-2.0');
+  });
+
+  it('fails for every reviewed license reference whose text is taken out of its section', () => {
+    const references = Object.entries(config().licenseRefs) as [string, any[]][];
+    expect(references.length).toBeGreaterThan(0);
+    // All of them at once: one run of the real materials is slow enough to be worth doing only once.
+    const damaged = config();
+    const removed: string[] = [];
+    for (const [key, records] of references) {
+      const entry = damaged.manifest.packages.find((p: any) => `${p.name}@${p.version}` === key);
+      for (const record of records) removed.push(`${key}: the ${record.license} text referred to is not in its section: ${record.line}`);
+      entry.texts = entry.texts.filter((t: any) => !records.some((r) => r.text === t.sha256));
+    }
+    const found = verifyStatic(repo, damaged).problems;
+    for (const problem of removed) expect(found).toContain(problem);
   });
 
   it.each([

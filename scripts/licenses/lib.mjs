@@ -65,6 +65,7 @@ export function loadConfig(root) {
     manifest: readJson(root, 'third-party/manifest.json'),
     sources: readJson(root, 'third-party/sources.json'),
     reviewed: readJson(root, 'third-party/reviewed-notice-lines.json'),
+    licenseRefs: readJson(root, 'third-party/reviewed-license-refs.json'),
   };
 }
 
@@ -181,6 +182,66 @@ export function noticeLines(root, bundle) {
   return Object.fromEntries([...found.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, [...v].sort()]));
 }
 
+// Comment lines in the bundled code that name or point at license terms. A copyright line alone does not show that
+// the permission text it refers to is shipped, so each of these has to be tied to a text.
+const LICENSE_REFERENCE = /SPDX-License-Identifier|\blicen[cs]ed\b|released under|\b(MIT|ISC|BSD|Apache|MPL|EPL|GPL|Mozilla Public|Eclipse Public)\b[^\n]{0,20}\blicen[cs]e\b|\blicen[cs]e\b[^\n]{0,20}(\b(MIT|ISC|BSD|Apache)\b|https?:\/\/)|\bsee\b[^\n]{0,60}\blicen[cs]e/i;
+const COMMENT = /\/\*[\s\S]*?\*\/|(?<![:\\'"`\w])\/\/[^\n]*/g;
+
+export function licenseReferences(root, bundle) {
+  const found = new Map();
+  for (const pkg of bundle.packages.values()) {
+    for (const file of pkg.files) {
+      const texts = [readFileSync(path.join(root, file), 'utf8'), ...(sourceMapOf(root, file)?.map.sourcesContent ?? []).filter(Boolean)];
+      for (const text of texts) {
+        for (const comment of text.match(COMMENT) ?? []) {
+          for (const raw of comment.split('\n')) {
+            if (!LICENSE_REFERENCE.test(raw)) continue;
+            if (!found.has(pkg.key)) found.set(pkg.key, new Set());
+            found.get(pkg.key).add(raw.replace(/^[\s/*!]+|[\s*/]+$/g, '').replace(/\s+/g, ' '));
+          }
+        }
+      }
+    }
+  }
+  return Object.fromEntries([...found.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, [...v].sort()]));
+}
+
+// A phrase from the permission grant itself: a notice that only names a license does not pass for its text.
+const PERMISSION_TEXT = {
+  'MIT': /Permission is hereby granted, free of charge/,
+  'ISC': /Permission to use, copy, modify/,
+  'Apache-2.0': /TERMS AND CONDITIONS FOR USE, REPRODUCTION/,
+  'EPL-2.0': /Eclipse Public License - v 2\.0/,
+};
+
+function checkLicenseRefs(root, config, bundle, problems) {
+  for (const [key, records] of Object.entries(config.licenseRefs)) {
+    const entry = config.manifest.packages.find((p) => `${p.name}@${p.version}` === key);
+    if (!entry) { problems.push(`license references were reviewed for ${key}, which is not in the manifest`); continue; }
+    for (const record of records) {
+      const signature = PERMISSION_TEXT[record.license];
+      const text = entry.texts.find((t) => t.sha256 === record.text);
+      if (!signature) problems.push(`${key}: unknown license in a reviewed reference: ${record.license}`);
+      else if (!text) problems.push(`${key}: the ${record.license} text referred to is not in its section: ${record.line}`);
+      else {
+        const body = loadText(root, entry, text, problems, bundle?.packages.get(key) ? [...bundle.packages.get(key).dirs] : null);
+        if (body !== null && !signature.test(body.replace(/\s+/g, ' '))) problems.push(`${key}: the text referred to is not a ${record.license} license text: ${record.line}`);
+      }
+    }
+  }
+  // A text fetched from elsewhere keeps the exact bytes it was fetched with.
+  for (const text of config.manifest.packages.flatMap((p) => p.texts ?? [])) {
+    if (!text.source) continue;
+    try {
+      const content = readInside(root, text.path);
+      const blob = createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex');
+      if (sha256(content) !== text.source.sha256 || blob !== text.source.blob) problems.push(`${text.path} is not the file recorded as fetched from ${text.source.url}`);
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
+}
+
 // ---- reviewed texts -> installed files -------------------------------------------------------------------------
 
 const byKey = (a, b) => (a.name === b.name ? a.version.localeCompare(b.version) : a.name.localeCompare(b.name));
@@ -291,6 +352,7 @@ export function verifyStatic(root, config = loadConfig(root), bundle = null) {
       }
     }
   }
+  checkLicenseRefs(root, config, bundle, problems);
   const outputs = renderOutputs(root, config, problems, bundle);
   for (const name of [NOTICES, SOURCES_DOC]) {
     const reviewedFile = path.join(root, 'third-party', name);
@@ -353,6 +415,14 @@ export function verifyBundle(root, config, bundle) {
     if (!hosts.has(i.host)) problems.push(`inlined entry ${i.name}@${i.version} was reviewed for ${i.host}, which is not in the build (version mismatch)`);
     if (!entries.has(`${i.name}@${i.version}`)) problems.push(`inlined code has no manifest entry: ${i.name}@${i.version}`);
     if (i.detect === 'sourcemap' && !detected.some((d) => d.host === i.host && d.name === i.name)) problems.push(`inlined entry is no longer detected: ${i.name} in ${i.host}`);
+  }
+
+  const references = licenseReferences(root, bundle);
+  for (const [key, found] of Object.entries(references)) {
+    for (const line of found) if (!config.licenseRefs[key]?.some((r) => r.line === line)) problems.push(`unreviewed license reference in ${key}: ${line}`);
+  }
+  for (const [key, records] of Object.entries(config.licenseRefs)) {
+    for (const r of records) if (!references[key]?.includes(r.line)) problems.push(`reviewed license reference is not in the build: ${key}: ${r.line}`);
   }
 
   const lines = noticeLines(root, bundle);
@@ -426,6 +496,8 @@ export function verify(root, { requireArchives = false } = {}) {
     componentSections: config.manifest.components.length,
     unregisteredPackages: [...bundle.packages.keys()].filter((k) => !config.manifest.packages.some((p) => `${p.name}@${p.version}` === k)).length,
     unknownModules: bundle.unknown.length,
+    licenseReferences: Object.values(config.licenseRefs).flat().length,
+    openLicenseReferences: Object.values(config.licenseRefs).flat().filter((r) => r.open).length,
   };
   return { problems: [...new Set([...fixed.problems, ...built.problems, ...archives])], outputs: fixed.outputs, summary };
 }

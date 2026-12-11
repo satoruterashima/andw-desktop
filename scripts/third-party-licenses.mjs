@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  NOTICES, OUTPUT_DIR, SOURCES_DOC, detectInlined, listFiles, loadConfig, noticeLines, readBundle, renderOutputs, textHash, verify,
+  NOTICES, OUTPUT_DIR, SOURCES_DOC, detectInlined, licenseReferences, listFiles, loadConfig, noticeLines, readBundle, renderOutputs, textHash, verify,
 } from './licenses/lib.mjs';
 
 const ROOT = process.cwd();
@@ -20,7 +20,7 @@ if (unknownArgs.length) {
 
 if (args.includes('--suggest')) {
   const bundle = readBundle(ROOT);
-  const { manifest, reviewed } = loadConfig(ROOT);
+  const { manifest, reviewed, licenseRefs } = loadConfig(ROOT);
   for (const [key, pkg] of bundle.packages) {
     if (manifest.packages.some((p) => `${p.name}@${p.version}` === key)) continue;
     const dir = [...pkg.dirs][0];
@@ -31,6 +31,7 @@ if (args.includes('--suggest')) {
     if (!manifest.inlines.some((i) => i.host === d.host && i.name === d.name) && !manifest.sourceAliases.some((a) => a.host === d.host && a.name === d.name)) console.log(`inlined: ${d.host} <- ${d.name} ${d.version ?? ''}`);
   }
   for (const [key, lines] of Object.entries(noticeLines(ROOT, bundle))) for (const l of lines) if (!reviewed[key]?.includes(l)) console.log(`unreviewed notice: ${key}: ${l}`);
+  for (const [key, lines] of Object.entries(licenseReferences(ROOT, bundle))) for (const l of lines) if (!licenseRefs[key]?.some((r) => r.line === l)) console.log(`unreviewed license reference: ${key}: ${l}`);
   console.log('Review every item before adding it to third-party/ (docs/installer/THIRD_PARTY_MATERIALS.md).');
   process.exit(0);
 }

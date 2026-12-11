@@ -1088,7 +1088,9 @@
     "Source: git://github.com/cure53/DOMPurify.git",
     "Author: Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)",
     "License chosen by ANDW: Apache-2.0",
-    "Embedded notice: Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE"
+    "Embedded notice: Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE",
+    "The bundled file also contains Babel helper functions; its notice refers to the license of babel/babel packages/babel-helpers,",
+    "reproduced below as published at https://github.com/babel/babel/blob/a0690e39ea63cdcc3d9282ece739e6677c83ad6e/packages/babel-helpers/LICENSE"
    ],
    "texts": [
     {
@@ -1102,6 +1104,21 @@
      "from": "vendored",
      "path": "third-party/licenses/dompurify_3.4.17/2-notice-carried-inside-the-bundled-file-dompurify-dist-purify.txt",
      "sha256": "b3bcb4b0714f9b3a2af2785f200af7d7936b4e81805594dc999cc2fb4f8bb1b1"
+    },
+    {
+     "label": "LICENSE of babel/babel packages/babel-helpers (referred to by the Babel notice above)",
+     "from": "vendored",
+     "path": "third-party/licenses/dompurify_3.4.17/3-babel-helpers-LICENSE.txt",
+     "sha256": "4218cdef25d1564bfe020a31641b2e80c3dec41aec782053d5120eb0b4905a7f",
+     "source": {
+      "url": "https://github.com/babel/babel/blob/a0690e39ea63cdcc3d9282ece739e6677c83ad6e/packages/babel-helpers/LICENSE",
+      "repository": "babel/babel",
+      "commit": "a0690e39ea63cdcc3d9282ece739e6677c83ad6e",
+      "repositoryHeadWhenFetched": "92fea05ad52f497056d9260cc0def5a5d6d082ea",
+      "blob": "37b2c998c41e131cfdd18e93536c73cfaf919ed4",
+      "sha256": "4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30",
+      "fetchedAt": "2026-12-11T08:12:14Z"
+     }
     }
    ],
    "excludedFiles": [
@@ -1111,7 +1128,9 @@
     }
    ],
    "copyright": [
-    "/*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE */"
+    "/*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE */",
+    "Copyright (c) 2014-present Sebastian McKenzie and other contributors",
+    "Copyright (c) 2014-present, Facebook, Inc. (ONLY ./src/helpers/regenerator* files)"
    ]
   },
   {
@@ -1287,7 +1306,8 @@
    "license": "MIT",
    "origin": "direct",
    "lines": [
-    "Source: https://github.com/KaTeX/KaTeX.git"
+    "Source: https://github.com/KaTeX/KaTeX.git",
+    "Embedded notice: hyphenate and escape adapted from Facebook's React under Apache 2 license"
    ],
    "texts": [
     {
@@ -1295,6 +1315,12 @@
      "from": "package",
      "path": "LICENSE",
      "sha256": "d3c8c167dfa0a8a7f2ace9fc23ddfb89e609adc13b113e958bede249592b852d"
+    },
+    {
+     "label": "Apache License 2.0, named by the notice above",
+     "from": "vendored",
+     "path": "third-party/licenses/apache-2.0/LICENSE-2.0-as-carried-in-layout-base-2.0.1.txt",
+     "sha256": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
     }
    ],
    "copyright": [
@@ -1357,6 +1383,18 @@
      "from": "package",
      "path": "LICENSE",
      "sha256": "6dfc8a41d27c6bfd01a963b61461f22060aa32909f1c0eda6863755cc3aea9a0"
+    },
+    {
+     "label": "notice carried inside the bundled file layout-base/layout-base.js",
+     "from": "vendored",
+     "path": "third-party/licenses/layout-base_2.0.1/2-notice-about-code-adopted-from-JamaJS.txt",
+     "sha256": "a195d063262a46e00fa6f5790b2adf112920a293a623be2e726044e7b2f2e2b2"
+    },
+    {
+     "label": "license text carried inside the bundled file layout-base/layout-base.js (for the JamaJS code)",
+     "from": "vendored",
+     "path": "third-party/licenses/apache-2.0/LICENSE-2.0-as-carried-in-layout-base-2.0.1.txt",
+     "sha256": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
     }
    ],
    "copyright": [
