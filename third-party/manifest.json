@@ -146,6 +146,42 @@
    "evidence": "roughjs ships a bundled file without a source map; the version is the only published one in the range roughjs declares."
   }
  ],
+ "buildHelpers": [
+  {
+   "tool": "esbuild",
+   "package": "esbuild@0.28.2",
+   "upstream": {
+    "repository": "evanw/esbuild",
+    "tag": "v0.28.2",
+    "commit": "609683d892977362a0f99026cb74b96263d728a9",
+    "path": "LICENSE.md",
+    "url": "https://github.com/evanw/esbuild/blob/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md",
+    "blob": "2027e8dcf3787f5aac9fcd835e2b80cb75a39211",
+    "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+    "fetched": "2026-12-12"
+   },
+   "outputs": {
+    "dist/main/main.cjs": {
+     "helpers": [
+      "__create",
+      "__defProp",
+      "__getOwnPropDesc",
+      "__getOwnPropNames",
+      "__getProtoOf",
+      "__hasOwnProp",
+      "__commonJS",
+      "__copyProps",
+      "__toESM"
+     ],
+     "sha256": "d2d7b95ab8706062fbbb81703d6b2fa9750d1698c2c115a91b8b15cbe924b461"
+    },
+    "dist/preload/preload.cjs": {
+     "helpers": [],
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  }
+ ],
  "pinnedFiles": [
   {
    "package": "elkjs@0.12.1",
@@ -2984,6 +3020,30 @@
    ],
    "copyright": [
     "Copyright (c) 2016 Wilson Page <wilsonpage@me.com>"
+   ]
+  },
+  {
+   "name": "esbuild",
+   "version": "0.28.2",
+   "license": "MIT",
+   "headerSuffix": " (runtime helper code inserted by the build)",
+   "origin": "helper",
+   "lines": [
+    "Source: git+https://github.com/evanw/esbuild.git",
+    "esbuild builds the main and preload scripts of ANDW; the tool itself is not shipped. The helper code it writes",
+    "into dist/main/main.cjs (such as __commonJS and __toESM) is part of the application. License file as published at",
+    "https://github.com/evanw/esbuild/blob/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md"
+   ],
+   "texts": [
+    {
+     "label": "LICENSE.md",
+     "from": "package",
+     "path": "LICENSE.md",
+     "sha256": "f2b90afb27a6bc02915e506d60b5271f69a4dcc643b674c83584077c547d71dc"
+    }
+   ],
+   "copyright": [
+    "Copyright (c) 2020 Evan Wallace"
    ]
   }
  ]

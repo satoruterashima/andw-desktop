@@ -65,15 +65,19 @@ export function recordRendererModules() {
   };
 }
 
-// esbuild results (metafile: true) for the main process and the preload script.
-export function recordElectronModules(results) {
+// esbuild results (metafile: true) for the main process and the preload script, and the tool that made them
+// ({ tool, version }, taken from the module that ran). The helper code a tool adds is not listed in the metafile:
+// the license check reads it from the output files and compares it with what was reviewed for this tool version.
+export function recordElectronModules(results, builder) {
   const modules = new Set();
   const outputs = {};
+  const builders = {};
   for (const result of results) {
     for (const [file, out] of Object.entries(result.metafile.outputs)) {
       outputs[slash(file)] = sha256(readFileSync(path.join(ROOT, file)));
+      builders[slash(file)] = { tool: builder.tool, version: builder.version };
       for (const [id, input] of Object.entries(out.inputs)) if (input.bytesInOutput > 0) modules.add(slash(id));
     }
   }
-  writeRecord('electron.json', { modules: [...modules].sort(), outputs });
+  writeRecord('electron.json', { modules: [...modules].sort(), outputs, builders });
 }

@@ -6,9 +6,11 @@ import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, s
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build, version as esbuildVersion } from 'esbuild';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  NOTICES, SOURCES_DOC, loadConfig, readInside, renderOutputs, sha256, textHash, verify, verifyArchives, verifyShipped, verifyStatic,
+  NOTICES, SOURCES_DOC, buildHelperCode, loadConfig, readInside, renderOutputs, sha256, textHash, verify, verifyArchives, verifyShipped,
+  verifyStatic,
 } from '../../scripts/licenses/lib.mjs';
 
 let root: string;
@@ -27,15 +29,27 @@ const entry = (name: string, version: string, files: string[], extra: Record<str
 });
 const pin = (rel: string) => ({ path: rel, sha256: sha256(readFileSync(at(rel))) });
 
+// Shaped like esbuild output: its helper code first, then the sources, each under a comment with its path.
+const HELPER = 'var __commonJS = (cb) => function __require() {\n  return cb;\n};\n';
+const MAIN = `"use strict";\n${HELPER}\n// src/main/main.ts\nmain\n`;
+const PRELOAD = '"use strict";\n\n// src/preload/preload.ts\npreload\n';
+const blobOf = (data: string | Buffer) => createHash('sha1').update(`blob ${Buffer.byteLength(data)}\0`).update(data).digest('hex');
+const TOOL = { tool: 'esbuild', version: '0.28.2' };
+
 function buildRecords() {
   const out = (files: string[]) => Object.fromEntries(files.map((f) => [f, sha256(readFileSync(at(f)))]));
   json('dist/third-party/renderer.json', { modules: ['node_modules/alpha/index.js', 'node_modules/elkjs/lib/elk.bundled.js', 'src/main.ts'], code: [], outputs: out(['dist/renderer/index.html']) });
-  json('dist/third-party/electron.json', { modules: ['src/main.ts'], outputs: out(['dist/main/main.cjs', 'dist/preload/preload.cjs']) });
+  json('dist/third-party/electron.json', {
+    modules: ['src/main.ts'], outputs: out(['dist/main/main.cjs', 'dist/preload/preload.cjs']),
+    builders: { 'dist/main/main.cjs': TOOL, 'dist/preload/preload.cjs': TOOL },
+  });
 }
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), 'andw-lic-'));
-  json('package-lock.json', { packages: { 'node_modules/alpha': {}, 'node_modules/elkjs': {} } });
+  json('package-lock.json', { packages: { 'node_modules/alpha': {}, 'node_modules/elkjs': {}, 'node_modules/esbuild': {} } });
+  json('node_modules/esbuild/package.json', { name: 'esbuild', version: '0.28.2' });
+  put('node_modules/esbuild/LICENSE.md', MIT('esbuild authors'));
   put('LICENSE', MIT('ANDW'));
   put('THIRD_PARTY_LICENSES.md', '# list\n');
   json('node_modules/alpha/package.json', { name: 'alpha', version: '1.0.0' });
@@ -52,8 +66,8 @@ beforeEach(() => {
   put('third-party/licenses/beta/LICENSE', MIT('beta authors'));
   put('third-party/licenses/EPL.html', '<p>EPL</p>\n');
   put('third-party/licenses/components/elk.txt', 'ELK notice\n');
-  put('dist/main/main.cjs', 'main\n');
-  put('dist/preload/preload.cjs', 'preload\n');
+  put('dist/main/main.cjs', MAIN);
+  put('dist/preload/preload.cjs', PRELOAD);
   put('dist/renderer/index.html', '<html></html>\n');
   json('third-party/reviewed-notice-lines.json', {});
   json('third-party/reviewed-license-refs.json', {});
@@ -69,6 +83,14 @@ beforeEach(() => {
     virtualModules: [],
     sourceAliases: [],
     inlines: [{ host: 'alpha@1.0.0', name: 'beta', version: '2.0.0', detect: 'sourcemap' }],
+    buildHelpers: [{
+      tool: 'esbuild', package: 'esbuild@0.28.2',
+      upstream: { url: 'https://example.invalid/LICENSE.md', commit: 'c', path: 'LICENSE.md', sha256: sha256(MIT('esbuild authors')), blob: blobOf(MIT('esbuild authors')) },
+      outputs: {
+        'dist/main/main.cjs': { helpers: buildHelperCode(MAIN).names, sha256: buildHelperCode(MAIN).sha256 },
+        'dist/preload/preload.cjs': { helpers: buildHelperCode(PRELOAD).names, sha256: buildHelperCode(PRELOAD).sha256 },
+      },
+    }],
     pinnedFiles: [{ package: 'elkjs@0.12.1', path: 'lib/elk.bundled.js', sha256: sha256(readFileSync(at('node_modules/elkjs/lib/elk.bundled.js'))) }],
     assets: [{ path: 'src/renderer/public/licenses/OFL.txt', sha256: hash('src/renderer/public/licenses/OFL.txt'), text: true }],
     installerLicenses: [pin('build/installer-licenses/NSIS.txt')],
@@ -77,6 +99,7 @@ beforeEach(() => {
     packages: [
       entry('alpha', '1.0.0', ['LICENSE', 'NOTICE']),
       entry('elkjs', '0.12.1', ['LICENSE']),
+      entry('esbuild', '0.28.2', ['LICENSE.md'], { origin: 'helper' }),
       { name: 'beta', version: '2.0.0', license: 'MIT', origin: 'inlined', lines: [], copyright: ['Copyright (c) 2020 beta authors'],
         texts: [{ label: 'LICENSE', from: 'vendored', path: 'third-party/licenses/beta/LICENSE', sha256: hash('third-party/licenses/beta/LICENSE') }] },
     ],
@@ -109,7 +132,7 @@ describe('third-party license gate (made-up project)', () => {
 
   it('fails when a copyright line is removed from a text, even if its hash is updated', () => {
     put('third-party/licenses/beta/LICENSE', MIT('beta authors').replace('Copyright (c) 2020 beta authors\n', ''));
-    edit('third-party/manifest.json', (m) => { m.packages[2].texts[0].sha256 = hash('third-party/licenses/beta/LICENSE'); });
+    edit('third-party/manifest.json', (m) => { m.packages[3].texts[0].sha256 = hash('third-party/licenses/beta/LICENSE'); });
     expect(problems()).toContain('beta@2.0.0: copyright line is not in the shipped text');
   });
 
@@ -285,6 +308,97 @@ describe('third-party license gate (made-up project)', () => {
     });
   });
 
+  describe('helper code written by the build tool', () => {
+    const tool = (m: any) => m.packages.find((p: any) => p.name === 'esbuild');
+    const rewrite = (file: string, text: string) => { put(file, text); buildRecords(); };
+    const record = (change: (r: any) => void) => edit('dist/third-party/electron.json', change);
+
+    it('passes with the reviewed tool, code and license text', () => {
+      expect(verify(root).problems).toEqual([]);
+      expect(verify(root).outputs.get(NOTICES)!.toString()).toContain('Copyright (c) 2020 esbuild authors\n\nPermission is hereby granted');
+    });
+
+    it('fails when the license text is removed from the section or the installed file is gone', () => {
+      edit('third-party/manifest.json', (m) => { tool(m).texts = []; tool(m).excludedFiles = [{ path: 'LICENSE.md', reason: 'not needed' }]; });
+      expect(problems()).toContain('esbuild@0.28.2: the license file of the build tool is not shipped in full: LICENSE.md');
+      expect(problems()).toContain('esbuild@0.28.2: no MIT permission text in its section');
+      unlinkSync(at('node_modules/esbuild/LICENSE.md'));
+      expect(problems()).toContain('esbuild@0.28.2: the build tool has no license file');
+    });
+
+    it('fails when the copyright line is removed, even with the manifest updated to match', () => {
+      put('third-party/licenses/esbuild/LICENSE', MIT('esbuild authors').replace('Copyright (c) 2020 esbuild authors\n', ''));
+      edit('third-party/manifest.json', (m) => {
+        Object.assign(tool(m), { copyright: [], noCopyrightReason: 'removed', excludedFiles: [{ path: 'LICENSE.md', reason: 'replaced' }] });
+        tool(m).texts = [{ label: 'LICENSE', from: 'vendored', path: 'third-party/licenses/esbuild/LICENSE', sha256: hash('third-party/licenses/esbuild/LICENSE') }];
+      });
+      expect(problems()).toContain('esbuild@0.28.2: the license file of the build tool is not shipped in full: LICENSE.md');
+    });
+
+    it('fails when the manifest entry of the tool is removed', () => {
+      edit('third-party/manifest.json', (m) => { m.packages = m.packages.filter((p: any) => p.name !== 'esbuild'); });
+      expect(problems()).toContain('build helper code of esbuild@0.28.2 has no manifest entry');
+    });
+
+    it('fails when the hash of the license text differs', () => {
+      edit('third-party/manifest.json', (m) => { tool(m).texts[0].sha256 = '0'.repeat(64); });
+      expect(problems()).toContain('esbuild@0.28.2: SHA-256 of LICENSE.md does not match');
+      edit('third-party/manifest.json', (m) => { m.buildHelpers[0].upstream.sha256 = '0'.repeat(64); });
+      expect(problems()).toContain('esbuild@0.28.2: LICENSE.md is not the file published at');
+    });
+
+    it('fails when the tool version changes without a review, and says that it is the version', () => {
+      record((r) => { for (const b of Object.values<any>(r.builders)) b.version = '0.29.0'; });
+      expect(problems()).toContain('build tool version changed: dist/main/main.cjs was built with esbuild@0.29.0, reviewed esbuild@0.28.2');
+      expect(problems()).not.toContain('build helper code changed');
+      json('node_modules/esbuild/package.json', { name: 'esbuild', version: '0.29.0' });
+      expect(problems()).toContain('build tool version mismatch: esbuild@0.28.2 is not installed');
+    });
+
+    it('fails when helper code is in the output but the tool that made it is not recorded', () => {
+      record((r) => { delete r.builders; });
+      expect(problems()).toContain('no record of the tool that built dist/main/main.cjs (it contains build helper code: __commonJS)');
+      expect(problems()).toContain('no record of the tool that built dist/preload/preload.cjs');
+    });
+
+    it('fails when another tool is recorded', () => {
+      record((r) => { r.builders['dist/main/main.cjs'] = { tool: 'otherpack', version: '1.0.0' }; });
+      expect(problems()).toContain('dist/main/main.cjs was built with otherpack, whose helper code has not been reviewed');
+    });
+
+    it('fails when the helper code changes under the same version, and says that it is the code', () => {
+      rewrite('dist/main/main.cjs', MAIN.replace('return cb;', 'return cb();'));
+      expect(problems()).toContain('build helper code changed in dist/main/main.cjs');
+      expect(problems()).not.toContain('build tool version changed');
+    });
+
+    it('fails when new helper code appears in the preload script', () => {
+      rewrite('dist/preload/preload.cjs', PRELOAD.replace('"use strict";\n', `"use strict";\n${HELPER}`));
+      expect(problems()).toContain('build helper code changed in dist/preload/preload.cjs: now [__commonJS]');
+    });
+
+    it('fails when the helper code was reviewed for no output, or the review is removed', () => {
+      edit('third-party/manifest.json', (m) => { delete m.buildHelpers[0].outputs['dist/main/main.cjs']; });
+      expect(problems()).toContain('helper code of dist/main/main.cjs has not been reviewed');
+      edit('third-party/manifest.json', (m) => { delete m.buildHelpers; });
+      expect(problems()).toContain('dist/main/main.cjs was built with esbuild, whose helper code has not been reviewed');
+    });
+
+    it('fails for output that cannot be inspected (no source comments)', () => {
+      rewrite('dist/main/main.cjs', '"use strict";var a=1;\n');
+      expect(problems()).toContain('helper code cannot be inspected in dist/main/main.cjs');
+    });
+
+    it('fails when the build record or the output of the main or preload script is missing', () => {
+      record((r) => { delete r.outputs['dist/preload/preload.cjs']; });
+      expect(problems()).toContain('file in dist/ is not in the build record: dist/preload/preload.cjs');
+      unlinkSync(at('dist/preload/preload.cjs'));
+      expect(problems()).toContain('reviewed build output is missing: dist/preload/preload.cjs');
+      unlinkSync(at('dist/third-party/electron.json'));
+      expect(problems()).toContain('build record missing (run "npm run build"): dist/third-party/electron.json');
+    });
+  });
+
   it('fails without the build records', () => {
     unlinkSync(at('dist/third-party/renderer.json'));
     expect(problems()).toContain('build record missing');
@@ -313,9 +427,9 @@ describe('third-party license gate (made-up project)', () => {
     for (const bad of ['../LICENSE', 'a/../../x', path.join(root, 'LICENSE'), 'C:/Windows/win.ini', '', './LICENSE']) {
       expect(() => readInside(at('third-party'), bad), bad).toThrow(/unsafe path|missing file/);
     }
-    edit('third-party/manifest.json', (m) => { m.packages[2].texts[0].path = 'third-party/licenses/../../LICENSE'; });
+    edit('third-party/manifest.json', (m) => { m.packages[3].texts[0].path = 'third-party/licenses/../../LICENSE'; });
     expect(problems()).toContain('unsafe path');
-    edit('third-party/manifest.json', (m) => { m.packages[2].texts[0].path = 'LICENSE'; });
+    edit('third-party/manifest.json', (m) => { m.packages[3].texts[0].path = 'LICENSE'; });
     expect(problems()).toContain('unsafe path');
   });
 
@@ -334,6 +448,33 @@ describe('third-party license materials of this repository', () => {
 
   it('are consistent without a build: texts, hashes, copyright lines and the reviewed files', () => {
     expect(verifyStatic(repo, config()).problems).toEqual([]);
+  });
+
+  it('record the installed esbuild and ship its license file in a section of its own', () => {
+    const { manifest } = config();
+    const [helper] = manifest.buildHelpers;
+    expect(helper.package).toBe(`esbuild@${esbuildVersion}`);
+    expect(helper.outputs['dist/main/main.cjs'].helpers).toEqual(expect.arrayContaining(['__commonJS', '__toESM']));
+    const notices = renderOutputs(repo, config(), []).get(NOTICES)!.toString();
+    const section = notices.split(/^={20,}$/m).find((s) => s.trimStart().startsWith(`esbuild ${esbuildVersion} `))!;
+    expect(section).toContain(readFileSync(path.join(repo, 'node_modules/esbuild/LICENSE.md'), 'utf8').replace(/\r\n/g, '\n').trim());
+    expect(section).toContain('Copyright (c) 2020 Evan Wallace');
+  });
+
+  // The detection depends on the shape of real output, so it is tried on what the installed esbuild writes.
+  it('finds the helper code that the installed esbuild really writes, which its metafile does not list', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'andw-esb-'));
+    writeFileSync(path.join(dir, 'dep.cjs'), 'module.exports = 1;\n');
+    const options = {
+      stdin: { contents: "import dep from './dep.cjs';\nconsole.log(dep);\n", resolveDir: dir, sourcefile: 'src/x.ts', loader: 'ts' as const },
+      bundle: true, write: false as const, platform: 'node' as const, format: 'cjs' as const, metafile: true as const,
+    };
+    const made = await build(options);
+    expect(buildHelperCode(made.outputFiles[0]!.text).names).toEqual(expect.arrayContaining(['__commonJS', '__toESM']));
+    expect(Object.keys(made.metafile.inputs).filter((i) => i.includes('runtime'))).toEqual([]);
+    const minified = await build({ ...options, minify: true });
+    expect(minified.outputFiles[0]!.text).not.toMatch(/^\/\/ src\//m);
+    rmSync(dir, { recursive: true, force: true });
   });
 
   it('are reproducible', () => {
@@ -379,6 +520,8 @@ describe('third-party license materials of this repository', () => {
 
   it.each([
     ['a changed version', (c: any) => { c.manifest.packages.find((p: any) => p.name === 'dompurify').version = '0.0.0-changed'; }, 'version mismatch'],
+    ['a lost esbuild entry', (c: any) => { c.manifest.packages = c.manifest.packages.filter((p: any) => p.name !== 'esbuild'); }, 'has no manifest entry (its license would not be shipped)'],
+    ['an unreviewed esbuild version', (c: any) => { c.manifest.packages.find((p: any) => p.name === 'esbuild').version = '0.0.0-changed'; }, 'build helper code of esbuild@'],
     ['a changed hash', (c: any) => { c.manifest.packages.find((p: any) => p.name === 'elkjs').texts[0].sha256 = '0'.repeat(64); }, 'elkjs@0.12.1: SHA-256'],
     ['a missing entry', (c: any) => { c.manifest.packages = c.manifest.packages.filter((p: any) => p.name !== 'cytoscape'); }, 'differs from what the manifest produces'],
     ['a lost copyright line', (c: any) => { c.manifest.packages[0].copyright.push('Copyright (c) 1999 Not In The Text'); }, 'copyright line is not in the shipped text'],

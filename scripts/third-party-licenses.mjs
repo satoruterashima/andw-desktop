@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  NOTICES, OUTPUT_DIR, SOURCES_DOC, detectInlined, licenseReferences, listFiles, loadConfig, noticeLines, readBundle, renderOutputs, textHash, verify,
+  NOTICES, OUTPUT_DIR, SOURCES_DOC, buildHelperCode, detectInlined, licenseReferences, listFiles, loadConfig, noticeLines, readBundle, renderOutputs, textHash, verify,
 } from './licenses/lib.mjs';
 
 const ROOT = process.cwd();
@@ -32,6 +32,11 @@ if (args.includes('--suggest')) {
   }
   for (const [key, lines] of Object.entries(noticeLines(ROOT, bundle))) for (const l of lines) if (!reviewed[key]?.includes(l)) console.log(`unreviewed notice: ${key}: ${l}`);
   for (const [key, lines] of Object.entries(licenseReferences(ROOT, bundle))) for (const l of lines) if (!licenseRefs[key]?.some((r) => r.line === l)) console.log(`unreviewed license reference: ${key}: ${l}`);
+  for (const [file, builder] of Object.entries(bundle.builders)) {
+    const found = buildHelperCode(readFileSync(path.join(ROOT, file), 'utf8'));
+    const reviewedCode = (manifest.buildHelpers ?? []).find((h) => h.tool === builder.tool && h.package === `${builder.tool}@${builder.version}`)?.outputs[file];
+    if (reviewedCode?.sha256 !== found.sha256) console.log(`unreviewed build helper code: ${file} (${builder.tool}@${builder.version}) ${JSON.stringify({ helpers: found.names, sha256: found.sha256 })}`);
+  }
   console.log('Review every item before adding it to third-party/ (docs/installer/THIRD_PARTY_MATERIALS.md).');
   process.exit(0);
 }

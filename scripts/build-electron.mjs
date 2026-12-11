@@ -1,7 +1,7 @@
 // Bundles the Electron main process and the preload script.
 // Preload runs with `sandbox: true`, so it must be a single CommonJS file that
 // only requires `electron` (no other Node modules are available there).
-import { build } from 'esbuild';
+import { build, version as esbuildVersion } from 'esbuild';
 import { readFileSync } from 'node:fs';
 import { recordElectronModules } from './licenses/record.mjs';
 
@@ -34,4 +34,4 @@ const preload = await build({
 });
 
 // Writes dist/third-party/electron.json (the input of the license check).
-recordElectronModules([main, preload]);
+recordElectronModules([main, preload], { tool: 'esbuild', version: esbuildVersion });

@@ -10,6 +10,7 @@ export declare function copyrightLines(text: string): string[];
 export declare function readInside(base: string, relative: string): Buffer;
 export declare function loadConfig(root: string): any;
 export declare function readBundle(root: string): any;
+export declare function buildHelperCode(text: string): { names: string[]; sha256: string };
 export declare function renderOutputs(root: string, config: any, problems: string[], bundle?: any): Map<string, Buffer>;
 export declare function licenseReferences(root: string, bundle: any): Record<string, string[]>;
 export declare function noticeLines(root: string, bundle: any): Record<string, string[]>;

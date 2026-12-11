@@ -4,6 +4,7 @@
 //
 // Limits (do not describe this as complete detection): inlined code is found only through source maps; code copied
 // into a package without a source map or a copyright line is not detected and is covered by manual manifest entries.
+// Helper code written by the Electron build tool is found only in the shape esbuild writes it (see buildHelperCode).
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -99,17 +100,40 @@ function installedDirs(root, name, version) {
   return [...dirs].filter((d) => existsSync(path.join(root, d, 'package.json')) && versionIn(root, d) === version);
 }
 
+// The helper code a build tool wrote into a bundle (esbuild: __commonJS, __toESM, ...). It is not a module, so no
+// build record or source map lists it: it is read from the built file. Every top-level declaration of a "__" name
+// counts, with the lines that belong to it.
+export function buildHelperCode(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const names = [];
+  const blocks = [];
+  for (let i = 0; i < lines.length; i++) {
+    const name = lines[i].match(/^(?:var|let|const|function)\s+(__\w+)/)?.[1];
+    if (!name) continue;
+    let end = i + 1;
+    while (end < lines.length && /^(\s|[)\]}])/.test(lines[end])) end++;
+    names.push(name);
+    blocks.push(lines.slice(i, end).join('\n'));
+    i = end - 1;
+  }
+  return { names, sha256: sha256(blocks.join('\n')) };
+}
+
+const ELECTRON_SCRIPT = /^dist\/(main|preload)\/.*\.[cm]?js$/;
+
 // What the records contain: packages (name@version), build helper code, first-party files and anything else.
 export function readBundle(root) {
   const problems = [];
   const modules = new Set();
   const outputs = {};
   const code = new Set();
+  const builders = {};
   for (const file of RECORDS) {
     if (!existsSync(path.join(root, file))) { problems.push(`build record missing (run "npm run build"): ${file}`); continue; }
     const record = readJson(root, file);
     for (const m of record.modules) modules.add(m);
     Object.assign(outputs, record.outputs);
+    Object.assign(builders, record.builders);
     for (const f of record.code ?? []) code.add(f);
   }
   const packages = new Map();
@@ -130,7 +154,7 @@ export function readBundle(root) {
     entry.files.push(m);
     packages.set(key, entry);
   }
-  return { problems, modules: [...modules], outputs, code, packages, virtual, local, unknown };
+  return { problems, modules: [...modules], outputs, code, builders, packages, virtual, local, unknown };
 }
 
 function sourceMapOf(root, file) {
@@ -240,6 +264,62 @@ function checkLicenseRefs(root, config, bundle, problems) {
       problems.push(error.message);
     }
   }
+}
+
+// A build tool whose helper code is shipped needs its own section, carrying the license file of the installed
+// version exactly, and the record of where that file was published. Needs no build.
+function checkBuildTools(root, config, problems) {
+  for (const helper of config.manifest.buildHelpers ?? []) {
+    const entry = config.manifest.packages.find((p) => `${p.name}@${p.version}` === helper.package);
+    if (!helper.package.startsWith(`${helper.tool}@`)) problems.push(`build tool record is inconsistent: ${helper.tool} / ${helper.package}`);
+    if (!entry) { problems.push(`build helper code of ${helper.package} has no manifest entry (its license would not be shipped)`); continue; }
+    const dirs = installedDirs(root, entry.name, entry.version);
+    if (!dirs.length) { problems.push(`build tool version mismatch: ${helper.package} is not installed`); continue; }
+    const section = renderPackage(root, entry, [], null);
+    for (const dir of dirs) {
+      const files = readdirSync(path.join(root, dir), { withFileTypes: true }).filter((f) => f.isFile() && LICENSE_FILE.test(f.name));
+      if (!files.length) problems.push(`${helper.package}: the build tool has no license file`);
+      for (const f of files) {
+        if (!section.includes(normalizeText(readInside(root, `${dir}/${f.name}`)))) problems.push(`${helper.package}: the license file of the build tool is not shipped in full: ${f.name}`);
+      }
+    }
+    const signature = PERMISSION_TEXT[entry.license];
+    if (!signature?.test(section.replace(/\s+/g, ' '))) problems.push(`${helper.package}: no ${entry.license} permission text in its section`);
+    const upstream = helper.upstream;
+    if (!upstream?.url || !upstream.commit) { problems.push(`${helper.package}: the published source of the license file is not recorded`); continue; }
+    try {
+      const content = readInside(root, `${dirs[0]}/${upstream.path}`);
+      const blob = createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex');
+      if (sha256(content) !== upstream.sha256 || blob !== upstream.blob) problems.push(`${helper.package}: ${upstream.path} is not the file published at ${upstream.url}`);
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
+}
+
+// The helper code in the built Electron scripts must be the reviewed code, made by the reviewed version of the tool.
+function checkBuildHelpers(root, manifest, bundle, scripts, problems) {
+  const reviewed = manifest.buildHelpers ?? [];
+  for (const f of scripts) {
+    const text = readFileSync(path.join(root, f), 'utf8');
+    const found = buildHelperCode(text);
+    const built = bundle.builders[f];
+    if (!built?.tool || !built.version) {
+      problems.push(`no record of the tool that built ${f}${found.names.length ? ` (it contains build helper code: ${found.names.join(', ')})` : ''}`);
+      continue;
+    }
+    const review = reviewed.find((h) => h.tool === built.tool);
+    if (!review) { problems.push(`${f} was built with ${built.tool}, whose helper code has not been reviewed`); continue; }
+    if (`${built.tool}@${built.version}` !== review.package) problems.push(`build tool version changed: ${f} was built with ${built.tool}@${built.version}, reviewed ${review.package}`);
+    // Without these comments the output is minified or made differently, and helper names cannot be relied on.
+    if (!/^\/\/ src\//m.test(text)) problems.push(`helper code cannot be inspected in ${f}: no source comments (minified or made another way)`);
+    const expected = review.outputs[f];
+    if (!expected) problems.push(`helper code of ${f} has not been reviewed`);
+    else if (expected.sha256 !== found.sha256 || expected.helpers.join() !== found.names.join()) {
+      problems.push(`build helper code changed in ${f}: now [${found.names.join(', ')}] ${found.sha256.slice(0, 12)}, reviewed [${expected.helpers.join(', ')}] ${expected.sha256.slice(0, 12)}`);
+    }
+  }
+  for (const review of reviewed) for (const f of Object.keys(review.outputs)) if (!scripts.includes(f)) problems.push(`reviewed build output is missing: ${f}`);
 }
 
 // ---- reviewed texts -> installed files -------------------------------------------------------------------------
@@ -353,6 +433,7 @@ export function verifyStatic(root, config = loadConfig(root), bundle = null) {
     }
   }
   checkLicenseRefs(root, config, bundle, problems);
+  checkBuildTools(root, config, problems);
   const outputs = renderOutputs(root, config, problems, bundle);
   for (const name of [NOTICES, SOURCES_DOC]) {
     const reviewedFile = path.join(root, 'third-party', name);
@@ -397,7 +478,8 @@ export function verifyBundle(root, config, bundle) {
   }
   for (const [key, pkg] of bundle.packages) if (!entries.has(key)) problems.push(`unregistered third-party code in the build: ${key} (${pkg.files[0]})`);
   for (const [key, entry] of entries) {
-    const used = bundle.packages.has(key) || inlined.has(key) || manifest.virtualModules.some((v) => v.package === key);
+    const used = bundle.packages.has(key) || inlined.has(key) || manifest.virtualModules.some((v) => v.package === key)
+      || (manifest.buildHelpers ?? []).some((h) => h.package === key);
     if (!used) problems.push(`manifest entry is not part of the build: ${key}`);
     if (entry.origin === 'direct' && !bundle.packages.has(key) && !inlined.has(key)) problems.push(`manifest entry is not part of the build: ${key}`);
   }
@@ -456,6 +538,7 @@ export function verifyBundle(root, config, bundle) {
     if (!/\.(c?js|html|css)$/.test(f) && !assetHashes.has(sha256(content)) && !assetHashes.has(textHash(content))) problems.push(`unregistered asset in the build: ${f}`);
   }
   for (const f of Object.keys(bundle.outputs)) if (!onDisk.includes(f)) problems.push(`recorded build file is missing: ${f}`);
+  checkBuildHelpers(root, manifest, bundle, onDisk.filter((f) => ELECTRON_SCRIPT.test(f)), problems);
   return { problems, detected };
 }
 
@@ -494,6 +577,7 @@ export function verify(root, { requireArchives = false } = {}) {
     detectedByThisRun: built.detected.length,
     manifestPackages: config.manifest.packages.length,
     componentSections: config.manifest.components.length,
+    buildToolsWithHelperCode: (config.manifest.buildHelpers ?? []).map((h) => h.package),
     unregisteredPackages: [...bundle.packages.keys()].filter((k) => !config.manifest.packages.some((p) => `${p.name}@${p.version}` === k)).length,
     unknownModules: bundle.unknown.length,
     licenseReferences: Object.values(config.licenseRefs).flat().length,
