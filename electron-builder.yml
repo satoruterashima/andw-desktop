@@ -35,6 +35,14 @@ extraFiles:
   # WinShell); see docs/installer/INSTALLER_LICENSES.md. The third-party texts are byte-identical to upstream.
   - from: build/installer-licenses
     to: licenses/installer
+  # License texts and notices of the code compiled into the app, generated and verified by
+  # scripts/third-party-licenses.mjs (docs/installer/THIRD_PARTY_MATERIALS.md). Not committed.
+  - from: dist/third-party/licenses-npm
+    to: licenses/npm
+
+# The license gate. It runs for every way of starting electron-builder and stops the build on any problem.
+beforePack: ./scripts/licenses/before-pack.mjs
+afterPack: ./scripts/licenses/after-pack.mjs
 
 asar: true
 # No native modules: nothing to rebuild for Electron.

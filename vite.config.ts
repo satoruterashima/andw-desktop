@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { recordRendererModules } from './scripts/licenses/record.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,7 +16,8 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   root: 'src/renderer',
   base: './',
-  plugins: [react()],
+  // recordRendererModules() only writes dist/third-party/renderer.json (the input of the license check).
+  plugins: [react(), recordRendererModules()],
   build: {
     outDir: '../../dist/renderer',
     emptyOutDir: true,
