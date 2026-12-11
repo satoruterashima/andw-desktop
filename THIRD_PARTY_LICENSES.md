@@ -15,6 +15,8 @@ This file lists third-party software and fonts that ANDW uses or bundles, and th
   このリポジトリは ANDW のソースコードを提供します。ANDW 0.1.1 の Windows x64 インストーラーは、GitHub の Release v0.1.1 のページで公開しています（§5・§5.1、[docs/installer/INSTALLER_LICENSES.md](docs/installer/INSTALLER_LICENSES.md)）。
 - **The v0.1.1 installer does not include the license texts or copyright notices of the npm packages bundled into the app** (§2, including elkjs, §3.1). The files it does include are listed in §5 and §5.1.
   **v0.1.1 のインストーラーには、アプリに組み込まれる npm パッケージ（§2。§3.1 の elkjs を含みます）のライセンス本文と著作権表示が含まれていません。** 含まれるファイルは §5・§5.1 のとおりです。
+- **Supplementary files for v0.1.1** are on the [v0.1.1 Release page](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1): the license texts and notices of the bundled npm packages, and the source code of elkjs and the Eclipse-licensed components compiled into it (`THIRD-PARTY-NOTICES-npm-0.1.1.txt`, `EPL-1.0.html`, `THIRD-PARTY-SOURCES-elkjs-0.1.1.txt` and the source archives it lists). The installer itself is unchanged, so copies already downloaded or installed do not contain these files.
+  **v0.1.1 の補足資料**は、[Release v0.1.1 のページ](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1) にあります。組み込まれる npm パッケージのライセンス本文と表示、elkjs とその中の Eclipse Public License の部品のソースコードです（`THIRD-PARTY-NOTICES-npm-0.1.1.txt`、`EPL-1.0.html`、`THIRD-PARTY-SOURCES-elkjs-0.1.1.txt` と、そこに載るソースのアーカイブ）。インストーラーは変えていないため、取得済み・インストール済みのものには含まれません。
 
 ## 2. Runtime npm dependencies / 実行時の npm 依存
 
@@ -226,7 +228,7 @@ Checked on the installed tree: for each of the 192 entries the `license` field o
 ### 3.1 elkjs 0.12.1 — `EPL-2.0 OR GPL-3.0-or-later` (choice)
 - Facts checked in the installed package: `license` is `EPL-2.0 OR GPL-3.0-or-later`; the file `LICENSE.md` is the Eclipse Public License v2.0 text (including the "Secondary License" provisions and Exhibit A); `lib/main.js` carries the header `Copyright (c) 2021 Kiel University and others`.
 - **Adopted choice for ANDW: EPL-2.0** (not the GPL alternative). ANDW does not modify elkjs.
-- **Open (not resolved):** how EPL-2.0 §3 (making source code available when the Program is distributed in object-code form) is to be satisfied when a built ANDW binary contains a bundled/minified copy of elkjs, and whether the GWT-compiled `lib/main.js` is itself "Source Code" for this purpose. A binary distribution must be accompanied by a pointer to the elkjs source and a copy of the EPL-2.0 text; the v0.1.1 installer does not include them. The source of elkjs is published at https://github.com/kieler/elkjs (ANDW uses version 0.12.1). No legal review has been done.
+- **Open (not resolved):** how EPL-2.0 §3 (making source code available when the Program is distributed in object-code form) is to be satisfied when a built ANDW binary contains a bundled/minified copy of elkjs, and whether the GWT-compiled `lib/main.js` is itself "Source Code" for this purpose. A binary distribution must be accompanied by a pointer to the elkjs source and a copy of the EPL-2.0 text; the v0.1.1 installer does not include them; they are provided separately as supplementary files on its Release page (§1). The source of elkjs is published at https://github.com/kieler/elkjs (ANDW uses version 0.12.1). No legal review has been done.
   未解決: バイナリ配布時の EPL-2.0 §3（ソースコードの入手方法の提示）の充足方法と、GWT 生成の `lib/main.js` が「ソースコード」にあたるか。法的確認は未実施です。
 
 ### 3.2 dompurify 3.4.17 — `MPL-2.0 OR Apache-2.0` (choice)
