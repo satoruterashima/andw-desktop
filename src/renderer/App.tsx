@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { RootSnapshot, SetupTarget } from '../shared/model';
 import type { CopySetupResult, SetupAddCommitResult, SetupCommitResult } from '../shared/ipc';
 import { offerForDocument, type RegistrationOffer } from '../shared/setup-add';
@@ -52,6 +53,12 @@ export function App() {
   const [doc, setDoc] = useState<DocState | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  // Escape closes the palette's <dialog> at once, but searchOpen only follows on its `close` event (next frame). A request
+  // made in between would set true on true and be lost, so the already-closed state is applied first.
+  const openSearch = useCallback(() => {
+    if (document.querySelector('dialog.palette:not([open])')) flushSync(() => setSearchOpen(false));
+    setSearchOpen(true);
+  }, []);
   const [organizeOpen, setOrganizeOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [printTarget, setPrintTarget] = useState<PrintTarget | null>(null);
@@ -645,7 +652,7 @@ export function App() {
         void openFolder();
       } else if (ctrl && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (snapshot) setSearchOpen(true);
+        if (snapshot) openSearch();
       } else if (ctrl && e.key === ',') {
         e.preventDefault();
         setSettingsOpen(true);
@@ -684,7 +691,7 @@ export function App() {
 
   const showSource = Boolean(snapshot) && sourceOpen; // drives the grid track (animates to 0 when closing)
   const crumbPath = selectedPath ?? folderPath ?? '';
-  const nav = { canBack: canGoBack(hist), canForward: canGoForward(hist), onBack: back, onForward: forward, onSearch: () => setSearchOpen(true) };
+  const nav = { canBack: canGoBack(hist), canForward: canGoForward(hist), onBack: back, onForward: forward, onSearch: openSearch };
   const classes = ['app', snapshot ? 'has-root' : '', snapshot && (outlineOpen || outlineFolded) && doc ? 'has-outline' : '', snapshot && outlineFolded ? 'outline-folded' : '', snapshot && !panels.left ? 'left-hidden' : '', snapshot && (panels.autoLeft || panels.autoRight) ? 'panels-folded' : '', showSource ? 'has-source' : '', docked && snapshot ? 'is-docked' : ''].filter(Boolean).join(' ');
 
   return (
