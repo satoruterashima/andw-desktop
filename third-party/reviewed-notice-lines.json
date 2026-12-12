@@ -50,8 +50,8 @@
  "d3-time@3.1.1": [
   "Copyright 2010-2026 Mike Bostock"
  ],
- "dompurify@3.4.17": [
-  "@license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mo",
+ "dompurify@3.5.1": [
+  "@license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Moz",
   "Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/m"
  ],
  "elkjs@0.12.1": [
