@@ -1,6 +1,6 @@
 # Windows インストーラーの第三者ライセンス
 
-- **対象：** `ANDW-Setup-0.1.1-x64.exe`（electron-builder 26.18.0 で作成）
+- **対象：** `ANDW-Setup-0.1.1-x64.exe`（公開済み。electron-builder 26.18.0 で作成）。開発中の 0.1.2（未公開）も、同じ版の electron-builder で作ります
 - **位置づけ：** インストーラーに含まれる部品と、そのライセンスの情報です。**法的助言ではありません。**
 - **ANDW 本体・Electron・フォント・npm の依存：** [THIRD_PARTY_LICENSES.md](../../THIRD_PARTY_LICENSES.md) を参照してください。この文書は、インストーラーそのもの（NSIS とそのプラグイン）だけを扱います。
 
