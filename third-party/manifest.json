@@ -1117,7 +1117,7 @@
   },
   {
    "name": "dompurify",
-   "version": "3.4.17",
+   "version": "3.5.1",
    "license": "(MPL-2.0 OR Apache-2.0)",
    "origin": "direct",
    "lines": [
@@ -1138,13 +1138,13 @@
     {
      "label": "notice carried inside the bundled file dompurify/dist/purify.es.mjs",
      "from": "vendored",
-     "path": "third-party/licenses/dompurify_3.4.17/2-notice-carried-inside-the-bundled-file-dompurify-dist-purify.txt",
-     "sha256": "b3bcb4b0714f9b3a2af2785f200af7d7936b4e81805594dc999cc2fb4f8bb1b1"
+     "path": "third-party/licenses/dompurify_3.5.1/2-notice-carried-inside-the-bundled-file-dompurify-dist-purify.txt",
+     "sha256": "3f3e63e30ab007846f3dce716ac3268a87a788dbef794f7047588ad2cec2a8a6"
     },
     {
      "label": "LICENSE of babel/babel packages/babel-helpers (referred to by the Babel notice above)",
      "from": "vendored",
-     "path": "third-party/licenses/dompurify_3.4.17/3-babel-helpers-LICENSE.txt",
+     "path": "third-party/licenses/dompurify_3.5.1/3-babel-helpers-LICENSE.txt",
      "sha256": "4218cdef25d1564bfe020a31641b2e80c3dec41aec782053d5120eb0b4905a7f",
      "source": {
       "url": "https://github.com/babel/babel/blob/a0690e39ea63cdcc3d9282ece739e6677c83ad6e/packages/babel-helpers/LICENSE",
@@ -1164,7 +1164,7 @@
     }
    ],
    "copyright": [
-    "/*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE */",
+    "/*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */",
     "Copyright (c) 2014-present Sebastian McKenzie and other contributors",
     "Copyright (c) 2014-present, Facebook, Inc. (ONLY ./src/helpers/regenerator* files)"
    ]

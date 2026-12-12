@@ -132,7 +132,7 @@ Summary by SPDX expression: MIT 141 / ISC 35 / Apache-2.0 6 / BSD-3-Clause 6 / U
 | delaunator | 5.1.0 | ISC | `node_modules/delaunator/` LICENSE |
 | dequal | 2.0.3 | MIT | `node_modules/dequal/` license |
 | devlop | 1.1.0 | MIT | `node_modules/devlop/` license |
-| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) | `node_modules/dompurify/` LICENSE, LICENSE-MPL |
+| dompurify | 3.5.1 | (MPL-2.0 OR Apache-2.0) | `node_modules/dompurify/` LICENSE, LICENSE-MPL |
 | elkjs | 0.12.1 | EPL-2.0 OR GPL-3.0-or-later | `node_modules/elkjs/` LICENSE.md |
 | es-toolkit | 1.53.2 | MIT | `node_modules/es-toolkit/` LICENSE, NOTICE |
 | escape-string-regexp | 5.0.0 | MIT | `node_modules/escape-string-regexp/` license |
@@ -233,9 +233,9 @@ Checked on the installed tree: for each of the 192 entries the `license` field o
 - **Open (not resolved):** how EPL-2.0 §3 (making source code available when the Program is distributed in object-code form) is to be satisfied when a built ANDW binary contains a bundled/minified copy of elkjs, and whether the GWT-compiled `lib/main.js` is itself "Source Code" for this purpose. A binary distribution must be accompanied by a pointer to the elkjs source and a copy of the EPL-2.0 text; the v0.1.1 installer does not include them; they are provided separately as supplementary files on its Release page (§1). The source of elkjs is published at https://github.com/kieler/elkjs (ANDW uses version 0.12.1).
   未解決: バイナリ配布時の EPL-2.0 §3（ソースコードの入手方法の提示）の充足方法と、GWT 生成の `lib/main.js` が「ソースコード」にあたるか。
 
-### 3.2 dompurify 3.4.17 — `MPL-2.0 OR Apache-2.0` (choice)
+### 3.2 dompurify 3.5.1 — `MPL-2.0 OR Apache-2.0` (choice)
 - Facts checked: the package contains `LICENSE` (Apache License 2.0 text; its copyright line is the unfilled template `Copyright [yyyy] [name of copyright owner]`) and `LICENSE-MPL` (Mozilla Public License 2.0 text). `package.json` author: Dr.-Ing. Mario Heiderich, Cure53. **No `NOTICE` file** exists in the installed package.
-- **Adopted choice for ANDW: Apache-2.0.** Because the installed package has no NOTICE file, there is no NOTICE content to carry forward under Apache-2.0 §4(d) for this version; the upstream repository was not consulted (unverified). The Apache-2.0 text and the author attribution must be retained in any distribution.
+- **Adopted choice for ANDW: Apache-2.0.** Because the installed package has no NOTICE file, there is no NOTICE content to carry forward under Apache-2.0 §4(d) for this version; the root of the upstream repository at tag 3.5.1 has no NOTICE file either (checked 2026-12-12). The published v0.1.1 installer contains 3.4.17, not this version. The Apache-2.0 text and the author attribution must be retained in any distribution.
 
 ### 3.3 khroma 2.1.0 — no SPDX field; the license is MIT
 - The `license` field is **absent** in `package-lock.json` and in the installed `package.json`. A missing identifier is not the same as having no license.

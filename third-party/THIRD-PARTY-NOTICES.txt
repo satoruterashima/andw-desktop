@@ -1695,7 +1695,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ==============================================================================
-dompurify 3.4.17   [(MPL-2.0 OR Apache-2.0)]
+dompurify 3.5.1   [(MPL-2.0 OR Apache-2.0)]
 Source: git://github.com/cure53/DOMPurify.git
 Author: Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)
 License chosen by ANDW: Apache-2.0
@@ -1907,7 +1907,7 @@ Apache License
    limitations under the License.
 
 --- notice carried inside the bundled file dompurify/dist/purify.es.mjs ---
-/*! @license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE */
+/*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */
 
 --- LICENSE of babel/babel packages/babel-helpers (referred to by the Babel notice above) ---
 MIT License
