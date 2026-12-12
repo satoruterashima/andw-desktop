@@ -1,0 +1,23 @@
+Xtext / Xtend runtime libraries 2.36.0 (xbase.lib, xtend.lib)   [EPL-2.0]
+License text: Eclipse Public License 2.0 (see elkjs above).
+
+Copyright lines found in the source file headers:
+  Copyright (c) 2010 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2010, 2016 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2011 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2011, 2016 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2011, 2017 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2011, 2020 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2011, 2021 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2012 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2012, 2016 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2013 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2013, 2020 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2014 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2014, 2016 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2014, 2018 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2014, 2019 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2014, 2023 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2017 Universite de Technologie de Belfort-Montbeliard (http://www.utbm.fr) and others.
+  Copyright (c) 2018 itemis AG (http://www.itemis.eu) and others.
+  Copyright (c) 2024 Lorenzo Bettini and others.

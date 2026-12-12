@@ -1,0 +1,5 @@
+elkjs 0.12.1 - components compiled into lib/elk.bundled.js
+
+elkjs is distributed here in compiled form under the Eclipse Public License 2.0 (full text above).
+Source code: see THIRD-PARTY-SOURCES-elkjs.txt, installed next to this file.
+The versions below are the ones declared by the elkjs 0.12.1 build.gradle and release notes.

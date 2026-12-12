@@ -1,0 +1,170 @@
+{
+ "@mermaid-js/parser@2.0.1": [
+  {
+   "line": "Licensed under the MIT License. See License.txt in the project root for license information.",
+   "license": "MIT",
+   "text": "d872b89e34b794519bb00f82dbad5710435fe5eb37a0a80ed0b72a92db47ced5"
+  },
+  {
+   "line": "terms of the MIT License, which is available in the project root.",
+   "license": "MIT",
+   "text": "d872b89e34b794519bb00f82dbad5710435fe5eb37a0a80ed0b72a92db47ced5"
+  }
+ ],
+ "cytoscape@3.34.4": [
+  {
+   "line": "Bezier curve function generator. Copyright Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License",
+   "license": "MIT",
+   "text": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203"
+  },
+  {
+   "line": "Event object based on jQuery events, MIT license",
+   "license": "MIT",
+   "text": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
+   "open": "the bundled file does not carry the jQuery copyright notice; the MIT permission text is the one of cytoscape"
+  },
+  {
+   "line": "Licensed under The MIT License (http://opensource.org/licenses/MIT)",
+   "license": "MIT",
+   "text": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203"
+  },
+  {
+   "line": "Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License",
+   "license": "MIT",
+   "text": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203"
+  },
+  {
+   "line": "https://tldrlegal.com/license/mit-license",
+   "license": "MIT",
+   "text": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203"
+  }
+ ],
+ "d3-array@3.2.5": [
+  {
+   "line": "ISC license, Copyright 2018 Vladimir Agafonkin.",
+   "license": "ISC",
+   "text": "9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1"
+  }
+ ],
+ "dompurify@3.4.17": [
+  {
+   "line": "@license DOMPurify 3.4.17 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.17/LICENSE",
+   "license": "Apache-2.0",
+   "text": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+  },
+  {
+   "line": "regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE",
+   "license": "MIT",
+   "text": "4218cdef25d1564bfe020a31641b2e80c3dec41aec782053d5120eb0b4905a7f"
+  }
+ ],
+ "elkjs@0.12.1": [
+  {
+   "line": "SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later",
+   "license": "EPL-2.0",
+   "text": "0c6ad647e32f97588866d90290059bd358f6635b38e841a74438e2b714fe9f17"
+  },
+  {
+   "line": "terms of the Eclipse Public License 2.0 which is available at",
+   "license": "EPL-2.0",
+   "text": "0c6ad647e32f97588866d90290059bd358f6635b38e841a74438e2b714fe9f17"
+  }
+ ],
+ "katex@0.18.10": [
+  {
+   "line": "hyphenate and escape adapted from Facebook's React under Apache 2 license",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84",
+   "open": "the bundled file does not carry the copyright notice of the React code it was adapted from"
+  }
+ ],
+ "layout-base@2.0.1": [
+  {
+   "line": "APPENDIX: How to apply the Apache License to your work.",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+  },
+  {
+   "line": "Apache License",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+  },
+  {
+   "line": "Licensed under the Apache License, Version 2.0 (the \"License\");",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+  },
+  {
+   "line": "See the License for the specific language governing permissions and",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+  },
+  {
+   "line": "To apply the Apache License to your work, attach the following",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+  },
+  {
+   "line": "http://www.apache.org/licenses/LICENSE-2.0",
+   "license": "Apache-2.0",
+   "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+  }
+ ],
+ "lucide-react@1.70.0": [
+  {
+   "line": "See the LICENSE file in the root directory of this source tree.",
+   "license": "ISC",
+   "text": "ee35498e6684b30c9efaae009415884772f4450b3f6a3ae49103cd550a2c8ceb"
+  },
+  {
+   "line": "This source code is licensed under the ISC license.",
+   "license": "ISC",
+   "text": "ee35498e6684b30c9efaae009415884772f4450b3f6a3ae49103cd550a2c8ceb"
+  }
+ ],
+ "marked@16.4.2": [
+  {
+   "line": "Copyright (c) 2011-2018, Christopher Jeffrey. (MIT License)",
+   "license": "MIT",
+   "text": "dd923de9769808b2820f68a2ea9d90b62d9348709e13ee95c234e4acc6d3ee09"
+  },
+  {
+   "line": "Copyright (c) 2018-2025, MarkedJS. (MIT License)",
+   "license": "MIT",
+   "text": "dd923de9769808b2820f68a2ea9d90b62d9348709e13ee95c234e4acc6d3ee09"
+  }
+ ],
+ "react-dom@19.3.1": [
+  {
+   "line": "This source code is licensed under the MIT license found in the",
+   "license": "MIT",
+   "text": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+  }
+ ],
+ "react@19.3.1": [
+  {
+   "line": "This source code is licensed under the MIT license found in the",
+   "license": "MIT",
+   "text": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+  }
+ ],
+ "scheduler@0.28.0": [
+  {
+   "line": "This source code is licensed under the MIT license found in the",
+   "license": "MIT",
+   "text": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+  }
+ ],
+ "vfile@6.0.3": [
+  {
+   "line": "MIT License",
+   "license": "MIT",
+   "text": "2cbb7cb9e3e38859d045baffd4464d8b479729a9f1c755399e1d3e9d9e8b98e5"
+  },
+  {
+   "line": "Which is licensed:",
+   "license": "MIT",
+   "text": "2cbb7cb9e3e38859d045baffd4464d8b479729a9f1c755399e1d3e9d9e8b98e5"
+  }
+ ]
+}

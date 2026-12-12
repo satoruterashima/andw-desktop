@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 # Least privilege for GITHUB_TOKEN: the job only checks out the repository and
-# runs npm ci, typecheck and the unit tests. Nothing writes to the repository,
+# runs npm ci, typecheck, the unit tests, the build and the license check. Nothing writes to the repository,
 # issues, pull requests or packages, so only read access to contents is granted.
 permissions:
   contents: read
@@ -25,6 +25,9 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # Third-party license gate: the build must match the reviewed manifest (no packaging, nothing downloaded).
+      - run: npm run build
+      - run: npm run licenses
 
   # Electron E2E (Playwright + _electron) needs a virtual display and
   # Electron sandbox flags that are not yet set up for this CI runner.

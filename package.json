@@ -26,8 +26,10 @@
     "test:e2e": "npm run build && playwright test",
     "test:e2e:strictmode": "node scripts/e2e-strictmode.mjs",
     "icon": "node scripts/make-icon.mjs",
-    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
-    "dist:win:dir": "npm run build && electron-builder --win dir --x64 --publish never",
+    "licenses": "node scripts/third-party-licenses.mjs",
+    "licenses:update": "node scripts/third-party-licenses.mjs --update",
+    "dist:win": "npm run build && npm run licenses && npm run dist:win:sources && electron-builder --win nsis --x64 --publish never",
+    "dist:win:dir": "npm run build && npm run licenses && electron-builder --win dir --x64 --publish never",
     "dist:win:check": "node scripts/check-installer.mjs",
     "dist:win:sources": "node scripts/prepare-installer-sources.mjs"
   },

@@ -4,6 +4,8 @@
 //     and every dist/renderer file is byte-identical to the local build
 //   - nothing unexpected is packaged (node_modules, source maps, tests, docs, evidence, env files, keys)
 //   - license files are shipped (ANDW, third-party, Electron, Chromium, bundled fonts)
+//   - the third-party license gate passes for this build, licenses/npm/ and licenses/installer/ are the reviewed files,
+//     and the source archives offered next to the installer are prepared (scripts/licenses/lib.mjs)
 //   - packaged package.json: version and main
 //   - Electron fuses of the packaged ANDW.exe
 // Writes release/check-report.json and exits 1 on any failure.
@@ -12,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { loadConfig, verify, verifyArchives, verifyShipped } from './licenses/lib.mjs';
 
 const require = createRequire(import.meta.url);
 // Both come with electron-builder (app-builder-lib dependencies); used read-only here.
@@ -114,6 +117,11 @@ if (!fonts.some((f) => /BIZUDPGothic/i.test(f)) || !fonts.some((f) => /JetBrains
 const sandbox = asarFiles.filter((f) => f.startsWith('dist/renderer/mermaid-sandbox/'));
 if (!sandbox.some((f) => f.endsWith('.html'))) problems.push('Mermaid sandbox page not found in app.asar');
 
+// third-party license gate: the build against the manifest, the installed files, the source archives
+problems.push(...verify(ROOT).problems);
+problems.push(...verifyShipped(ROOT, UNPACKED));
+problems.push(...verifyArchives(ROOT, loadConfig(ROOT).sources));
+
 // 4. Fuses
 const wire = await getCurrentFuseWire(EXE);
 const fuseName = (k) => FuseV1Options[k];
@@ -130,6 +138,9 @@ const report = {
   installer,
   appAsar: { files: asarFiles.length, identicalToLocalBuild: identical, bytes: statSync(ASAR).size, sha256: sha256(readFileSync(ASAR)) },
   unpackedRoot,
+  npmLicenses: ['THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-SOURCES-elkjs.txt', 'EPL-1.0.html', 'SHA256SUMS.txt']
+    .filter((f) => existsSync(path.join(UNPACKED, 'licenses', 'npm', f)))
+    .map((f) => ({ file: `licenses/npm/${f}`, sha256: sha256(readFileSync(path.join(UNPACKED, 'licenses', 'npm', f))) })),
   installerLicenses: licDst.map((f) => ({ file: `licenses/installer/${f}`, sha256: sha256(readFileSync(path.join(LIC_DST, f))) })),
   fonts,
   fuses,

@@ -1,0 +1,5 @@
+# Reviewed license texts are copied as upstream wrote them (SHA-256 pinned in manifest.json): no line-ending
+# conversion, and upstream trailing spaces are not whitespace errors.
+licenses/** -text -whitespace
+*.json text eol=lf
+THIRD-PARTY-*.txt text eol=lf -whitespace
