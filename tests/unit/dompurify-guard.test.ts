@@ -11,16 +11,38 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const MIN_DOMPURIFY = [3, 5, 0] as const;
-const parse = (v: string): number[] => v.split('-')[0]!.split('.').map(Number);
+// Only a plain release "MAJOR.MINOR.PATCH" counts. A pre-release (3.5.0-rc.1) is not the released fix, and build
+// metadata or any other spelling is not something a registry version of DOMPurify looks like: all of them fail closed.
+const RELEASE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 function atLeast(v: string, min: readonly number[]): boolean {
-  const a = parse(v);
+  const match = RELEASE.exec(v);
+  if (!match) return false;
   for (let i = 0; i < min.length; i++) {
-    if ((a[i] ?? 0) !== min[i]) return (a[i] ?? 0) > min[i]!;
+    const part = Number(match[i + 1]);
+    if (part !== min[i]) return part > min[i]!;
   }
   return true;
 }
 
 const sandboxMain = readFileSync('src/renderer/mermaid-sandbox/main.ts', 'utf8');
+
+describe('version guard boundaries', () => {
+  it.each(['3.5.0', '3.5.1', '3.5.10', '3.6.0', '4.0.0', '10.0.0'])('accepts the release %j', (v) => {
+    expect(atLeast(v, MIN_DOMPURIFY)).toBe(true);
+  });
+  it.each(['3.4.17', '3.4.18', '3.4.99', '2.9.9', '0.0.0'])('rejects the older release %j', (v) => {
+    expect(atLeast(v, MIN_DOMPURIFY)).toBe(false);
+  });
+  it.each(['3.5.0-rc.1', '3.5.0-beta.1', '3.5.0-0', '3.5.1-rc.1', '4.0.0-alpha'])('rejects the pre-release %j', (v) => {
+    expect(atLeast(v, MIN_DOMPURIFY)).toBe(false);
+  });
+  it.each([
+    '', '3', '3.5', '3..1', '3.5.0.1', 'v3.5.1', '3.5.x', '3.5.1abc', '3.5.1+build.1', '^3.5.0', '>=3.5.0', 'latest',
+    ' 3.5.1', '3.5.1 ', '3.5.1\n', '03.5.1', '3.05.1', '-1.0.0', 'NaN.NaN.NaN', 'Infinity.0.0', '0x4.0.0', '1e1.0.0',
+  ])('rejects the malformed version %j', (v) => {
+    expect(atLeast(v, MIN_DOMPURIFY)).toBe(false);
+  });
+});
 
 describe('DOMPurify version (security fix)', () => {
   it('the installed dompurify is >= 3.5.0 (fixes both advisories)', () => {
