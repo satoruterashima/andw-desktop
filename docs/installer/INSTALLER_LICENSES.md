@@ -44,7 +44,7 @@
 - **0.1.1（公開済み）：** インストーラーは `WinShell`（作者 Anders、https://nsis.sourceforge.io/WinShell_plug-in ）の DLL を含みます。作者の表記は「License: Freeware」だけで、**第三者として再配布してよいという許諾は確認できていません**。公開済みの 0.1.1 のファイルは変更していません。
 - **0.1.2 から：** `WinShell` を組み込みません。ショートカットの AppUserModelID の設定、ピン留めの解除、ジャンプリストの削除は、ANDW のスクリプト [scripts/nsis/andwShell.nsh](../../scripts/nsis/andwShell.nsh)（MIT）が、NSIS の `System` プラグインと NSIS に付属するヘッダー（`Include/Win/COM.nsh`・`Propkey.nsh`）で、Windows の Shell の COM インターフェースを呼んで行います。`WinShell` のコードは使っていません。
 - **仕組み：** ビルドのときだけ、electron-builder 26.18.0 の NSIS テンプレートの複製（`WinShell` の呼び出し 10 か所を置換）と、`WinShell.dll` を除いたプラグインのフォルダを `dist/` に作ります（[scripts/nsis/no-winshell.mjs](../../scripts/nsis/no-winshell.mjs)）。テンプレートの内容や electron-builder の版が想定と違う場合は、ビルドを中止します。
-- **0.1.1 からの更新：** 上書き更新では、新しいインストーラーが、インストール済みの 0.1.1 のアンインストーラー（`WinShell` を含む、利用者の PC にあるファイル）を実行します。更新の指定があるため、そのアンインストーラーはショートカットの処理（`WinShell` の呼び出し）を行いません。
+- **0.1.1 からの更新：** 上書き更新では、新しいインストーラーが、インストール済みの 0.1.1 のアンインストーラー（`WinShell` を含む、利用者の PC にすでにあるファイル）を実行します。インストーラーを手で実行した更新では、古いアンインストーラーがショートカットの処理（`WinShell` の呼び出し）も行ってショートカットを削除し、そのあと新しいインストーラーが作り直して AppUserModelID を設定します（インストール先を変えられる設定のため。0.1.1 と同じ版の仕組みです）。タスクバーなどのピン留めは、外れる可能性があります。
 
 ## 4. UAC
 - electron-builder の標準のテンプレートが組み込む、作者 Anders のプラグインです（https://nsis.sourceforge.io/UAC_plug-in ）。公式ページの表記は「License: zlib」です。
