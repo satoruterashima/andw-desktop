@@ -886,6 +886,10 @@
 }
 .md-mermaid-tools button:hover { background: var(--andw-accent-soft); color: var(--andw-accent-strong); }
 .md-mermaid-tools svg { width: 15px; height: 15px; }
+/* The tools get their own strip inside the frame, so they never cover the diagram. Screen only: print has no tools. */
+@media screen {
+  [data-andw-document] .md-mermaid[data-status="ready"] > .md-mermaid-scroll { padding-top: 46px; }
+}
 
 
 /* ---------- Readability pass: small sidebar / document-info text ---------- */
@@ -897,6 +901,21 @@
 .nav-search input,
 .nav-sort button,
 .nav-organize { font-size: 12.5px; }
+
+/* Narrow sidebar: these labels stay on one line. First the padding gives way, then the decorative icons
+   (the text and the tooltips remain). The breakpoints are those of --andw-sidebar-w in app.css. */
+.nav-sort button,
+.nav-organize,
+.sidebar .segmented-item { white-space: nowrap; }
+@media (max-width: 1080px) {
+  .nav-sort button,
+  .nav-organize { padding: 0 6px; }
+}
+@media (max-width: 860px) {
+  .nav-sort button svg,
+  .nav-organize svg,
+  .sidebar .segmented-item svg { display: none; }
+}
 .outline-title { font-size: 11.5px; }
 .toc-item.depth-3 a { font-size: 12px; }
 .facts code { font-size: 12px; }
