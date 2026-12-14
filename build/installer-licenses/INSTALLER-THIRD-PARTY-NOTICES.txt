@@ -13,9 +13,13 @@ LICENSES.chromium.html in the installation folder.
 インストール先の THIRD_PARTY_LICENSES.md・LICENSE.electron.txt・
 LICENSES.chromium.html にあります。
 
-All third-party components below are used UNMODIFIED. Each DLL listed was
-checked to be byte-identical to the DLL in the upstream archive named below.
-以下の部品はすべて改変せずに使っています（上流の配布物の DLL とバイト単位で同一）。
+All third-party components below are used UNMODIFIED by ANDW. StdUtils.dll and
+nsis7z.dll were checked to be byte-identical to the DLLs in the upstream archives
+named in their sections. UAC.dll has not been compared with its author's
+download (section 4).
+以下の部品はすべて ANDW では改変せずに使っています。StdUtils.dll と nsis7z.dll は、
+各節の上流の配布物の DLL とバイト単位で同一であることを確認しました。UAC.dll は、
+作者の配布物とは照合していません（第4節）。
 
 ---------------------------------------------------------------------------
 1. NSIS (Nullsoft Scriptable Install System) 3.0.4.1
@@ -99,7 +103,8 @@ That it is the same file as in the author's download has not been verified.
 It is compiled in by the electron-builder templates; ANDW installs per user and
 does not ask for elevation.
 
- / このフォルダのファイル
+---------------------------------------------------------------------------
+Files in this folder / このフォルダのファイル
 ---------------------------------------------------------------------------
   INSTALLER-THIRD-PARTY-NOTICES.txt  this file
   NSIS-COPYING.txt                   NSIS license (zlib/libpng), unmodified
