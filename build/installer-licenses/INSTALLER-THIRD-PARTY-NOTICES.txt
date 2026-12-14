@@ -86,7 +86,20 @@ Source code (as published, unmodified):
   rebuilding it.
 
 ---------------------------------------------------------------------------
-Files in this folder / このフォルダのファイル
+4. UAC plug-in for NSIS (UAC.dll)
+---------------------------------------------------------------------------
+Author: Anders. Distribution: https://nsis.sourceforge.io/UAC_plug-in
+License as stated on that page: "zlib" (the zlib license). The DLL carries no
+version resource or copyright line, and no license text or copyright statement
+of the author was found on that page.
+Used DLL: the x86-unicode UAC.dll that electron-builder 26.18.0 downloads
+(nsis-resources 3.4.1), unmodified,
+SHA-256 2f7f8fc05dc4fd0d5cda501b47e4433357e887bbfed7292c028d99c73b52dc08.
+That it is the same file as in the author's download has not been verified.
+It is compiled in by the electron-builder templates; ANDW installs per user and
+does not ask for elevation.
+
+ / このフォルダのファイル
 ---------------------------------------------------------------------------
   INSTALLER-THIRD-PARTY-NOTICES.txt  this file
   NSIS-COPYING.txt                   NSIS license (zlib/libpng), unmodified

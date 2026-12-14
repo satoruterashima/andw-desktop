@@ -11,6 +11,7 @@
 | --- | --- | --- | --- |
 | NSIS 3.0.4.1（実行部分）、`System`・`nsDialogs`・`nsExec` | インストーラー・アンインストーラー | zlib/libpng（圧縮部分：zlib／bzip2／LZMA は CPL 1.0） | 通知を同梱 |
 | `StdUtils` 1.14 | インストーラー・アンインストーラー | GNU LGPL 2.1 以降（作者による補足あり） | 通知を同梱、ソースを提供（§2） |
+| `UAC` | インストーラー・アンインストーラー | zlib（公式ページの表記） | 通知を同梱（§4） |
 | `nsis7z` 19.00 | インストーラー | 7-Zip 19.00 の GNU LGPL の部分とパブリックドメインの部分 | 通知を同梱、ソースを提供（§2） |
 
 - 第三者の2つの DLL は、上流の配布物（`StdUtils.2018-10-27.zip`・`Nsis7z_19.00.7z`）の DLL と**バイト単位で同じ**で、改変していません。
@@ -44,3 +45,8 @@
 - **0.1.2 から：** `WinShell` を組み込みません。ショートカットの AppUserModelID の設定、ピン留めの解除、ジャンプリストの削除は、ANDW のスクリプト [scripts/nsis/andwShell.nsh](../../scripts/nsis/andwShell.nsh)（MIT）が、NSIS の `System` プラグインと NSIS に付属するヘッダー（`Include/Win/COM.nsh`・`Propkey.nsh`）で、Windows の Shell の COM インターフェースを呼んで行います。`WinShell` のコードは使っていません。
 - **仕組み：** ビルドのときだけ、electron-builder 26.18.0 の NSIS テンプレートの複製（`WinShell` の呼び出し 10 か所を置換）と、`WinShell.dll` を除いたプラグインのフォルダを `dist/` に作ります（[scripts/nsis/no-winshell.mjs](../../scripts/nsis/no-winshell.mjs)）。テンプレートの内容や electron-builder の版が想定と違う場合は、ビルドを中止します。
 - **0.1.1 からの更新：** 上書き更新では、新しいインストーラーが、インストール済みの 0.1.1 のアンインストーラー（`WinShell` を含む、利用者の PC にあるファイル）を実行します。更新の指定があるため、そのアンインストーラーはショートカットの処理（`WinShell` の呼び出し）を行いません。
+
+## 4. UAC
+- electron-builder の標準のテンプレートが組み込む、作者 Anders のプラグインです（https://nsis.sourceforge.io/UAC_plug-in ）。公式ページの表記は「License: zlib」です。
+- DLL には版と著作権の情報がなく、公式ページにも著作権の表示は見つかりませんでした。作者の配布物と同じファイルかは確認していません。
+- **0.1.1（公開済み）の通知には、この部品の記載がありません**（0.1.2 の調査で、インストーラーを展開して見つけました）。0.1.2 から通知に記載します。
