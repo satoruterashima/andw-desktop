@@ -253,6 +253,21 @@ function checkLicenseRefs(root, config, bundle, problems) {
       }
     }
   }
+  // A notice taken out of a fetched file is a part of that file, and the file is kept as fetched.
+  for (const text of config.manifest.packages.flatMap((p) => p.texts ?? [])) {
+    if (!text.excerptOf) continue;
+    const from = text.excerptOf;
+    try {
+      if (!slash(from.path).startsWith('third-party/licenses/')) throw new Error(`unsafe path: ${from.path}`);
+      const original = readInside(root, from.path);
+      const blob = createHash('sha1').update(`blob ${original.length}\0`).update(original).digest('hex');
+      if (sha256(original) !== from.sha256 || blob !== from.blob) problems.push(`${from.path} is not the file recorded as fetched from ${from.url}`);
+      const excerpt = readInside(root, text.path);
+      if (!excerpt.length || !original.includes(excerpt)) problems.push(`${text.path} is not part of ${from.path}`);
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
   // A text fetched from elsewhere keeps the exact bytes it was fetched with.
   for (const text of config.manifest.packages.flatMap((p) => p.texts ?? [])) {
     if (!text.source) continue;

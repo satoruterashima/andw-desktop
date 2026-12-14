@@ -1,20 +1,19 @@
 # Windows インストーラーの第三者ライセンス
 
-- **対象：** `ANDW-Setup-0.1.1-x64.exe`（公開済み。electron-builder 26.18.0 で作成）。開発中の 0.1.2（未公開）も、同じ版の electron-builder で作ります
+- **対象：** `ANDW-Setup-0.1.1-x64.exe`（公開済み。electron-builder 26.18.0 で作成）。開発中の 0.1.2（未公開）も同じ版の electron-builder で作りますが、**WinShell を含めません**（§3）
 - **位置づけ：** インストーラーに含まれる部品と、そのライセンスの情報です。**法的助言ではありません。**
 - **ANDW 本体・Electron・フォント・npm の依存：** [THIRD_PARTY_LICENSES.md](../../THIRD_PARTY_LICENSES.md) を参照してください。この文書は、インストーラーそのもの（NSIS とそのプラグイン）だけを扱います。
 
 ## 1. インストーラーに組み込まれる部品
-makensis の出力（`-V4`）で確かめた、インストーラー・アンインストーラーに組み込まれるプラグインです。
+0.1.2 のインストーラー・アンインストーラーに組み込まれる部品です。
 
 | 部品 | 組み込み先 | ライセンス | 状態 |
 | --- | --- | --- | --- |
 | NSIS 3.0.4.1（実行部分）、`System`・`nsDialogs`・`nsExec` | インストーラー・アンインストーラー | zlib/libpng（圧縮部分：zlib／bzip2／LZMA は CPL 1.0） | 通知を同梱 |
 | `StdUtils` 1.14 | インストーラー・アンインストーラー | GNU LGPL 2.1 以降（作者による補足あり） | 通知を同梱、ソースを提供（§2） |
 | `nsis7z` 19.00 | インストーラー | 7-Zip 19.00 の GNU LGPL の部分とパブリックドメインの部分 | 通知を同梱、ソースを提供（§2） |
-| `WinShell` 20121005 | インストーラー・アンインストーラー | 作者の表記は「Freeware」 | 出所を記載（§3） |
 
-- 第三者の3つの DLL は、上流の配布物（`StdUtils.2018-10-27.zip`・`Nsis7z_19.00.7z`・`WinShell.zip`）の DLL と**バイト単位で同じ**で、改変していません。
+- 第三者の2つの DLL は、上流の配布物（`StdUtils.2018-10-27.zip`・`Nsis7z_19.00.7z`）の DLL と**バイト単位で同じ**で、改変していません。
 
 ## 2. StdUtils と nsis7z（LGPL）
 - **通知とライセンス本文：** インストール先の `licenses\installer\` に、次の7ファイルを置いています（第三者の6ファイルは、上流の原本とバイト単位で同じ）。
@@ -37,11 +36,11 @@ makensis の出力（`-V4`）で確かめた、インストーラー・アンイ
   | `Nsis7z_19.00.7z` | `6f2f3730049926f40442ee0c8b7d3e3dee7ace544d82467ff8059ea3f4201c58` | nsis7z.dll（プラグイン自身のソース） | https://nsis.sourceforge.io/mediawiki/images/6/69/Nsis7z_19.00.7z |
   | `7z1900-src.7z` | `9ba70a5e8485cf9061b30a2a84fe741de5aeb8dd271aab8889da0e9b3bf1868e` | nsis7z.dll（7-Zip 19.00 の部分） | https://www.7-zip.org/a/7z1900-src.7z |
 
-- **DLL の由来：** 3つの DLL は上流の配布物のバイナリをそのまま使っています。ANDW では、ソースから再ビルドしていません。
+- **DLL の由来：** 2つの DLL は上流の配布物のバイナリをそのまま使っています。ANDW では、ソースから再ビルドしていません。
 - **nsis7z のソースの突き合わせ：** プロジェクトファイルに載る361項目のうち、18項目がプラグインの配布物、342項目が 7-Zip 19.00 の公式ソースにあります（残る1項目は、名前だけが残るコンパイルされないヘッダー）。RAR（unRAR の制限付き）と LZFSE（BSD）のコードは、コンパイルの対象にありません。
 
-## 3. WinShell
-- 作者は Anders で、NSIS 公式の Wiki（https://nsis.sourceforge.io/WinShell_plug-in ）で配布されています。
-- 作者の表記は「License: Freeware」です。上流の zip（https://nsis.sourceforge.io/mediawiki/images/5/54/WinShell.zip ）には DLL だけがあり、ライセンスの文書とソースはありません。
-- electron-builder の標準のテンプレートがこのプラグインを使います。DLL は改変していません。
-- **権利者の方へ：** 再配布の条件について連絡がある場合は、[GitHub の Issues](https://github.com/satoruterashima/andw-desktop/issues) でお知らせください。
+## 3. WinShell（0.1.2 から含めない）
+- **0.1.1（公開済み）：** インストーラーは `WinShell`（作者 Anders、https://nsis.sourceforge.io/WinShell_plug-in ）の DLL を含みます。作者の表記は「License: Freeware」だけで、**第三者として再配布してよいという許諾は確認できていません**。公開済みの 0.1.1 のファイルは変更していません。
+- **0.1.2 から：** `WinShell` を組み込みません。ショートカットの AppUserModelID の設定、ピン留めの解除、ジャンプリストの削除は、ANDW のスクリプト [scripts/nsis/andwShell.nsh](../../scripts/nsis/andwShell.nsh)（MIT）が、NSIS の `System` プラグインと NSIS に付属するヘッダー（`Include/Win/COM.nsh`・`Propkey.nsh`）で、Windows の Shell の COM インターフェースを呼んで行います。`WinShell` のコードは使っていません。
+- **仕組み：** ビルドのときだけ、electron-builder 26.18.0 の NSIS テンプレートの複製（`WinShell` の呼び出し 10 か所を置換）と、`WinShell.dll` を除いたプラグインのフォルダを `dist/` に作ります（[scripts/nsis/no-winshell.mjs](../../scripts/nsis/no-winshell.mjs)）。テンプレートの内容や electron-builder の版が想定と違う場合は、ビルドを中止します。
+- **0.1.1 からの更新：** 上書き更新では、新しいインストーラーが、インストール済みの 0.1.1 のアンインストーラー（`WinShell` を含む、利用者の PC にあるファイル）を実行します。更新の指定があるため、そのアンインストーラーはショートカットの処理（`WinShell` の呼び出し）を行いません。

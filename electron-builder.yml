@@ -31,8 +31,9 @@ extraFiles:
     to: LICENSE.ANDW.txt
   - from: THIRD_PARTY_LICENSES.md
     to: THIRD_PARTY_LICENSES.md
-  # Notices and license texts for the parts compiled into the installer itself (NSIS, StdUtils, nsis7z / 7-Zip,
-  # WinShell); see docs/installer/INSTALLER_LICENSES.md. The third-party texts are byte-identical to upstream.
+  # Notices and license texts for the parts compiled into the installer itself (NSIS, StdUtils, nsis7z / 7-Zip);
+  # see docs/installer/INSTALLER_LICENSES.md. The third-party texts are byte-identical to upstream.
+  # WinShell is deliberately not built in: scripts/nsis/no-winshell.mjs.
   - from: build/installer-licenses
     to: licenses/installer
   # License texts and notices of the code compiled into the app, generated and verified by

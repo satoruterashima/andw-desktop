@@ -224,3 +224,10 @@
 - P3のチーム同時編集の同期エンジンと競合解決設計。
 
 未決事項は決定として扱わず、検証の結果とともにADRを更新します。
+
+<a id="adr-053"></a>
+## ADR-053 インストーラーから WinShell を除く（v0.1.2、ADR-050 の一部を置き換え）
+- 背景: NSIS のプラグイン WinShell は、作者の表記が「Freeware」だけで、第三者としての再配布の許諾を確認できなかった（公開済みの 0.1.1 には含まれる）。electron-builder の標準テンプレートが呼び出すため、設定では外せない。
+- 決定: ①同じ処理（ショートカットの `System.AppUserModel.ID` の設定、ピン留めの解除、ジャンプリストの削除）を、NSIS の `System` プラグインと付属ヘッダーで書いた `scripts/nsis/andwShell.nsh` に置き換える。②`beforePack` で、electron-builder 26.18.0 の NSIS テンプレートの複製（呼び出し 10 か所を置換）と、`WinShell.dll` を除いたプラグインのフォルダを `dist/` に作り、そのビルドだけそちらを使う。③テンプレートは SHA-256 と置換の件数を照合し、版や内容が違えばビルドを中止する。置換が効かない場合も、DLL が無いため makensis が失敗する。④`appId`・インストーラーの GUID・データの保存先・名称は変えない。
+- 却下: `node_modules` の直接編集やパッチ用の依存の追加／`nsis.script` による独自スクリプトへの置き換え（標準の保護と検査を失う）／呼び出しの無効化だけ（AppUserModelID が設定されない）／WinShell の改変・複製／ZIP 配布への変更。
+- 影響: electron-builder を更新するときは、テンプレートの差分を確認して `scripts/nsis/no-winshell.mjs` の版とハッシュを更新し、インストール・更新・削除を試験し直す。内部の値（`nsisTemplatesDir`）の上書きに依存する。

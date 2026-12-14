@@ -12,6 +12,7 @@
 - **署名：** しません。
 - **Electron の fuses：** `runAsNode`・`nodeOptions`・`nodeCliInspect` を無効、`onlyLoadAppFromAsar` を有効にしています。
 - **ライセンスの通知：** `build/installer-licenses/` の7ファイルを、インストール先の `licenses\installer\` に置きます（[INSTALLER_LICENSES.md](INSTALLER_LICENSES.md)）。
+- **WinShell は含めません：** `beforePack` が、NSIS テンプレートの複製と `WinShell.dll` を除いたプラグインのフォルダを `dist/` に作ります（[scripts/nsis/no-winshell.mjs](../../scripts/nsis/no-winshell.mjs)）。electron-builder を更新するとビルドが中止されるので、テンプレートの差分を確認してから版とハッシュを更新し、インストール・更新・削除を試験し直します。
 - **組み込むコードのライセンス：** `licenses\npm\` に、ビルドから生成・検査した通知を置きます。検査に失敗すると、パッケージは作られません（[THIRD_PARTY_MATERIALS.md](THIRD_PARTY_MATERIALS.md)）。
 
 ## 2. 手順

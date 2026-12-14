@@ -123,7 +123,7 @@ ANDW itself is released under the **MIT License** ([LICENSE](LICENSE), `Copyrigh
 
 Bundled fonts (SIL Open Font License 1.1), npm dependencies, and Electron / Chromium are **under their own licenses**. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the list.
 
-The Windows installer contains NSIS and third-party plug-ins (StdUtils and nsis7z [7-Zip] under the GNU LGPL; WinShell, labelled only "Freeware"). Their notices and license texts are installed in `licenses\installer\` in the install folder, and the sources of the LGPL parts are attached to the Release page. See [docs/installer/INSTALLER_LICENSES.md](docs/installer/INSTALLER_LICENSES.md) for details.
+The Windows installer contains NSIS and third-party plug-ins (StdUtils and nsis7z [7-Zip], under the GNU LGPL). Their notices and license texts are installed in `licenses\installer\` in the install folder, and the sources of the LGPL parts are attached to the Release page. The 0.1.1 installer also contains WinShell, labelled only "Freeware"; it is not included from 0.1.2. See [docs/installer/INSTALLER_LICENSES.md](docs/installer/INSTALLER_LICENSES.md) for details.
 
 ## Contact and contributions
 

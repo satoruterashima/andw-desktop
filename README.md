@@ -123,7 +123,7 @@ ANDW 本体は **MIT License** です（[LICENSE](LICENSE)、`Copyright (c) 2026
 
 同梱しているフォント（SIL Open Font License 1.1）、npm の依存パッケージ、Electron／Chromium は、**それぞれのライセンスが適用されます**。一覧は [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) を参照してください。
 
-Windows インストーラーは、NSIS と第三者のプラグイン（StdUtils・nsis7z〔7-Zip〕は GNU LGPL、WinShell は「Freeware」の表記のみ）を含みます。通知とライセンス本文はインストール先の `licenses\installer\` に、LGPL の部分のソースは Release のページに置いています。詳しくは [docs/installer/INSTALLER_LICENSES.md](docs/installer/INSTALLER_LICENSES.md) を参照してください。
+Windows インストーラーは、NSIS と第三者のプラグイン（StdUtils・nsis7z〔7-Zip〕、GNU LGPL）を含みます。通知とライセンス本文はインストール先の `licenses\installer\` に、LGPL の部分のソースは Release のページに置いています。0.1.1 のインストーラーには、「Freeware」の表記のみの WinShell も含まれます（0.1.2 からは含めません）。詳しくは [docs/installer/INSTALLER_LICENSES.md](docs/installer/INSTALLER_LICENSES.md) を参照してください。
 
 ## 問い合わせ・貢献
 
