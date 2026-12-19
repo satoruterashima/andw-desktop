@@ -43,7 +43,7 @@
    npm run dist:win
    ```
 
-   - **成功したとき：** `release\ANDW-Setup-0.1.1-x64.exe` と `release\win-unpacked\`（インストールされる中身）ができます。
+   - **成功したとき：** `release\ANDW-Setup-<version>-x64.exe` と `release\win-unpacked\`（インストールされる中身）ができます。
    - **失敗したとき：** ログの `•` の行（electron-builder）と、`error` の行を確かめます。`third-party license check failed` の場合は、続く行が原因です（[THIRD_PARTY_MATERIALS.md](THIRD_PARTY_MATERIALS.md) §5）。
    - インストーラーを作らずに中身だけ確かめる場合は `npm run dist:win:dir` です（ソースのアーカイブは要りません）。
 
@@ -54,7 +54,7 @@
    ```
 
    - **検査すること：**
-     - インストーラーのサイズと SHA-256。`release\ANDW-Setup-0.1.1-x64.exe.sha256` も作ります。
+     - インストーラーのサイズと SHA-256。`release\ANDW-Setup-<version>-x64.exe.sha256` も作ります。
      - `app.asar` に、決めたファイルだけが入っていること。ローカルのビルドとバイト単位で同じであること。
      - ライセンスのファイル、フォント、Mermaid のサンドボックスがあること。`licenses\installer\` の7ファイルが `build/installer-licenses/` とバイト単位で同じであること。
      - 同梱された `package.json` の version と main。
@@ -76,7 +76,7 @@
 6. Windows Defender で検査します（任意）。
 
    ```powershell
-   & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File "$PWD\release\ANDW-Setup-0.1.1-x64.exe" -DisableRemediation
+   & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File "$PWD\release\ANDW-Setup-<version>-x64.exe" -DisableRemediation
    ```
 
    「found no threats」と表示されれば、脅威はありません。`-DisableRemediation` を付けているので、見つかっても自動で削除・隔離はしません。

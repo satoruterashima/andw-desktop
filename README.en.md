@@ -7,6 +7,8 @@
 ANDW is a desktop app specialised in opening a project's documents (Markdown) and presenting them in a readable way. It is not a general-purpose editor, an IDE, or a task-management tool. Ordinary viewing, display and export only read your original Markdown files and do not change them. Files are written only when you explicitly confirm an action on a confirmation screen: creating a new `ANDW.md`, appending documents to an existing `ANDW.md`, or **restoring a document** from an earlier version. A restore replaces the selected Markdown file itself.
 
 > **Status: v0.1.1 (released).** Windows 11 x64 only. **The Windows 11 x64 installer (`ANDW-Setup-0.1.1-x64.exe`, not code-signed) is available from [v0.1.1 on GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1).** You can also build and run ANDW from source (see [Run from source](#run-from-source)).
+>
+> The version of this source tree is **0.1.2 (in development, not released)**. No 0.1.2 installer is distributed.
 
 ## Features
 

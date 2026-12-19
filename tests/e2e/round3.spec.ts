@@ -149,6 +149,23 @@ test('Dock: "検索" never wraps; icon-only on narrow windows; long breadcrumb i
   }
 });
 
+// Escape closes a <dialog> at once but its `close` event only arrives with the next frame; a search request made in between
+// used to be lost (the React state still said "open").
+test('Search opens even when it is requested in the same frame in which the palette was closed', async () => {
+  await openDir(QUICK);
+  const palette = page.getByRole('dialog', { name: '文書を検索' });
+  await page.keyboard.press('Control+k');
+  await expect(palette).toBeVisible();
+  await page.evaluate(() => {
+    document.querySelector<HTMLDialogElement>('dialog.palette')!.close();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+  });
+  await page.waitForTimeout(500);
+  await expect(palette).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(palette).toBeHidden();
+});
+
 /* ------------------------------------------------------------------ 2. update time ------------------------------------------------------------------ */
 test('Header shows the last update (local time) right after the reading time, and a reload picks up a newer file', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'andw-mtime-'));
