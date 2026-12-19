@@ -62,4 +62,4 @@ Get-FileHash .\ANDW-Setup-0.1.1-x64.exe -Algorithm SHA256
 ## 6. ライセンス
 - **ANDW 本体：** MIT License です。インストール先の `LICENSE.ANDW.txt` を参照してください。
 - **第三者のソフトウェア：** Electron・Chromium（`LICENSE.electron.txt`、`LICENSES.chromium.html`）、同梱のフォント（`THIRD_PARTY_LICENSES.md` §4）、npm の依存（`THIRD_PARTY_LICENSES.md`）は、それぞれのライセンスに従います。
-- **インストーラーの部品：** NSIS と、そのプラグイン（StdUtils・nsis7z・WinShell）の通知とライセンス本文は、インストール先の `licenses\installer\` にあります。詳しくは [INSTALLER_LICENSES.md](INSTALLER_LICENSES.md) を参照してください。
+- **インストーラーの部品：** NSIS と、そのプラグイン（StdUtils・nsis7z・UAC。0.1.1 は WinShell も含みます）の通知とライセンス本文は、インストール先の `licenses\installer\` にあります。詳しくは [INSTALLER_LICENSES.md](INSTALLER_LICENSES.md) を参照してください。

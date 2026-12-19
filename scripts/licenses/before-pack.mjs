@@ -3,6 +3,7 @@
 // next to it (npm run dist:win:sources).
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { applyNoWinShell } from '../nsis/no-winshell.mjs';
 import { OUTPUT_DIR, verify } from './lib.mjs';
 
 export default async function beforePack(context) {
@@ -14,5 +15,6 @@ export default async function beforePack(context) {
   if (problems.length) throw new Error(`third-party license check failed (${problems.length}):\n  ${problems.join('\n  ')}`);
   mkdirSync(out, { recursive: true });
   for (const [name, content] of outputs) writeFileSync(path.join(out, name), content);
+  if (requireArchives) await applyNoWinShell(root, context.packager.config);
   console.log(`third-party license check passed before packaging (source archives required: ${requireArchives ? 'yes' : 'no'})`);
 }

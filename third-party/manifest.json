@@ -229,7 +229,7 @@
   },
   {
    "path": "build/installer-licenses/INSTALLER-THIRD-PARTY-NOTICES.txt",
-   "sha256": "a2dcd63686037a31c14b1e5774a2c3408c70329224bcb6701e2ceb422e82674d"
+   "sha256": "8cb288232e44d4f2ae2664e93ec96af745d16008d9e1ea49c22246656ad2c183"
   },
   {
    "path": "build/installer-licenses/LGPL-2.1.txt",
@@ -603,12 +603,27 @@
      "from": "vendored",
      "path": "third-party/licenses/cytoscape_3.34.4/4-notice-carried-inside-the-bundled-file-cytoscape-dist-cytosc.txt",
      "sha256": "d5c4047f614ffbcbb60b77d9d5f29cb0c81632029fb0992a36279d23fae27c5d"
+    },
+    {
+     "label": "jQuery MIT license as published on 2012-06-12, when cytoscape.js took the event code from jQuery (commit 2db4d32d00)",
+     "from": "vendored",
+     "path": "third-party/licenses/jquery-2012/MIT-LICENSE.txt",
+     "sha256": "6342e81db4a867a99c9395974499859f6a56eec074ab9260efb1b850b26edcfd",
+     "source": {
+      "url": "https://github.com/jquery/jquery/blob/9c9bc5aa3bfa8dafc208862f26afbdc3f518b187/MIT-LICENSE.txt",
+      "repository": "jquery/jquery",
+      "commit": "9c9bc5aa3bfa8dafc208862f26afbdc3f518b187",
+      "blob": "7bf75e8a3cdae58ab28c26fedd103d07c674a0cf",
+      "sha256": "bb16c32539942c6af11af1d1b7cf45df2881eb18a7190331f3806b9396883c1f",
+      "fetchedAt": "2026-12-14"
+     }
     }
    ],
    "copyright": [
     "Embedded notice: Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)",
     "Copyright (c) 2016-2026, The Cytoscape Consortium.",
-    "const license = `Copyright (c) 2016-${year}, The Cytoscape Consortium."
+    "const license = `Copyright (c) 2016-${year}, The Cytoscape Consortium.",
+    "Copyright (c) 2012 John Resig, http://jquery.com/"
    ]
   },
   {
@@ -1357,10 +1372,41 @@
      "from": "vendored",
      "path": "third-party/licenses/apache-2.0/LICENSE-2.0-as-carried-in-layout-base-2.0.1.txt",
      "sha256": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84"
+    },
+    {
+     "label": "Copyright notice of React 0.11.2 src/utils/escapeTextForBrowser.js, the code the notice above says was adapted",
+     "from": "vendored",
+     "path": "third-party/licenses/react-0.11.2/escapeTextForBrowser.js.header.txt",
+     "sha256": "7e8b97d6ddbed1c774130841b3bd042633d4c137262874585c2a445336dccf02",
+     "excerptOf": {
+      "url": "https://github.com/facebook/react/blob/3845e214a481381694de66ef6ce16ff7f5f139d5/src/utils/escapeTextForBrowser.js",
+      "repository": "facebook/react",
+      "commit": "3845e214a481381694de66ef6ce16ff7f5f139d5",
+      "blob": "0eceb093a7793a8d044600e38cbced1635e62293",
+      "sha256": "e688204a98227682553270149ec5574dc2f55755d70f1eb3d305e247c1d68d2f",
+      "fetchedAt": "2026-12-14",
+      "path": "third-party/licenses/react-0.11.2/upstream/escapeTextForBrowser.js"
+     }
+    },
+    {
+     "label": "Copyright notice of React 0.11.2 src/vendor/core/hyphenate.js, the code the notice above says was adapted",
+     "from": "vendored",
+     "path": "third-party/licenses/react-0.11.2/hyphenate.js.header.txt",
+     "sha256": "124c0ad1e48f154f0a7b60b5f76c9511494276476e32461d6970889388c005a7",
+     "excerptOf": {
+      "url": "https://github.com/facebook/react/blob/3845e214a481381694de66ef6ce16ff7f5f139d5/src/vendor/core/hyphenate.js",
+      "repository": "facebook/react",
+      "commit": "3845e214a481381694de66ef6ce16ff7f5f139d5",
+      "blob": "935fb215d5c5aee28779e5ac06abb5d91993bc22",
+      "sha256": "0d715b8369793db1a46d30e8b62a4bd5d096ceff6a7ff403eeb6ae479d40251f",
+      "fetchedAt": "2026-12-14",
+      "path": "third-party/licenses/react-0.11.2/upstream/hyphenate.js"
+     }
     }
    ],
    "copyright": [
-    "Copyright (c) 2013-2020 Khan Academy and other contributors"
+    "Copyright (c) 2013-2020 Khan Academy and other contributors",
+    "Copyright 2013-2014 Facebook, Inc."
    ]
   },
   {

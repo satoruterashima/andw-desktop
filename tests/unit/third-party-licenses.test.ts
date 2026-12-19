@@ -295,6 +295,28 @@ describe('third-party license gate (made-up project)', () => {
       expect(problems()).toContain(`${file} is not the file recorded as fetched from`);
     });
 
+    it('checks a notice taken out of a fetched file against that file', () => {
+      const original = '/* Copyright (c) 2013 Origin Authors */\ncode();\n';
+      const head = '/* Copyright (c) 2013 Origin Authors */\n';
+      put('third-party/licenses/origin/upstream.js', original);
+      put('third-party/licenses/origin/header.txt', head);
+      const record = { path: 'third-party/licenses/origin/upstream.js', url: 'https://example.invalid/o', sha256: sha256(original), blob: blob(original) };
+      edit('third-party/manifest.json', (m) => { alpha(m).texts.push({ label: 'header', from: 'vendored', path: 'third-party/licenses/origin/header.txt', sha256: hash('third-party/licenses/origin/header.txt'), excerptOf: record }); });
+      put(`third-party/${NOTICES}`, renderOutputs(root, loadConfig(root), []).get(NOTICES)!.toString('utf8'));
+      expect(verify(root).problems).toEqual([]);
+
+      put('third-party/licenses/origin/upstream.js', `${original}changed\n`);
+      expect(problems()).toContain('third-party/licenses/origin/upstream.js is not the file recorded as fetched from');
+
+      put('third-party/licenses/origin/upstream.js', original);
+      put('third-party/licenses/origin/header.txt', '/* Copyright (c) 2013 Someone Else */\n');
+      edit('third-party/manifest.json', (m) => { alpha(m).texts.at(-1).sha256 = hash('third-party/licenses/origin/header.txt'); });
+      expect(problems()).toContain('third-party/licenses/origin/header.txt is not part of third-party/licenses/origin/upstream.js');
+
+      unlinkSync(at('third-party/licenses/origin/upstream.js'));
+      expect(problems()).toContain('missing file: third-party/licenses/origin/upstream.js');
+    });
+
     it('fails when the version changes and the reviewed reference no longer matches', () => {
       json('node_modules/alpha/package.json', { name: 'alpha', version: '1.0.1' });
       edit('third-party/manifest.json', (m) => { alpha(m).version = '1.0.1'; });

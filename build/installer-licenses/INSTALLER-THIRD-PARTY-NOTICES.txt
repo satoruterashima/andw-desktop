@@ -13,15 +13,21 @@ LICENSES.chromium.html in the installation folder.
 インストール先の THIRD_PARTY_LICENSES.md・LICENSE.electron.txt・
 LICENSES.chromium.html にあります。
 
-All third-party components below are used UNMODIFIED. Each DLL listed was
-checked to be byte-identical to the DLL in the upstream archive named below.
-以下の部品はすべて改変せずに使っています（上流の配布物の DLL とバイト単位で同一）。
+All third-party components below are used UNMODIFIED by ANDW. StdUtils.dll and
+nsis7z.dll were checked to be byte-identical to the DLLs in the upstream archives
+named in their sections. UAC.dll has not been compared with its author's
+download (section 4).
+以下の部品はすべて ANDW では改変せずに使っています。StdUtils.dll と nsis7z.dll は、
+各節の上流の配布物の DLL とバイト単位で同一であることを確認しました。UAC.dll は、
+作者の配布物とは照合していません（第4節）。
 
 ---------------------------------------------------------------------------
 1. NSIS (Nullsoft Scriptable Install System) 3.0.4.1
 ---------------------------------------------------------------------------
 Installer runtime, zlib compression, and the plug-ins System.dll,
-nsDialogs.dll and nsExec.dll.
+nsDialogs.dll and nsExec.dll. The Start menu shortcut's AppUserModelID, pinned
+items and the Jump List are handled by ANDW's own script (MIT) through System.dll
+and the headers shipped with NSIS (Include/Win/COM.nsh, Propkey.nsh).
 Copyright (C) 1999-2018 Contributors.
 License: zlib/libpng license — see NSIS-COPYING.txt in this folder.
 https://nsis.sourceforge.io/
@@ -84,21 +90,18 @@ Source code (as published, unmodified):
   rebuilding it.
 
 ---------------------------------------------------------------------------
-4. WinShell plug-in for NSIS, version 20121005 (WinShell.dll)
+4. UAC plug-in for NSIS (UAC.dll)
 ---------------------------------------------------------------------------
-Author: Anders. Distribution: https://nsis.sourceforge.io/WinShell_plug-in
-(WinShell.zip, https://nsis.sourceforge.io/mediawiki/images/5/54/WinShell.zip).
-License as stated by the author on that page: "Freeware".
-The download contains only the DLLs, with no license text, readme or source.
-No further redistribution terms from the author have been found; the
-redistribution permission is therefore NOT confirmed. It is included because
-the standard electron-builder NSIS templates use it, by a decision of the ANDW
-rights holder (risk accepted, not resolved).
-Used DLL: Plugins/x86-unicode/WinShell.dll of the upstream archive (unmodified).
-
-WinShell の作者は Anders 氏、配布元は上記の NSIS Wiki、作者の表記は「Freeware」です。
-同梱物はDLLのみで、ライセンス文・ソースはありません。作者による再配布の許諾は
-確認できていません（ANDW の権利者の判断で、未解決のリスクとして受け入れています）。
+Author: Anders. Distribution: https://nsis.sourceforge.io/UAC_plug-in
+License as stated on that page: "zlib" (the zlib license). The DLL carries no
+version resource or copyright line, and no license text or copyright statement
+of the author was found on that page.
+Used DLL: the x86-unicode UAC.dll that electron-builder 26.18.0 downloads
+(nsis-resources 3.4.1), unmodified,
+SHA-256 2f7f8fc05dc4fd0d5cda501b47e4433357e887bbfed7292c028d99c73b52dc08.
+That it is the same file as in the author's download has not been verified.
+It is compiled in by the electron-builder templates; ANDW installs per user and
+does not ask for elevation.
 
 ---------------------------------------------------------------------------
 Files in this folder / このフォルダのファイル

@@ -20,8 +20,8 @@
   {
    "line": "Event object based on jQuery events, MIT license",
    "license": "MIT",
-   "text": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
-   "open": "the bundled file does not carry the jQuery copyright notice; the MIT permission text is the one of cytoscape"
+   "text": "6342e81db4a867a99c9395974499859f6a56eec074ab9260efb1b850b26edcfd",
+   "note": "jQuery's copyright line and MIT text are shipped as published when cytoscape.js took the code (2012-06-12). Which jQuery revision was copied, and later changes, are not recorded upstream."
   },
   {
    "line": "Licensed under The MIT License (http://opensource.org/licenses/MIT)",
@@ -75,7 +75,7 @@
    "line": "hyphenate and escape adapted from Facebook's React under Apache 2 license",
    "license": "Apache-2.0",
    "text": "30ef8c06790fa88581ca6e2608c9fe301130f6b60577643d9ed7a46b85268d84",
-   "open": "the bundled file does not carry the copyright notice of the React code it was adapted from"
+   "note": "The copyright headers of the two React 0.11.2 files are shipped. KaTeX does not record which React version it adapted."
   }
  ],
  "layout-base@2.0.1": [
