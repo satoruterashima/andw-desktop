@@ -15,11 +15,11 @@ LICENSES.chromium.html にあります。
 
 All third-party components below are used UNMODIFIED by ANDW. StdUtils.dll and
 nsis7z.dll were checked to be byte-identical to the DLLs in the upstream archives
-named in their sections. UAC.dll has not been compared with its author's
-download (section 4).
+named in their sections. UAC.dll was compared with the one in its author's
+download and is identical (section 4).
 以下の部品はすべて ANDW では改変せずに使っています。StdUtils.dll と nsis7z.dll は、
-各節の上流の配布物の DLL とバイト単位で同一であることを確認しました。UAC.dll は、
-作者の配布物とは照合していません（第4節）。
+各節の上流の配布物の DLL とバイト単位で同一であることを確認しました。UAC.dll も、
+作者の配布物の DLL と同一であることを確認しました（第4節）。
 
 ---------------------------------------------------------------------------
 1. NSIS (Nullsoft Scriptable Install System) 3.0.4.1
@@ -93,13 +93,12 @@ Source code (as published, unmodified):
 4. UAC plug-in for NSIS (UAC.dll)
 ---------------------------------------------------------------------------
 Author: Anders. Distribution: https://nsis.sourceforge.io/UAC_plug-in
-License as stated on that page: "zlib" (the zlib license). The DLL carries no
-version resource or copyright line, and no license text or copyright statement
-of the author was found on that page.
+License: zlib/libpng, as stated on that page and in License.txt of the author's UAC.zip.
+Copyright (C) Anders Kjersem. The DLL itself carries no version resource.
 Used DLL: the x86-unicode UAC.dll that electron-builder 26.18.0 downloads
 (nsis-resources 3.4.1), unmodified,
 SHA-256 2f7f8fc05dc4fd0d5cda501b47e4433357e887bbfed7292c028d99c73b52dc08.
-That it is the same file as in the author's download has not been verified.
+It is identical to the x86-unicode UAC.dll in the author's UAC.zip (version 0.2.4c).
 It is compiled in by the electron-builder templates; ANDW installs per user and
 does not ask for elevation.
 

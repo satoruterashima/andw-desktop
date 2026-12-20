@@ -90,7 +90,7 @@ if (packedPkg.main !== 'dist/main/main.cjs') problems.push(`packaged main is ${p
 
 // 3. Licenses and bundled assets
 const unpackedRoot = readdirSync(UNPACKED);
-for (const f of ['LICENSE.ANDW.txt', 'THIRD_PARTY_LICENSES.md', 'LICENSE.electron.txt', 'LICENSES.chromium.html']) {
+for (const f of ['LICENSE.ANDW.txt', 'THIRD_PARTY_LICENSES.md', 'FFMPEG-NOTICE.txt', 'LICENSE.electron.txt', 'LICENSES.chromium.html']) {
   if (!unpackedRoot.includes(f)) problems.push(`missing next to ANDW.exe: ${f}`);
 }
 if (existsSync(path.join(UNPACKED, 'LICENSE.ANDW.txt')) && !readFileSync(path.join(UNPACKED, 'LICENSE.ANDW.txt'), 'utf8').includes('Copyright (c) 2026 SATO Works')) {

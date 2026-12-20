@@ -1,0 +1,30 @@
+ANDW - FFmpeg notice / FFmpeg についての表示
+============================================================================
+
+This software uses libraries from the FFmpeg project under the LGPLv2.1 or later.
+このソフトウェアは、FFmpeg プロジェクトのライブラリを LGPL バージョン 2.1 以降の条件で使っています。
+
+  Library   : ffmpeg.dll (next to ANDW.exe), as distributed with Electron 45.2.3
+  Copyright : Copyright (c) the FFmpeg developers
+  License   : GNU Lesser General Public License, version 2.1 or later
+  License text : licenses\installer\LGPL-2.1.txt (also in ANDW: Settings > License information)
+  Other notices: LICENSES.chromium.html (FFmpeg, Opus, libc++ and others)
+
+FFmpeg is not owned by SATO Works. FFmpeg is a trademark of Fabrice Bellard.
+FFmpeg の権利は SATO Works にはありません。
+
+Source code / ソースコード
+  The source for this ffmpeg.dll is offered as ffmpeg-source-electron-45.2.3-fc2e3525.tar
+  at the same place this installer is distributed, the ANDW releases page:
+    https://github.com/satoruterashima/andw-desktop/releases
+  この ffmpeg.dll のソースは ffmpeg-source-electron-45.2.3-fc2e3525.tar として、
+  このインストーラーの配布場所（上記の ANDW の Releases ページ）で提供します。
+
+Modifying and replacing the library / ライブラリの改変と差し替え
+  ffmpeg.dll is a separate dynamic library. You may modify it and replace it with a build
+  that keeps the same interface. ANDW does not prohibit this, or reverse engineering for
+  debugging such modifications. Keep a copy of the original file; a modified library may
+  stop ANDW from starting.
+  ffmpeg.dll は別ファイルの動的ライブラリです。改変して、同じインターフェースを持つものに
+  差し替えられます。ANDW は、この改変と、改変をデバッグするためのリバースエンジニアリングを
+  禁止しません。元のファイルは控えを残してください。改変した版では起動できなくなることがあります。

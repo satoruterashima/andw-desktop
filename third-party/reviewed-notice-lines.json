@@ -1,4 +1,7 @@
 {
+ "first-party": [
+  "Copyright (c) 2026 SATO Works"
+ ],
  "@mermaid-js/parser@2.0.1": [
   "Copyright 2021 TypeFox GmbH",
   "Copyright 2021-2022 TypeFox GmbH",
