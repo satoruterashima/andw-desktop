@@ -229,7 +229,7 @@
   },
   {
    "path": "build/installer-licenses/INSTALLER-THIRD-PARTY-NOTICES.txt",
-   "sha256": "f02cf325165fad9e12563f4df430b6dfde056f3d33aaa6faad3dee6c440185d5"
+   "sha256": "d2b31fe0797034b79341e6b809f83c224d65a3df8a18da64ff148334ea60e10d"
   },
   {
    "path": "build/installer-licenses/LGPL-2.1.txt",
