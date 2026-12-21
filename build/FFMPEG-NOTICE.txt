@@ -4,7 +4,13 @@ ANDW - FFmpeg notice / FFmpeg についての表示
 This software uses libraries from the FFmpeg project under the LGPLv2.1 or later.
 このソフトウェアは、FFmpeg プロジェクトのライブラリを LGPL バージョン 2.1 以降の条件で使っています。
 
-  Library   : ffmpeg.dll (next to ANDW.exe), as distributed with Electron 45.2.3
+  Library   : ffmpeg.dll (next to ANDW.exe): the non-proprietary-codec build that Electron
+              publishes for 45.2.3 (ffmpeg-v45.2.3-win32-x64.zip), unmodified
+              SHA-256 fb6a34496a432bcaba89add9937b1d77a14a3abc0bc16a420dd9ab3042940c64
+              This DLL has no H.264 or AAC decoder. This says nothing about the other parts
+              of Electron / Chromium (ANDW.exe) or of Windows.
+              この DLL には H.264 と AAC の復号器がありません。Electron／Chromium のほかの部分
+              （ANDW.exe）や Windows の機能については、この記述の対象外です。
   Copyright : Copyright (c) the FFmpeg developers
   License   : GNU Lesser General Public License, version 2.1 or later
   License text : licenses\installer\LGPL-2.1.txt (also in ANDW: Settings > License information)
@@ -14,10 +20,10 @@ FFmpeg is not owned by SATO Works. FFmpeg is a trademark of Fabrice Bellard.
 FFmpeg の権利は SATO Works にはありません。
 
 Source code / ソースコード
-  The source for this ffmpeg.dll is offered as ffmpeg-source-electron-45.2.3-fc2e3525.tar
+  The source for this ffmpeg.dll is offered as ffmpeg-source-electron-45.2.3-fb6a3449.tar
   at the same place this installer is distributed, the ANDW releases page:
     https://github.com/satoruterashima/andw-desktop/releases
-  この ffmpeg.dll のソースは ffmpeg-source-electron-45.2.3-fc2e3525.tar として、
+  この ffmpeg.dll のソースは ffmpeg-source-electron-45.2.3-fb6a3449.tar として、
   このインストーラーの配布場所（上記の ANDW の Releases ページ）で提供します。
 
 Modifying and replacing the library / ライブラリの改変と差し替え

@@ -80,6 +80,35 @@ const sidebarLabels = (page: Page) => page.evaluate(() => {
   });
 });
 
+/**
+ * The toolbar, the frame and the scroll box, read in ONE script call once the layout has stopped moving.
+ * Scrolling a diagram into view makes the app fold its top toolbar into the Dock, which moves the document up (42px);
+ * three separate boundingBox() calls could straddle that move and compare positions from different layouts
+ * (ANDW-DEV-033-R5).
+ */
+async function mermaidBoxes(page: Page) {
+  return page.evaluate(async () => {
+    const read = () => {
+      const box = (selector: string) => {
+        const r = document.querySelector(selector)!.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      };
+      return { tools: box('.md-mermaid-tools'), frame: box('.md-mermaid-frame'), scroll: box('.md-mermaid-scroll') };
+    };
+    const frames = () => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+    let last = JSON.stringify(read());
+    let since = performance.now();
+    const deadline = since + 5000;
+    while (performance.now() < deadline) {
+      await frames();
+      const now = JSON.stringify(read());
+      if (now !== last) { last = now; since = performance.now(); }
+      else if (performance.now() - since >= 300) return read();
+    }
+    throw new Error('the Mermaid layout did not settle within 5 s');
+  });
+}
+
 for (const theme of THEMES) {
   test(`${theme}: sidebar labels and Mermaid tools`, async () => {
     const { app, page, userData } = await launch(theme);
@@ -91,11 +120,8 @@ for (const theme of THEMES) {
         await page.waitForTimeout(500);
         const sidebarShown = await page.locator('.sidebar:not(.is-folded)').count() > 0;
         const labels = sidebarShown ? await sidebarLabels(page) : [];
-        const tools = page.locator('.md-mermaid-tools');
-        const frame = page.locator('.md-mermaid-frame');
-        const boxes = async () => ({ tools: (await tools.boundingBox())!, frame: (await frame.boundingBox())!, scroll: (await page.locator('.md-mermaid-scroll').boundingBox())! });
         await page.locator('.md-mermaid').scrollIntoViewIfNeeded();
-        const b = await boxes();
+        const b = await mermaidBoxes(page);
         measurements.push({ theme, window: [w, h], sidebarShown, labels, mermaid: b });
         await fs.mkdir(OUT, { recursive: true });
         await page.screenshot({ path: path.join(OUT, `${theme}-${w}.png`) });

@@ -82,6 +82,12 @@
 
    「found no threats」と表示されれば、脅威はありません。`-DisableRemediation` を付けているので、見つかっても自動で削除・隔離はしません。
 
+### ffmpeg.dll の取得と差し替え（ADR-054）
+- `electron-builder` の実行時に自動で行います。`beforePack` が `.cache/ffmpeg/<asset>` を確認し、無ければ `third-party/ffmpeg.json` の URL（Electron の公式 Release）から取得して SHA-256 を照合します。`afterPack` がパッケージ内の `ffmpeg.dll` を置き換えます。
+- オフラインでビルドする場合は、公式の ZIP を `.cache/ffmpeg/` に置きます（ハッシュが違えば使いません）。
+- `npm run dist:win:check` が、`release/win-unpacked/ffmpeg.dll` が固定した版であることを確認します。インストーラーの中身は、インストール後の DLL の SHA-256 で確認します。
+- 利用者による差し替え（LGPL）は、インストール先の `ffmpeg.dll` を、控えを残してから置き換えます（`FFMPEG-NOTICE.txt`）。
+
 ## 3. 配布する ANDW.exe そのものの検査（改変しない）
 ```powershell
 node scripts/verify-packaged-exe.mjs

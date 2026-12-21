@@ -231,3 +231,10 @@
 - 決定: ①同じ処理（ショートカットの `System.AppUserModel.ID` の設定、ピン留めの解除、ジャンプリストの削除）を、NSIS の `System` プラグインと付属ヘッダーで書いた `scripts/nsis/andwShell.nsh` に置き換える。②`beforePack` で、electron-builder 26.18.0 の NSIS テンプレートの複製（呼び出し 10 か所を置換）と、`WinShell.dll` を除いたプラグインのフォルダを `dist/` に作り、そのビルドだけそちらを使う。③テンプレートは SHA-256 と置換の件数を照合し、版や内容が違えばビルドを中止する。置換が効かない場合も、DLL が無いため makensis が失敗する。④`appId`・インストーラーの GUID・データの保存先・名称は変えない。
 - 却下: `node_modules` の直接編集やパッチ用の依存の追加／`nsis.script` による独自スクリプトへの置き換え（標準の保護と検査を失う）／呼び出しの無効化だけ（AppUserModelID が設定されない）／WinShell の改変・複製／ZIP 配布への変更。
 - 影響: electron-builder を更新するときは、テンプレートの差分を確認して `scripts/nsis/no-winshell.mjs` の版とハッシュを更新し、インストール・更新・削除を試験し直す。内部の値（`nsisTemplatesDir`）の上書きに依存する。
+
+## ADR-054 配布する ffmpeg.dll を非独自コーデック版にする（v0.1.2 RC5）
+- 背景: Electron の標準の配布物の `ffmpeg.dll` は H.264・AAC の復号器を含む。ANDW は音声・動画を再生しないため、この2つは製品機能に不要で、特許のリスクだけを持ち込む。
+- 決定: Electron が同じ版の Release で公開する `ffmpeg-v<版>-win32-x64.zip`（`ffmpeg_branding="Chromium"`、`proprietary_codecs=false`）の DLL を、`afterPack` で差し替える。取得元・版・ZIP と DLL の SHA-256・置き換え元の SHA-256 は `third-party/ffmpeg.json` に固定する。取得失敗・不一致・対象の欠落・Electron の版違いはビルドを失敗させ、元の DLL へは戻さない。
+- 却下: `node_modules` の直接編集／手作業の差し替え／Electron の独自ビルド（大きな環境と費用が必要）／Electron の更新。
+- 限界: `ANDW.exe`（Chromium）に静的に含まれる OpenH264 や、Windows の機能を使う H.264・AAC の経路は残る。この決定は、製品全体から対象コーデックを除くものではない。開発時の `electron .` は標準の DLL を使う。
+- 影響: Electron を更新するときは `third-party/ffmpeg.json`、対応ソース、`FFMPEG-NOTICE.txt` を見直す。

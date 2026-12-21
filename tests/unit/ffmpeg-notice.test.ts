@@ -8,7 +8,7 @@ describe('FFmpeg (LGPL) notice', () => {
   const panel = read('src/renderer/components/LicenseInfo.tsx');
 
   it('states use, license, copyright, source and replacement in the shipped file', () => {
-    for (const text of ['FFmpeg project under the LGPLv2.1 or later', 'Copyright (c) the FFmpeg developers', 'licenses\\installer\\LGPL-2.1.txt', 'ffmpeg-source-electron-45.2.3-fc2e3525.tar', 'reverse engineering']) expect(notice).toContain(text);
+    for (const text of ['FFmpeg project under the LGPLv2.1 or later', 'Copyright (c) the FFmpeg developers', 'licenses\\installer\\LGPL-2.1.txt', 'ffmpeg-source-electron-45.2.3-fb6a3449.tar', 'reverse engineering']) expect(notice).toContain(text);
   });
 
   it('is shipped next to ANDW.exe', () => {

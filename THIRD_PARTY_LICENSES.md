@@ -294,9 +294,9 @@ Both font families are licensed under the **SIL Open Font License 1.1 (OFL)**, d
 
 ### 5.2 FFmpeg (`ffmpeg.dll`)
 
-- ANDW uses libraries from the FFmpeg project under the **LGPL 2.1 or later**: the `ffmpeg.dll` distributed with Electron 45.2.3, unmodified by ANDW. Notice, source and replacement: `FFMPEG-NOTICE.txt` next to `ANDW.exe`.
+- ANDW uses libraries from the FFmpeg project under the **LGPL 2.1 or later**: the `ffmpeg.dll` of Electron's official non-proprietary-codec build for 45.2.3 (`ffmpeg-v45.2.3-win32-x64.zip`, pinned in `third-party/ffmpeg.json`; it replaces the DLL of the default Electron zip while packaging), unmodified by ANDW. It has no H.264 / AAC decoder; `ANDW.exe` (Chromium) still contains other codec code such as OpenH264. Notice, source and replacement: `FFMPEG-NOTICE.txt` next to `ANDW.exe`.
 - The DLL also contains Opus (BSD-3-Clause), libc++ and compiler-rt (Apache-2.0 with LLVM exception).
-- Source: `ffmpeg-source-electron-45.2.3-fc2e3525.tar`, offered where the installer is distributed.
+- Source: `ffmpeg-source-electron-45.2.3-fb6a3449.tar`, offered where the installer is distributed.
 
 ## 6. Development dependencies / 開発時依存
 

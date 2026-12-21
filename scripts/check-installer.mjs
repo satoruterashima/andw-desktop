@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { verifyFfmpeg } from './ffmpeg/lib.mjs';
 import { loadConfig, verify, verifyArchives, verifyShipped } from './licenses/lib.mjs';
 
 const require = createRequire(import.meta.url);
@@ -89,6 +90,7 @@ if (packedPkg.version !== pkg.version) problems.push(`packaged version ${packedP
 if (packedPkg.main !== 'dist/main/main.cjs') problems.push(`packaged main is ${packedPkg.main}`);
 
 // 3. Licenses and bundled assets
+problems.push(...verifyFfmpeg(ROOT, UNPACKED));
 const unpackedRoot = readdirSync(UNPACKED);
 for (const f of ['LICENSE.ANDW.txt', 'THIRD_PARTY_LICENSES.md', 'FFMPEG-NOTICE.txt', 'LICENSE.electron.txt', 'LICENSES.chromium.html']) {
   if (!unpackedRoot.includes(f)) problems.push(`missing next to ANDW.exe: ${f}`);
