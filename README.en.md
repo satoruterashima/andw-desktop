@@ -6,9 +6,7 @@
 
 ANDW is a desktop app specialised in opening a project's documents (Markdown) and presenting them in a readable way. It is not a general-purpose editor, an IDE, or a task-management tool. Ordinary viewing, display and export only read your original Markdown files and do not change them. Files are written only when you explicitly confirm an action on a confirmation screen: creating a new `ANDW.md`, appending documents to an existing `ANDW.md`, or **restoring a document** from an earlier version. A restore replaces the selected Markdown file itself.
 
-> **Status: v0.1.1 (released).** Windows 11 x64 only. **The Windows 11 x64 installer (`ANDW-Setup-0.1.1-x64.exe`, not code-signed) is available from [v0.1.1 on GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1).** You can also build and run ANDW from source (see [Run from source](#run-from-source)).
->
-> The version of this source tree is **0.1.2 (in development, not released)**. No 0.1.2 installer is distributed.
+> **Status: v0.1.2 (released).** Windows 11 x64 only. **The Windows 11 x64 installer (`ANDW-Setup-0.1.2-x64.exe`, not code-signed) is available from [v0.1.2 on GitHub Releases](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.2).** You can also build and run ANDW from source (see [Run from source](#run-from-source)).
 
 ## Features
 
@@ -33,17 +31,17 @@ ANDW is a desktop app specialised in opening a project's documents (Markdown) an
 
 ## Install (Windows 11 x64)
 
-1. From the official [Release v0.1.1](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1), download `ANDW-Setup-0.1.1-x64.exe` and `ANDW-Setup-0.1.1-x64.exe.sha256`.
+1. From the official [Release v0.1.2](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.2), download `ANDW-Setup-0.1.2-x64.exe` and `ANDW-Setup-0.1.2-x64.exe.sha256`.
 2. In PowerShell, run the following and check that the value matches the one in the `.sha256` file:
 
    ```powershell
-   Get-FileHash .\ANDW-Setup-0.1.1-x64.exe -Algorithm SHA256
+   Get-FileHash .\ANDW-Setup-0.1.2-x64.exe -Algorithm SHA256
    ```
 
 3. Run the installer. **It is not code-signed, so Microsoft Defender SmartScreen may show a warning (for example, "Windows protected your PC").** After checking that you downloaded it from the Releases page above and that the SHA-256 matches, choose "More info" → "Run anyway".
 4. No administrator rights are needed (it installs for the current user only). You can change the install folder. No desktop shortcut is created. Start ANDW from the Start menu.
 
-**Updating:** there is no auto-update. Run the installer of a newer version to update. As of v0.1.1, updating over an existing installation with an installer of a different version has not been tested on a real machine; back up the data folder (below) before updating.
+**Updating:** there is no auto-update. Run the installer of a newer version to update. Updating from 0.1.1 to 0.1.2 was checked by an automated test in Windows Sandbox (not by hand). Updating may unpin ANDW from the taskbar; back up the data folder (below) before updating.
 
 **Uninstalling:** use Windows Settings → Apps → Installed apps. Settings and history (`%APPDATA%\ANDW`) and the folders of the documents you opened are kept. To remove everything, also delete `%APPDATA%\ANDW`.
 
@@ -88,7 +86,7 @@ Settings, metadata (categories and tags), local history, and pre-restore backups
 - Windows 11 x64 only. macOS, Linux, Windows 10 and ARM64 are not supported.
 - The installer is **not code-signed** (SmartScreen may show a warning). There is no auto-update and no Microsoft Store distribution. Updates are manual.
 - The installer installs for the current user only (no all-users installation).
-- As of v0.1.1, updating with an installer of a different version over an existing installation has not been tested on a real machine.
+- Updating with an installer of a different version has only been checked from 0.1.1 to 0.1.2, by an automated test in Windows Sandbox.
 - This is an initial version; features and screens may change without notice.
 - User-supplied CSS themes and Google Drive integration are **not implemented** (ideas are described in [docs/09_GOOGLE_DRIVE_FUTURE.md](docs/09_GOOGLE_DRIVE_FUTURE.md)).
 - The app bundles BIZ UDPGothic (subset, for Japanese text) and JetBrains Mono NL (for code display).
