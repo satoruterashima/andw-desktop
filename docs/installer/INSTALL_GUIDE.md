@@ -1,18 +1,18 @@
 # ANDW のインストールとアンインストール（Windows 11 x64）
 
 - **対象：** Windows 11 x64 だけです（Windows 10・ARM64・macOS・Linux は対象外）。
-- **必要なもの：** インストーラー `ANDW-Setup-0.1.1-x64.exe` だけです。Node.js や npm は要りません。
+- **必要なもの：** インストーラー `ANDW-Setup-0.1.2-x64.exe` だけです。Node.js や npm は要りません。
 - **管理者権限：** 要りません。いま使っているユーザーのためだけにインストールします（per-user）。
 - **インストール中の通信：** ありません。追加のソフトウェアも入れません。
-- **入手先：** 公式の [GitHub Release v0.1.1](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.1) だけです。ほかの場所から入手したファイルは使わないでください。
+- **入手先：** 公式の [GitHub Release v0.1.2](https://github.com/satoruterashima/andw-desktop/releases/tag/v0.1.2) だけです。ほかの場所から入手したファイルは使わないでください。
 - **画面の文言：** 下の画面の名前やボタンの表記は、Windows の言語や設定によって異なることがあります。
 
 ## 1. ダウンロードした後に確かめること
 ### 1.1 SHA-256 の確認
-Releases のページにある `ANDW-Setup-0.1.1-x64.exe.sha256` の値と一致するかを、PowerShell で確かめます。
+Releases のページにある `ANDW-Setup-0.1.2-x64.exe.sha256` の値と一致するかを、PowerShell で確かめます。
 
 ```powershell
-Get-FileHash .\ANDW-Setup-0.1.1-x64.exe -Algorithm SHA256
+Get-FileHash .\ANDW-Setup-0.1.2-x64.exe -Algorithm SHA256
 ```
 
 - 表示された `Hash` が、`.sha256` の値と**完全に一致**すれば、ファイルは配布されたものと同じです（大文字・小文字の違いは問題ありません）。
@@ -26,7 +26,7 @@ Get-FileHash .\ANDW-Setup-0.1.1-x64.exe -Algorithm SHA256
 - **発行元：** 署名が無いため、発行元は「不明」と表示されます。
 
 ## 2. インストール
-1. `ANDW-Setup-0.1.1-x64.exe` を実行します。
+1. `ANDW-Setup-0.1.2-x64.exe` を実行します。
 2. **インストールモード：** 「**このユーザーだけ**」を選んだまま、次へ進みます。
    - 全ユーザー向けのインストールには対応していません。
 3. **インストール先：** 必要なら変更します。既定は `%LOCALAPPDATA%\Programs\ANDW` です。
@@ -39,7 +39,7 @@ Get-FileHash .\ANDW-Setup-0.1.1-x64.exe -Algorithm SHA256
 ## 3. 更新
 - **自動アップデート：** ありません。新しい版は、Releases から手動でダウンロードします。
 - **手順：** 新しい版のインストーラーを実行すると、今のインストールを置き換えます。ANDW が起動していれば、終了するよう求められます。
-- **確認の状況：** **版の違うインストーラーによる上書き更新は、v0.1.1 の時点では、実機で確かめていません。** 同じ版の再インストールで、設定と履歴が残ることは確かめています。
+- **確認の状況：** 0.1.1 から 0.1.2 への上書き更新で設定と履歴と文書が残ることを、Windows Sandbox の自動試験で確かめています（人の手による確認ではありません）。更新するとタスクバーなどのピン留めが外れる可能性があります。
 - **更新の前に：** 念のため、`%APPDATA%\ANDW`（§5）をバックアップしてください。
 
 ## 4. アンインストール
