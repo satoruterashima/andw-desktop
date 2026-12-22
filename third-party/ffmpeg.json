@@ -1,0 +1,11 @@
+{
+  "comment": "The ffmpeg.dll that is shipped instead of the one in Electron's default zip: Electron's official non-proprietary-codec build (no H.264 / AAC decoders). Changing electron requires reviewing this file.",
+  "electron": "45.2.3",
+  "asset": "ffmpeg-v45.2.3-win32-x64.zip",
+  "url": "https://github.com/electron/electron/releases/download/v45.2.3/ffmpeg-v45.2.3-win32-x64.zip",
+  "zipSize": 779660,
+  "zipSha256": "a9043f14dc95268c87e08938a77f27baa555a91b1e52266d27893bcbce416399",
+  "dllSize": 1675776,
+  "dllSha256": "fb6a34496a432bcaba89add9937b1d77a14a3abc0bc16a420dd9ab3042940c64",
+  "replacesDllSha256": "fc2e3525f8fbb9c25f67b804b6708119a4918b48f74dd3c0574194b8b560c26b"
+}

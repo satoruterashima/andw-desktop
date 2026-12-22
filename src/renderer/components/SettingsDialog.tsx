@@ -4,6 +4,7 @@ import { X, Monitor, Moon, Sun, Zap, ZapOff, Settings2, Check } from 'lucide-rea
 import type { Appearance } from '../hooks/useAppearance';
 import { THEME_LABEL, THEME_SCHEME, type MotionIntensity, type MotionMode, type ThemeId } from '../../shared/settings';
 import { EnableForm, ManageForm, useSnapshotStatus } from './SnapshotControls';
+import { LicenseInfo } from './LicenseInfo';
 
 const THEMES: { id: ThemeId; label: string; desc: string; icon: typeof Sun }[] = [
   { id: 'codex-ice-dark', label: THEME_LABEL['codex-ice-dark'], desc: '鋼青のアクセント。コードと図を見やすく', icon: Moon },
@@ -156,6 +157,8 @@ export function SettingsDialog({ open, onClose, appearance, rootId = null, docPa
             <legend className="field-label">ローカル履歴（スナップショット）</legend>
             <SnapshotSettings rootId={rootId} docPath={docPath} open={open} />
           </fieldset>
+
+          <LicenseInfo />
         </div>
 
         <footer className="dialog-foot">

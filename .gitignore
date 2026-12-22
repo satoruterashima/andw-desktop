@@ -5,6 +5,8 @@
 /dist/
 # Installer / packaged app output of electron-builder (electron-builder.yml: directories.output)
 /release/
+# Pinned downloads used while packaging (third-party/ffmpeg.json)
+/.cache/
 
 # Test artifacts
 /test-results/
